@@ -8,18 +8,33 @@ const SERVERS = [
 ];
 
 const IMG_BASE = "https://ossstaticos.ltgamesglobal.com/gamepayapios/apiupload/20260612/";
+const TABS = [
+  { id: "voucher", name: "Voucher" },
+  { id: "valuepack", name: "Value Pack" },
+  { id: "pavilion", name: "Exquisite Pavilion first recharge" },
+];
 const PACKAGES = [
-  { id: 1, name: "Voucher×499", price: 4.99, img: IMG_BASE + "178125266136586479143390.jpg?x-oss-process=image/resize,w_220" },
-  { id: 2, name: "Voucher×999", price: 9.99, img: IMG_BASE + "178125282336586479148737.jpg?x-oss-process=image/resize,w_220" },
-  { id: 3, name: "Voucher×1999", price: 19.99, img: IMG_BASE + "178125286736586479148439.jpg?x-oss-process=image/resize,w_220" },
-  { id: 4, name: "Voucher×4999", price: 49.99, img: IMG_BASE + "178125294836586479146403.jpg?x-oss-process=image/resize,w_220" },
-  { id: 5, name: "Voucher×9999", price: 99.99, img: IMG_BASE + "178125300236586479142969.jpg?x-oss-process=image/resize,w_220" },
-  { id: 6, name: "Voucher×19999", price: 199.99, img: IMG_BASE + "178125305636586479145751.jpg?x-oss-process=image/resize,w_220" },
-  { id: 7, name: "Voucher×29999", price: 299.99, img: IMG_BASE + "178125309736586479141993.jpg?x-oss-process=image/resize,w_220" },
-  { id: 8, name: "Voucher×39999", price: 399.99, img: IMG_BASE + "178125335036586479141129.jpg?x-oss-process=image/resize,w_220" },
-  { id: 9, name: "Voucher×49999", price: 499.99, img: IMG_BASE + "178125344536586479147648.jpg?x-oss-process=image/resize,w_220" },
-  { id: 10, name: "Voucher×99999", price: 999.99, img: IMG_BASE + "178125360236586479148509.jpg?x-oss-process=image/resize,w_220" },
-  { id: 11, name: "Voucher×299999", price: 2999.99, img: IMG_BASE + "178125390936586479147630.jpg?x-oss-process=image/resize,w_220" },
+  // Tab: Voucher
+  { id: 1, group: "voucher", name: "Voucher×499", price: 4.99, img: IMG_BASE + "178125266136586479143390.jpg?x-oss-process=image/resize,w_220" },
+  { id: 2, group: "voucher", name: "Voucher×999", price: 9.99, img: IMG_BASE + "178125282336586479148737.jpg?x-oss-process=image/resize,w_220" },
+  { id: 3, group: "voucher", name: "Voucher×1999", price: 19.99, img: IMG_BASE + "178125286736586479148439.jpg?x-oss-process=image/resize,w_220" },
+  { id: 4, group: "voucher", name: "Voucher×4999", price: 49.99, img: IMG_BASE + "178125294836586479146403.jpg?x-oss-process=image/resize,w_220" },
+  { id: 5, group: "voucher", name: "Voucher×9999", price: 99.99, img: IMG_BASE + "178125300236586479142969.jpg?x-oss-process=image/resize,w_220" },
+  { id: 6, group: "voucher", name: "Voucher×19999", price: 199.99, img: IMG_BASE + "178125305636586479145751.jpg?x-oss-process=image/resize,w_220" },
+  { id: 7, group: "voucher", name: "Voucher×29999", price: 299.99, img: IMG_BASE + "178125309736586479141993.jpg?x-oss-process=image/resize,w_220" },
+  { id: 8, group: "voucher", name: "Voucher×39999", price: 399.99, img: IMG_BASE + "178125335036586479141129.jpg?x-oss-process=image/resize,w_220" },
+  { id: 9, group: "voucher", name: "Voucher×49999", price: 499.99, img: IMG_BASE + "178125344536586479147648.jpg?x-oss-process=image/resize,w_220" },
+  { id: 10, group: "voucher", name: "Voucher×99999", price: 999.99, img: IMG_BASE + "178125360236586479148509.jpg?x-oss-process=image/resize,w_220" },
+  { id: 11, group: "voucher", name: "Voucher×299999", price: 2999.99, img: IMG_BASE + "178125390936586479147630.jpg?x-oss-process=image/resize,w_220" },
+  // Tab: Value Pack (dữ liệu mẫu)
+  { id: 21, group: "valuepack", name: "Gói Tu Luyện", price: 0.99, img: IMG_BASE + "178125269636586479144529.jpg?x-oss-process=image/resize,w_220" },
+  { id: 22, group: "valuepack", name: "Gói Tiến Bảo", price: 4.99, img: IMG_BASE + "178125288836586479146066.jpg?x-oss-process=image/resize,w_220" },
+  { id: 23, group: "valuepack", name: "Gói Tuần · 7 Ngày", price: 9.99, img: IMG_BASE + "178125295436586479147348.jpg?x-oss-process=image/resize,w_220" },
+  { id: 24, group: "valuepack", name: "Gói Tháng · 30 Ngày", price: 19.99, img: IMG_BASE + "178125300836586479146658.jpg?x-oss-process=image/resize,w_220" },
+  { id: 25, group: "valuepack", name: "Gói Tài Nguyên", price: 49.99, img: IMG_BASE + "178125310236586479148630.jpg?x-oss-process=image/resize,w_220" },
+  { id: 26, group: "valuepack", name: "Gói Chí Tôn", price: 99.99, img: IMG_BASE + "178125335836586479141648.jpg?x-oss-process=image/resize,w_220" },
+  // Tab: Exquisite Pavilion first recharge (dữ liệu mẫu)
+  { id: 31, group: "pavilion", name: "Lầu Tinh Tế · Nạp Lần Đầu", price: 0.99, img: IMG_BASE + "178125354836586479147231.jpg?x-oss-process=image/resize,w_220" },
 ];
 
 // Icon lấy từ gz_portal/frontend/public/icons
@@ -31,7 +46,7 @@ const METHODS = [
   { id: "gcoin", name: "Gcoin", desc: "Số dư tài khoản", icon: "assets/pay/xcoin.png" },
 ];
 
-const state = { server: null, role: null, pkg: null, pay: null };
+const state = { tab: "voucher", server: null, role: null, pkg: null, pay: null };
 const $ = (id) => document.getElementById(id);
 const usd = (n) => "USD " + n.toFixed(2);
 
@@ -162,8 +177,13 @@ function renderRoles() {
   sel._ss?.refresh();
 }
 
+function renderTabs() {
+  $("pkgTabs").innerHTML = TABS.map((t) => `
+    <li class="item${state.tab === t.id ? " active" : ""}" data-id="${t.id}"><i class="txt">${t.name}</i></li>`).join("");
+}
+
 function renderPackages() {
-  $("pkgGrid").innerHTML = PACKAGES.map((p) => `
+  $("pkgGrid").innerHTML = PACKAGES.filter((p) => p.group === state.tab).map((p) => `
     <button class="pkg${state.pkg === p.id ? " on" : ""}" data-id="${p.id}">
       <div class="pkg-img"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
       <div class="pkg-name">${p.name}</div>
@@ -218,6 +238,18 @@ $("role").addEventListener("change", (e) => {
   renderSummary();
 });
 
+$("pkgTabs").addEventListener("click", (e) => {
+  const li = e.target.closest(".item");
+  if (!li || state.tab === li.dataset.id) return;
+  state.tab = li.dataset.id;
+  // Gói đang chọn thuộc tab khác thì bỏ chọn
+  const cur = PACKAGES.find((p) => p.id === state.pkg);
+  if (cur && cur.group !== state.tab) state.pkg = null;
+  renderTabs();
+  renderPackages();
+  renderSummary();
+});
+
 $("pkgGrid").addEventListener("click", (e) => {
   const b = e.target.closest(".pkg");
   if (!b) return;
@@ -232,6 +264,15 @@ $("payGrid").addEventListener("click", (e) => {
   state.pay = b.dataset.id;
   renderMethods();
   renderSummary();
+});
+
+// Purchase / Events
+$("subNav").addEventListener("click", (e) => {
+  const li = e.target.closest(".item");
+  if (!li || li.classList.contains("active")) return;
+  document.querySelectorAll("#subNav .item").forEach((x) => x.classList.toggle("active", x === li));
+  $("panelPurchase").hidden = li.dataset.id !== "purchase";
+  $("panelEvents").hidden = li.dataset.id !== "events";
 });
 
 function submit() {
@@ -261,6 +302,7 @@ renderGame();
 renderServers();
 searchSelect($("server"));
 searchSelect($("role"));
+renderTabs();
 renderPackages();
 renderMethods();
 renderSummary();
