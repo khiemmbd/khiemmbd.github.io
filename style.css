@@ -532,6 +532,138 @@ button {
   margin-top: 3px;
 }
 
+/* Points Store */
+.pstore-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.pstore-head h1 {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.pstore-sub {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+.points-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 7px 14px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.points-chip img {
+  width: 18px;
+  height: 18px;
+}
+
+.pstore-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.pitem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  text-align: center;
+  transition: .15s;
+}
+
+.pitem:hover {
+  border-color: #f5a3a4;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .08);
+}
+
+.pitem-limit {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(0, 0, 0, .55);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 12px;
+}
+
+.pitem-limit img {
+  width: 12px;
+  height: 12px;
+}
+
+.pitem-img {
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  padding: 20px;
+}
+
+.pitem-img img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.pitem-name {
+  font-weight: 600;
+  font-size: 13px;
+  padding: 0 10px;
+  min-height: 36px;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+}
+
+.pitem-price {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 8px 10px 10px;
+  padding: 6px 0;
+  border-radius: 20px;
+  background: var(--red-soft);
+  color: var(--red);
+  font-weight: 800;
+  font-size: 14px;
+  transition: .15s;
+}
+
+.pitem:hover .pitem-price {
+  background: var(--red);
+  color: #fff;
+}
+
+.pitem-price img {
+  width: 16px;
+  height: 16px;
+}
+
 /* Packages */
 .pkg-grid {
   display: grid;
@@ -769,6 +901,11 @@ button {
   display: none;
 }
 
+/* Đang ở view Points Store thì ẩn bar nạp game */
+body.store-mode .m-bar {
+  display: none !important;
+}
+
 /* Footer */
 .ft {
   background: #1f1f1f;
@@ -930,6 +1067,19 @@ button {
   .event-grid {
     grid-template-columns: 1fr;
     gap: 12px;
+  }
+
+  .pstore-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .pitem-img {
+    padding: 14px;
+  }
+
+  .pstore-head h1 {
+    font-size: 18px;
   }
 
   .pkg-grid {

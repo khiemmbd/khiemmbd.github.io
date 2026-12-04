@@ -15,7 +15,8 @@
       <nav class="hd-nav">
         <a href="#">Trang chủ</a>
         <a href="#">Game</a>
-        <a href="#" class="active">Nạp game</a>
+        <a href="#" data-view="viewTopup" class="active">Nạp game</a>
+        <a href="#" data-view="viewPoints">Points Store</a>
         <a href="#">Hỗ trợ</a>
       </nav>
       <button class="btn-login" id="btnLogin">Đăng nhập</button>
@@ -23,6 +24,7 @@
   </header>
 
   <main class="wrap page">
+    <div id="viewTopup">
     <!-- Banner -->
     <a href="#" class="banner">
       <picture>
@@ -110,6 +112,20 @@
           <div class="cap">Ưu đãi nạp tháng 12<small>Cơ hội nhận thêm Aether cho mọi gói nạp</small></div>
         </a>
       </div>
+    </section>
+    </div>
+
+    <!-- Points Store view -->
+    <section id="viewPoints" hidden>
+      <div class="pstore-head">
+        <div>
+          <h1>Points Store</h1>
+          <p class="pstore-sub">Đổi điểm tích lũy lấy vật phẩm độc quyền</p>
+        </div>
+        <div class="points-chip"><img src="https://ossstaticos.ltgamesglobal.com/static/common/images/pshopImages/price-icon.png" alt="điểm"><span id="pointsBal">0</span></div>
+      </div>
+      <ul class="nav-list" id="pstoreTabs"></ul>
+      <div class="pstore-grid" id="pstoreGrid"></div>
     </section>
   </main>
 

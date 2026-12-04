@@ -46,6 +46,29 @@ const METHODS = [
   { id: "gcoin", name: "Gcoin", desc: "Số dư tài khoản", icon: "assets/pay/xcoin.png" },
 ];
 
+// Cửa hàng điểm — clone pshop.ltgamesglobal.com/99
+const PS_ICON = "https://ossstaticos.ltgamesglobal.com/static/common/images/pshopImages/";
+const PS_IMG = "https://ltcososs.boltray.com/ltc/post/";
+const POINTS = 165000; // điểm mẫu
+let storeCat = "all";
+const STORE_CATS = [
+  { id: "all", name: "All Items" },
+  { id: "promo", name: "Top-up Promo" },
+  { id: "pack", name: "Game Pack" },
+];
+const STORE_ITEMS = [
+  { id: 1, cat: "pack", name: "[Skyblade] Springfruit Pack", price: 16500, limit: "Weekly Limit 2pcs", img: PS_IMG + "202604/c7ca385ee5cc4b16976eed426010ce3f.png" },
+  { id: 2, cat: "pack", name: "[Skyblade] Citta Insight Pack", price: 18150, limit: "Weekly Limit 2pcs", img: PS_IMG + "202604/3b9b3d1613844baca4a603060bf44f65.png" },
+  { id: 3, cat: "pack", name: "[Skyblade] Artifact Upgrade Pack", price: 26400, limit: "Weekly Limit 2pcs", img: PS_IMG + "202604/01371f251ab54de9b26defbafb678c06.png" },
+  { id: 4, cat: "pack", name: "[Skyblade] Smithrite Pack", price: 33000, limit: "Weekly Limit 2pcs", img: PS_IMG + "202604/a5bed4670b9047159a504237132a8702.png" },
+  { id: 5, cat: "pack", name: "[Skyblade] Starchart Pack", price: 66000, limit: "Weekly Limit 2pcs", img: PS_IMG + "202604/df25ec263b3a49c68e3e9016eb4363a2.png" },
+  { id: 6, cat: "promo", name: "[Skyblade] 15% Off Coupon for 499 Voucher", price: 8250, limit: "Daily Limit 5pcs", img: PS_IMG + "202606/020b145586a74fe782956c6aeb588e37.png" },
+  { id: 7, cat: "promo", name: "[Skyblade] 30% Off Coupon for 999 Voucher", price: 33000, limit: "Daily Limit 5pcs", img: PS_IMG + "202606/c25f6e87cdad4320b986606058c546c0.png" },
+  { id: 8, cat: "promo", name: "[Skyblade] 20% Off Coupon for 1999 Voucher", price: 49500, limit: "Daily Limit 5pcs", img: PS_IMG + "202606/3385a41ad35842d18e549b08fd9ffcdb.png" },
+  { id: 9, cat: "promo", name: "[Skyblade] 15% Off Coupon for 4999 Voucher", price: 82500, limit: "Daily Limit 5pcs", img: PS_IMG + "202606/6c18b490e6054b24a962e250fd2728f9.png" },
+  { id: 10, cat: "promo", name: "[Skyblade] 15% Off Coupon for 9999 Voucher", price: 165000, limit: "Daily Limit 5pcs", img: PS_IMG + "202606/5c3ae73de71d47a681c84101c6dd48dd.png" },
+];
+
 const state = { tab: "voucher", server: null, role: null, pkg: null, pay: null };
 const $ = (id) => document.getElementById(id);
 const usd = (n) => "USD " + n.toFixed(2);
@@ -199,6 +222,21 @@ function renderMethods() {
     </button>`).join("");
 }
 
+function renderStoreCats() {
+  $("pstoreTabs").innerHTML = STORE_CATS.map((c) => `
+    <li class="item${storeCat === c.id ? " active" : ""}" data-id="${c.id}"><i class="txt">${c.name}</i></li>`).join("");
+}
+
+function renderStoreItems() {
+  $("pstoreGrid").innerHTML = STORE_ITEMS.filter((i) => storeCat === "all" || i.cat === storeCat).map((i) => `
+    <button class="pitem" data-id="${i.id}">
+      <span class="pitem-limit">${i.limit}<img src="${PS_ICON}goods-item-label.png" alt=""></span>
+      <span class="pitem-img"><img src="${i.img}" alt="${i.name}" loading="lazy"></span>
+      <span class="pitem-name">${i.name}</span>
+      <span class="pitem-price"><img src="${PS_ICON}price-icon.png" alt="">${i.price.toLocaleString("en-US")}</span>
+    </button>`).join("");
+}
+
 function renderSummary() {
   const sv = SERVERS.find((s) => s.id === state.server);
   const pk = PACKAGES.find((p) => p.id === state.pkg);
@@ -275,6 +313,33 @@ $("subNav").addEventListener("click", (e) => {
   $("panelEvents").hidden = li.dataset.id !== "events";
 });
 
+// Chuyển view ở header: Nạp game / Points Store
+function showView(id) {
+  $("viewTopup").hidden = id !== "viewTopup";
+  $("viewPoints").hidden = id !== "viewPoints";
+  document.querySelectorAll(".hd-nav a[data-view]").forEach((a) => a.classList.toggle("active", a.dataset.view === id));
+  document.body.classList.toggle("store-mode", id === "viewPoints");
+}
+
+document.querySelectorAll(".hd-nav a[data-view]").forEach((a) => {
+  a.addEventListener("click", (e) => { e.preventDefault(); showView(a.dataset.view); });
+});
+
+$("pstoreTabs").addEventListener("click", (e) => {
+  const li = e.target.closest(".item");
+  if (!li || storeCat === li.dataset.id) return;
+  storeCat = li.dataset.id;
+  renderStoreCats();
+  renderStoreItems();
+});
+
+$("pstoreGrid").addEventListener("click", (e) => {
+  const b = e.target.closest(".pitem");
+  if (!b) return;
+  const it = STORE_ITEMS.find((x) => x.id === Number(b.dataset.id));
+  toast(`Đổi "${it.name}" · ${it.price.toLocaleString("en-US")} điểm (chưa tích hợp)`);
+});
+
 function submit() {
   const miss = missing();
   if (miss) {
@@ -306,3 +371,6 @@ renderTabs();
 renderPackages();
 renderMethods();
 renderSummary();
+renderStoreCats();
+renderStoreItems();
+$("pointsBal").textContent = POINTS.toLocaleString("en-US");
