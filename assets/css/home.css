@@ -1,0 +1,1182 @@
+/* =====================================================================
+   home.css – nội dung trang chủ + carousel
+   ---------------------------------------------------------------------
+   Thứ tự trong file:
+     1. Quy tắc chung + carousel      4. Nhân vật
+     2. Banner đầu trang              5. Tính năng + hiệu ứng vào
+     3. Tin tức                       6. Bốn dải màn hình
+
+   Dải màn hình (giống trang gốc):
+     desktop  từ 1180px   |  màn lớn  từ 1921px (kế thừa desktop)
+     tablet   769 – 1179  |  mobile   tới 768px
+   Ảnh nền và màu của từng khối lấy từ API (CSS variable do home.js gán).
+   ===================================================================== */
+
+/* ---------- 1. Chung + carousel ---------- */
+.page {
+  width: 100%;
+  overflow: hidden;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: 50% 50%;
+}
+
+.swiper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+}
+
+/* tay ngang để kéo slider, tay dọc vẫn cuộn được trang */
+.swiper-pointer-events {
+  touch-action: pan-y;
+}
+
+.swiper.is-grab {
+  cursor: grab;
+}
+
+.swiper.is-dragging {
+  cursor: grabbing;
+}
+
+.swiper-wrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  box-sizing: content-box;
+  transition-property: transform;
+  transform: translateZ(0);
+}
+
+.swiper-slide {
+  flex-shrink: 0;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition-property: transform;
+}
+
+/* hiệu ứng coverflow: slide lùi về sau, cách nhau theo chiều sâu */
+.swiper-3d {
+  perspective: 1200px;
+}
+
+.swiper-3d .swiper-wrapper,
+.swiper-3d .swiper-slide {
+  transform-style: preserve-3d;
+}
+
+.swiper-pagination {
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  bottom: 10px;
+  width: 100%;
+  text-align: center;
+  transition: opacity .3s;
+  transform: translateZ(0);
+}
+
+.swiper-pagination-bullet {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 4px;
+  border-radius: 50%;
+  background: #000;
+  opacity: .2;
+  cursor: pointer;
+}
+
+.swiper-pagination-bullet:only-child {
+  display: none;
+}
+
+.swiper-pagination-bullet-active {
+  opacity: 1;
+  background: #007aff;
+}
+
+/* ---------- 2. Banner đầu trang ---------- */
+.page-index {
+  height: 9.37rem;
+  overflow: hidden;
+}
+
+/* mỗi cỡ màn hình chỉ hiện một ảnh (0 = mobile, 1 = còn lại) */
+.bg-kv {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+.index-btn {
+  top: 8rem;
+  left: 50%;
+  width: 100%;
+  text-align: center;
+  font-size: 0;
+  transform: translateX(-50%);
+}
+
+.index-btn a {
+  width: 2.08rem;
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 .2rem;
+  transition: all .3s;
+}
+
+.index-btn a:hover {
+  transform: scale(1.08);
+}
+
+.index-btn a img {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- 3. Tin tức ---------- */
+.page-module-1 {
+  height: 7.83rem;
+  background-image: var(--pageOne);
+  background-position: center top;
+}
+
+.page-module-1 .rotation img {
+  width: 100%;
+  height: 100%;
+}
+
+/* chấm của banner: vòng tròn rỗng, ô đang chọn được tô đặc */
+.page-module-1 .rotation .swiper-pagination-bullet {
+  box-sizing: border-box;
+  background: transparent;
+  border: .01rem solid var(--homeNewsDot, rgba(0, 0, 0, .4));
+  opacity: 1;
+}
+
+.page-module-1 .rotation .swiper-pagination-bullet-active {
+  background: var(--homeNewsDot, rgba(0, 0, 0, .4));
+}
+
+.news-tab {
+  height: .64rem;
+  padding-top: .25rem;
+  border-bottom: .01rem solid var(--homeNewsLine, rgba(0, 0, 0, .12));
+}
+
+.news-tab a {
+  display: inline-block;
+  position: relative;
+  padding: 0 .05rem;
+  line-height: .64rem;
+  color: var(--homeNewsCategoryDefault, #555);
+  font-weight: 700;
+  transition: all .3s;
+}
+
+/* gạch chân trượt ra khi chọn / hover */
+.news-tab a::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -.015rem;
+  width: 0;
+  height: .03rem;
+  background: var(--homeNewsCategoryUnderline, #2b758b);
+  transform: translateX(-50%);
+  transition: all .3s;
+}
+
+.news-tab a:hover,
+.news-tab a.active {
+  color: var(--homeNewsCategoryChecked, #2b758b);
+}
+
+.news-tab a:hover::before,
+.news-tab a.active::before {
+  width: 100%;
+}
+
+.news-content a {
+  display: block;
+  width: calc(100% - .3rem);
+  border-bottom: .01rem dashed var(--homeNewsLineContent, rgba(0, 0, 0, .12));
+}
+
+.news-content a:last-child {
+  border-bottom: none;
+}
+
+.news-content a span {
+  display: inline-block;
+  width: calc(100% - 1.6rem);
+  color: var(--homeNewsTitle, #23292b);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.news-content a dfn {
+  display: inline-block;
+  width: 1.55rem;
+  color: var(--homeNewsDate, #666);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* nút "xem thêm": hai bản – chữ (từ tablet trở xuống) và bản PC, xem mục 6 */
+.btn-more {
+  display: none;
+}
+
+.btn-more i,
+.btn-more span {
+  display: inline-block;
+  vertical-align: middle;
+  transition: all .3s;
+}
+
+.btn-more i {
+  width: .18rem;
+  height: .18rem;
+  line-height: .16rem;
+  text-align: center;
+  color: var(--homeNewsMoreIcon, #fff);
+  background: var(--homeNewsMoreIconBg, #2b758b);
+  margin-right: .05rem;
+}
+
+.btn-more-pc {
+  position: absolute;
+  top: .3rem;
+  right: .15rem;
+  color: var(--homeNewsCategoryDefault, #555);
+  font-size: .21rem;
+  line-height: .62rem;
+  font-weight: 700;
+}
+
+.btn-more-pc:hover i {
+  transform: rotate(180deg);
+}
+
+.btn-more-pc:hover span {
+  color: var(--homeNewsCategoryChecked, #2b758b);
+}
+
+.btn-more-mobile {
+  width: 6.89rem;
+  height: .57rem;
+  margin: .5rem auto 0;
+  color: var(--homeNewsCategoryDefault, #555);
+  font-size: .3rem;
+  line-height: .57rem;
+  text-align: center;
+  background: var(--homeNewsImgMore, none) 50% 50% / 100% 100% no-repeat;
+}
+
+.btn-more-mobile span {
+  padding-left: .05rem;
+}
+
+/* ---------- 4. Nhân vật ---------- */
+.page-2 {
+  height: 6.16rem;
+  background-image: var(--pageTwo);
+  background-position: center top;
+}
+
+.blacksmith {
+  top: 0;
+  left: 50%;
+  width: 12rem;
+  height: 100%;
+  transform: translateX(-50%);
+  transform-origin: bottom;
+}
+
+/* ảnh tên nhân vật – bên phải */
+.blacksmith-role-name {
+  top: .8rem;
+  right: 0;
+  width: 6.9rem;
+  height: .74rem;
+  font-size: 0;
+  overflow: hidden;
+}
+
+.blacksmith-role-name img {
+  width: auto;
+  height: 100%;
+  display: inline-block;
+  opacity: 0; /* hiện dần bằng hiệu ứng role-right */
+  animation: role-right 1s forwards;
+}
+
+.blacksmith-role-name .m-role-name {
+  display: none;
+}
+
+/* ảnh nhân vật lớn – bên trái */
+.blacksmith-role {
+  height: 80%;
+  bottom: 0;
+  left: 0;
+}
+
+.blacksmith-role img {
+  width: auto;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  animation: role-left 1s forwards;
+}
+
+.blacksmith-role-768 {
+  display: none;
+}
+
+/* phần mô tả: cuộn được khi chữ dài */
+.blacksmith-introduce {
+  top: 1.95rem;
+  right: .2rem;
+  width: 6.7rem;
+  height: 2.2rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.blacksmith-introduce div {
+  transform: translateY(1rem);
+  opacity: 0;
+  animation: introduce-top .7s forwards;
+}
+
+.blacksmith-introduce div p {
+  padding-right: 1rem;
+  color: var(--homeNewsContent, inherit);
+  font-size: .18rem;
+  line-height: .3rem;
+}
+
+.blacksmith-introduce .m-introduce {
+  display: none;
+}
+
+.blacksmith-introduce::-webkit-scrollbar {
+  width: .15rem;
+  border-radius: .1rem;
+}
+
+.blacksmith-introduce::-webkit-scrollbar-thumb {
+  background: var(--homeNewsContent, transparent);
+  border: .02rem solid var(--homeNewsContent, transparent);
+  border-radius: .1rem;
+}
+
+.blacksmith-introduce::-webkit-scrollbar-track {
+  background: var(--homeNewsBg, transparent);
+  border: .02rem solid var(--homeNewsContent, transparent);
+  border-radius: .1rem;
+}
+
+/* thanh chọn nhân vật */
+.role-tab {
+  right: .6rem;
+  bottom: .6rem;
+  width: 6rem;
+  height: .98rem;
+}
+
+/* đường nét đứt chạy giữa các thumbnail */
+.role-tab::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  border-bottom: 1px dashed #e6c18e;
+  transform: translate(-50%, -50%);
+}
+
+/* tay ngang để kéo dải thumbnail, tay dọc vẫn cuộn được trang */
+.custom-thumb-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.warpper-div {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.thumb-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  cursor: grab;
+  user-select: none;
+  transition: transform .3s ease;
+}
+
+.thumb-wrapper.thumb-center {
+  justify-content: center;
+}
+
+.custom-thumb-container.dragging,
+.thumb-wrapper.dragging {
+  cursor: grabbing;
+}
+
+.thumb-wrapper.dragging {
+  transition: none;
+}
+
+.thumb-item {
+  flex: 0 0 1.2rem;
+  height: 100%;
+  position: relative;
+  cursor: pointer;
+}
+
+.role-img {
+  top: 50%;
+  left: 50%;
+  width: .66rem;
+  height: .66rem;
+  overflow: hidden;
+  opacity: .6;
+  transform: translate(-50%, -50%);
+  transition: all .3s;
+}
+
+.role-img img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* thumbnail đang chọn: to hơn và có khung nền */
+.thumb-item.role-active .role-img {
+  width: .98rem;
+  height: .98rem;
+  opacity: 1;
+  background: var(--roleActive, none) 50% 50% / 100% 100% no-repeat;
+}
+
+.thumb-controls {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.tab-prev,
+.tab-next {
+  width: .27rem;
+  top: 50%;
+  margin-top: -.17rem;
+  z-index: 11;
+  cursor: pointer;
+  transition: all .3s;
+  pointer-events: auto;
+}
+
+.tab-prev {
+  left: -.27rem;
+}
+
+.tab-next {
+  right: -.27rem;
+}
+
+.tab-prev:hover {
+  transform: translateX(-.15rem);
+}
+
+.tab-next:hover {
+  transform: translateX(.15rem);
+}
+
+/* biến thể: nhân vật bên phải, tên + mô tả bên trái */
+.blacksmith.layout-reverse .blacksmith-role {
+  left: auto;
+  right: 0;
+}
+
+.blacksmith.layout-reverse .blacksmith-role-name {
+  right: auto;
+  left: 0;
+}
+
+.blacksmith.layout-reverse .blacksmith-introduce {
+  right: auto;
+  left: .2rem;
+}
+
+.blacksmith.layout-reverse .role-tab {
+  right: auto;
+  left: .6rem;
+}
+
+/* ---------- 5. Tính năng ---------- */
+.page-3 {
+  height: 9.1rem;
+  background-image: var(--pageThree);
+  background-position: center top;
+}
+
+.features-box {
+  top: 2.15rem;
+  left: 50%;
+  width: 11.2rem;
+  height: 6.3rem;
+  text-align: center;
+  transform: translateX(-50%);
+  transform-origin: center;
+}
+
+/* hai mép slider mờ dần */
+.features-swiper {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+}
+
+.features-swiper .swiper-slide {
+  width: 9.75rem;
+  height: 5.76rem;
+}
+
+.features-img {
+  width: 9.75rem;
+  height: 5.76rem;
+  display: inline-block;
+}
+
+/* biến thể ảnh dọc: 3 cột */
+.vertical-box {
+  width: 10rem;
+}
+
+.vertical-box .features-swiper .swiper-slide {
+  width: 3.24rem;
+  height: 5.76rem;
+}
+
+.vertical-box .features-img {
+  width: 3.24rem;
+  height: 5.76rem;
+}
+
+.features-swiper .swiper-pagination {
+  bottom: 0;
+}
+
+.features-swiper .swiper-pagination-bullet {
+  width: .17rem;
+  height: .17rem;
+  margin: 0 .2rem;
+  background: var(--dian, none) 50% 50% / 100% 100% no-repeat;
+  opacity: 1;
+}
+
+.features-swiper .swiper-pagination-bullet-active {
+  background: var(--dianActive, none) 50% 50% / 100% 100% no-repeat;
+}
+
+.feature-prev,
+.feature-next {
+  width: .61rem;
+  height: .61rem;
+  top: 50%;
+  margin-top: -.45rem;
+  z-index: 11;
+  cursor: pointer;
+  transition: all .3s;
+}
+
+.feature-prev {
+  left: -.8rem;
+}
+
+.feature-next {
+  right: -.8rem;
+}
+
+.feature-prev:hover {
+  transform: translateX(-.15rem);
+}
+
+.feature-next:hover {
+  transform: translateX(.15rem);
+}
+
+/* hiệu ứng vào của khối nhân vật */
+@keyframes role-left {
+  from {
+    transform: translateX(-2rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes role-right {
+  from {
+    transform: translateX(2rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes introduce-top {
+  from {
+    transform: translateY(1rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ---------- 6. Bốn dải màn hình ---------- */
+
+/* --- Desktop (từ 1180px): banner tin bên trái, danh sách bên phải --- */
+@media only screen and (min-width: 1180px) {
+  .bg-kv-1 {
+    display: block;
+  }
+
+  .index-btn {
+    top: var(--btnBoxPositionY1920, 6.9rem);
+  }
+
+  .page-module-1 .news-box {
+    width: 12rem;
+    height: 3.75rem;
+    margin: 2.7rem auto 0;
+    background: var(--homeNewsBgMain1920, none) 50% 50% / 100% 100% no-repeat;
+  }
+
+  .page-module-1 .rotation {
+    position: absolute;
+    top: -.2rem;
+    left: .3rem;
+    width: 5.39rem;
+    height: 3.67rem;
+  }
+
+  .page-module-1 .rotation .swiper-pagination {
+    text-align: right;
+  }
+
+  .page-module-1 .rotation .swiper-pagination-bullet {
+    width: .14rem;
+    height: .14rem;
+    margin: 0 .11rem 0 0;
+  }
+
+  .page-module-1 .news-wrap {
+    position: absolute;
+    top: .05rem;
+    left: 5.69rem;
+    width: 6.2rem;
+    height: 3.45rem;
+  }
+
+  .news-tab a {
+    font-size: .21rem;
+    margin-left: .26rem;
+  }
+
+  .news-content a {
+    height: .64rem;
+    margin-left: .3rem;
+    transition: all .3s;
+  }
+
+  .news-content a:hover {
+    transform: translateX(-.2rem);
+  }
+
+  .news-content a span,
+  .news-content a dfn {
+    font-size: .18rem;
+    line-height: .64rem;
+  }
+
+  .btn-more-pc {
+    display: block;
+  }
+}
+
+/* màn hẹp vừa (1180 – 1300px): không đủ chỗ cho hai nút mũi tên */
+@media only screen and (min-width: 1180px) and (max-width: 1300px) {
+  .feature-prev,
+  .feature-next {
+    display: none;
+  }
+}
+
+/* --- Màn lớn (từ 1921px): kế thừa desktop, chỉ nới kích thước --- */
+@media only screen and (min-width: 1921px) {
+  .page-index {
+    height: 12rem;
+  }
+
+  .index-btn {
+    top: var(--btnBoxPositionY4k, 9.5rem);
+  }
+
+  /* Từ 1921 tới ~2460px rem đã gần 100px nên chiều cao 12rem cao hơn tỉ lệ ảnh:
+     ảnh bị cắt mất hai bên (trang gốc cũng vậy). Chiều cao theo tỉ lệ ảnh thật
+     (--kvRatio do home.js gán), tới 12rem thì dừng – từ ~2460px trở lên giống thiết kế
+     màn lớn. Trình duyệt không hỗ trợ aspect-ratio thì giữ luật phía trên.
+     width: 100% để giới hạn chiều cao không kéo theo thu hẹp chiều rộng. */
+  @supports (aspect-ratio: 1920 / 937) {
+    .page-index {
+      width: 100%;
+      height: auto;
+      aspect-ratio: var(--kvRatio, 1920 / 937);
+      max-height: 12rem;
+    }
+
+    /* cụm nút tải giữ đúng khoảng cách tới đáy banner như thiết kế 12rem cao */
+    .index-btn {
+      top: calc(100% - 12rem + var(--btnBoxPositionY4k, 9.5rem));
+    }
+  }
+
+  .page-module-1 {
+    height: 8.9rem;
+  }
+
+  .page-module-1 .news-box {
+    margin-top: 3.2rem;
+  }
+
+  .page-2 {
+    height: 8.2rem;
+  }
+
+  .blacksmith {
+    width: 16rem;
+  }
+
+  .blacksmith-role-name {
+    right: 1.5rem;
+  }
+
+  .blacksmith-introduce {
+    width: 8rem;
+    height: 3rem;
+    top: 3rem;
+    right: 1.5rem;
+  }
+
+  .role-tab {
+    right: 3rem;
+  }
+
+  .blacksmith.layout-reverse .blacksmith-role-name,
+  .blacksmith.layout-reverse .blacksmith-introduce {
+    right: auto;
+    left: 1.5rem;
+  }
+
+  .blacksmith.layout-reverse .role-tab {
+    right: auto;
+    left: 3rem;
+  }
+
+  .page-3 {
+    height: 12.5rem;
+  }
+
+  .features-box {
+    top: 3.5rem;
+  }
+}
+
+/* --- Tablet (769 – 1179px): các khối xếp dọc, khối cao hơn --- */
+@media only screen and (min-width: 769px) and (max-width: 1179px) {
+  .bg-kv-1 {
+    display: block;
+  }
+
+  .page-index {
+    height: 5.37rem;
+  }
+
+  .index-btn {
+    top: var(--btnBoxPositionY1179, 7rem);
+  }
+
+  /* tin tức: banner trên, khung tab + danh sách dưới */
+  .page-module-1 {
+    height: 15.5rem;
+    background-image: var(--pageMoOne);
+    background-position: center top;
+  }
+
+  .page-module-1 .news-box {
+    width: 6.9rem;
+    margin: 3rem auto 0;
+  }
+
+  .page-module-1 .rotation {
+    width: 6.9rem;
+    height: 4.7rem;
+  }
+
+  .page-module-1 .rotation .swiper-pagination-bullet {
+    width: .2rem;
+    height: .2rem;
+  }
+
+  .page-module-1 .news-wrap {
+    position: relative;
+    width: 6.9rem;
+    height: 3.14rem;
+    margin-top: .24rem;
+    overflow: hidden;
+    background: var(--homeNewsBgMain768, none) 50% 50% / 100% 100% no-repeat;
+  }
+
+  .news-tab {
+    width: 6.5rem;
+    margin: 0 auto;
+    padding-top: .13rem;
+    text-align: center;
+  }
+
+  .news-tab a {
+    font-size: .24rem;
+    margin: 0 .2rem;
+  }
+
+  .news-content {
+    width: 6.5rem;
+    margin: 0 auto;
+  }
+
+  .news-content a {
+    height: .55rem;
+    margin-left: .15rem;
+  }
+
+  .news-content a span,
+  .news-content a dfn {
+    font-size: .22rem;
+    line-height: .55rem;
+  }
+
+  .btn-more-mobile {
+    display: block;
+  }
+
+  /* nhân vật: khối cao hơn, ảnh và phần mô tả thu nhỏ */
+  .page-2 {
+    height: 11.18rem;
+    background-image: var(--pageMoTwo);
+    background-position: center top;
+  }
+
+  .blacksmith {
+    width: 10rem;
+    height: 85%;
+  }
+
+  .blacksmith-role-name {
+    width: 4.1rem;
+    height: .5rem;
+    top: 2.8rem;
+  }
+
+  .blacksmith-role {
+    height: 50%;
+    bottom: 10%;
+    left: .55rem;
+  }
+
+  .blacksmith-introduce {
+    width: 4rem;
+    height: 3.1rem;
+    top: 3.7rem;
+    right: .1rem;
+  }
+
+  .blacksmith-introduce div p {
+    font-size: .22rem;
+    line-height: .4rem;
+    padding-right: .05rem;
+  }
+
+  .role-tab {
+    right: 50%;
+    transform: translateX(50%);
+  }
+
+  .blacksmith.layout-reverse .blacksmith-role {
+    left: auto;
+    right: .55rem;
+  }
+
+  .blacksmith.layout-reverse .blacksmith-role-name {
+    right: auto;
+    left: 0;
+  }
+
+  .blacksmith.layout-reverse .blacksmith-introduce {
+    right: auto;
+    left: .1rem;
+  }
+
+  .blacksmith.layout-reverse .role-tab {
+    left: auto;
+  }
+
+  /* tính năng: thu nhỏ, bỏ nút mũi tên, kéo để xem */
+  .features-box {
+    transform: translateX(-50%) scale(.7);
+  }
+
+  .feature-prev,
+  .feature-next {
+    display: none;
+  }
+
+  .vertical-box {
+    transform: translateX(-50%) scale(1.05);
+  }
+}
+
+/* --- Mobile (tới 768px) --- */
+@media only screen and (max-width: 768px) {
+  .bg-kv-0 {
+    display: block;
+  }
+
+  .page-index {
+    height: 10.26rem;
+  }
+
+  .index-btn {
+    width: 37%;
+    top: var(--btnBoxPositionY768, 8rem);
+  }
+
+  .index-btn a {
+    width: 100%;
+    margin: .1rem 0;
+  }
+
+  /* kiểu "tile": 3 nút một hàng. "tile-two": 2 nút một hàng */
+  .index-btn.tile {
+    width: 96%;
+  }
+
+  .index-btn.tile a {
+    width: 30%;
+    margin: 0 1.666666%;
+  }
+
+  .index-btn.tile-two {
+    width: 62.6%;
+  }
+
+  .index-btn.tile-two a {
+    width: 46%;
+    margin: .1rem 2%;
+  }
+
+  /* tin tức: giống tablet, khối thấp hơn */
+  .page-module-1 {
+    height: 11.93rem;
+    background-image: var(--pageMoOne);
+    background-position: center top;
+  }
+
+  .page-module-1 .news-box {
+    width: 6.9rem;
+    margin: 2rem auto 0;
+  }
+
+  .page-module-1 .rotation {
+    width: 6.9rem;
+    height: 4.7rem;
+  }
+
+  .page-module-1 .rotation .swiper-pagination-bullet {
+    width: .2rem;
+    height: .2rem;
+  }
+
+  .page-module-1 .news-wrap {
+    position: relative;
+    width: 6.9rem;
+    height: 3.14rem;
+    margin-top: .24rem;
+    overflow: hidden;
+    background: var(--homeNewsBgMain768, none) 50% 50% / 100% 100% no-repeat;
+  }
+
+  .news-tab {
+    width: 6.5rem;
+    margin: 0 auto;
+    padding-top: .1rem;
+    text-align: center;
+  }
+
+  .news-tab a {
+    font-size: .24rem;
+    margin: 0 .2rem;
+  }
+
+  .news-content {
+    width: 6.5rem;
+    margin: 0 auto;
+  }
+
+  .news-content a {
+    height: .55rem;
+    margin-left: .15rem;
+  }
+
+  .news-content a span,
+  .news-content a dfn {
+    font-size: .22rem;
+    line-height: .55rem;
+  }
+
+  .btn-more-mobile {
+    display: block;
+  }
+
+  /* nhân vật: dùng ảnh mobile, tên ở trên phải */
+  .page-2 {
+    height: 7.18rem;
+    background-image: var(--pageMoTwo);
+    background-position: center top;
+  }
+
+  .blacksmith {
+    width: 100%;
+  }
+
+  .blacksmith-role-name {
+    width: 4.1rem;
+    height: .5rem;
+  }
+
+  .blacksmith-role-name .pc-role-name {
+    display: none;
+  }
+
+  .blacksmith-role-name .m-role-name {
+    display: inline-block;
+  }
+
+  .blacksmith-role {
+    height: 50%;
+    bottom: 30%;
+  }
+
+  .blacksmith-role-1920 {
+    display: none;
+  }
+
+  .blacksmith-role-768 {
+    display: block;
+  }
+
+  .blacksmith-introduce {
+    width: 4rem;
+    height: 3.1rem;
+    right: .1rem;
+  }
+
+  .blacksmith-introduce .pc-introduce {
+    display: none;
+  }
+
+  .blacksmith-introduce .m-introduce {
+    display: block;
+  }
+
+  .blacksmith-introduce div p {
+    font-size: .22rem;
+    line-height: .4rem;
+    padding-right: .05rem;
+  }
+
+  .role-tab {
+    right: 50%;
+    transform: translateX(50%);
+  }
+
+  .blacksmith.layout-reverse .blacksmith-role {
+    left: auto;
+    right: 0;
+  }
+
+  .blacksmith.layout-reverse .blacksmith-role-name {
+    right: auto;
+    left: 0;
+  }
+
+  .blacksmith.layout-reverse .blacksmith-introduce {
+    right: auto;
+    left: .1rem;
+  }
+
+  .blacksmith.layout-reverse .role-tab {
+    left: auto;
+  }
+
+  /* tính năng */
+  .page-3 {
+    height: 7.42rem;
+    background-image: var(--pageMoThree);
+    background-position: center top;
+  }
+
+  .features-box {
+    top: 1rem;
+    transform: translateX(-50%) scale(.7);
+  }
+
+  .vertical-box {
+    top: 1.3rem;
+    transform: translateX(-50%) scale(.9);
+  }
+}
