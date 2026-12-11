@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="vi" data-deflang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sự kiện — MU ARENA</title>
+<meta name="description" content="Cày cuốc chuẩn Season 6, sự kiện mỗi ngày, cộng đồng đông vui. Tải game và tham chiến ngay hôm nay.">
+<meta name="theme-color" content="#0a0d14">
+<meta property="og:title" content="MU ARENA — MU Online">
+<meta property="og:description" content="Huyền thoại MU trở lại — chơi trên PC, Android và iOS cùng một tài khoản.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="../images/logo_arena_app.png">
+<link rel="apple-touch-icon" href="../images/logo_arena_app.png">
+<link rel="stylesheet" href="../assets/css/landing.css">
+<link rel="stylesheet" href="../assets/css/landing-webplay.css">
+<style>
+  /* Nen hero thay doi theo config -> phai inline, phan CSS con lai o /assets/css/landing.css */
+    /* Video nen: nam duoi cung, lop phu toi ::after de chu noi ro */
+  .hero-vid{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2}
+  .hero::after{content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(10,13,20,.6), rgba(10,13,20,.38) 45%, var(--bg) 97%)}
+  </style>
+<!-- Ban tinh: van hien noi dung khi trinh duyet tat JS -->
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+</head>
+<body id="top">
+
+<nav class="nav" id="mainNav" aria-label="Menu chính">
+  <a class="brand" href="../index.html#top">
+    <img class="brand-logo" src="../images/logo_arena_app.png" alt="" width="300" height="300">    <span class="brand-tx">MU ARENA</span>
+  </a>
+  <div class="nav-status">
+        <span class="nav-online">
+      <span class="nav-online-dot"></span>
+      <b>2,401</b>
+      <span class="nav-online-lbl" data-vi="đang online" data-en="online" data-th="ออนไลน์" data-fil="online" data-ms="dalam talian">đang online</span>
+    </span>
+        <span class="nav-clock" data-h="14" data-m="48" data-s="49">
+      <i class="nav-clock-ico">🕐</i>
+      <span data-vi="Giờ máy chủ:" data-en="Server time:" data-th="เวลาเซิร์ฟเวอร์:" data-fil="Oras ng server:" data-ms="Masa pelayan:">Giờ máy chủ:</span>
+      <b class="nav-clock-val">14:48:49</b>
+    </span>
+  </div>
+  <button type="button" class="burger" id="navBurger" aria-label="Mở menu">☰</button>
+  <div class="nav-links" id="navLinks">
+    <a href="../index.html#top" data-vi="Trang chủ" data-en="Home" data-th="หน้าแรก" data-fil="Home" data-ms="Laman Utama">Trang chủ</a>
+    <a href="../index.html#gioithieu" data-vi="Giới thiệu" data-en="About" data-th="แนะนำ" data-fil="Tungkol" data-ms="Pengenalan">Giới thiệu</a>
+    <a href="../index.html#tintuc" data-vi="Tin tức" data-en="News" data-th="ข่าวสาร" data-fil="Balita" data-ms="Berita">Tin tức</a>    <a href="../ranking.html" data-vi="Xếp hạng" data-en="Rankings" data-th="จัดอันดับ" data-fil="Ranking" data-ms="Kedudukan">Xếp hạng</a>
+    <a href="../index.html#taigame" data-vi="Tải game" data-en="Download" data-th="ดาวน์โหลด" data-fil="I-download" data-ms="Muat Turun">Tải game</a>
+        <a class="cta" href="https://id.arenaglobal.asia/" data-vi="Tài khoản" data-en="Account" data-th="บัญชี" data-fil="Account" data-ms="Akaun">Tài khoản</a>
+        <!-- Dropdown chon ngon ngu (co SVG tu class Flags dung chung voi UserCP) -->
+        <div class="lang-dd" id="langDd">
+      <button type="button" class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false">
+        <span class="flag" id="langBtnFlag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><g fill="#b22234"><rect width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/><rect y="12.31" width="30" height="1.54"/><rect y="15.38" width="30" height="1.54"/><rect y="18.46" width="30" height="1.54"/></g><rect width="12" height="10.77" fill="#3c3b6e"/></svg></span>
+        <span id="langBtnLabel">EN</span><span class="caret">▼</span>
+      </button>
+      <div class="lang-menu" id="langMenu" hidden role="listbox">
+                <button type="button" data-setlang="en">
+          <span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><g fill="#b22234"><rect width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/><rect y="12.31" width="30" height="1.54"/><rect y="15.38" width="30" height="1.54"/><rect y="18.46" width="30" height="1.54"/></g><rect width="12" height="10.77" fill="#3c3b6e"/></svg></span>English        </button>
+                <button type="button" data-setlang="vi">
+          <span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#da251d"/><path fill="#ff0" transform="translate(15 10) scale(1.25)" d="M0,-5 1.123,-1.545 4.755,-1.545 1.816,0.59 2.939,4.045 0,1.91 -2.939,4.045 -1.816,0.59 -4.755,-1.545 -1.123,-1.545Z"/></svg></span>Tiếng Việt        </button>
+                <button type="button" data-setlang="th">
+          <span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#a51931"/><rect y="3.33" width="30" height="13.34" fill="#f4f5f8"/><rect y="6.66" width="30" height="6.68" fill="#2d2a4a"/></svg></span>ไทย        </button>
+                <button type="button" data-setlang="fil">
+          <span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="10" fill="#0038a8"/><rect y="10" width="30" height="10" fill="#ce1126"/><path d="M0,0 13,10 0,20Z" fill="#fff"/><circle cx="4" cy="10" r="2.1" fill="#fcd116"/></svg></span>Filipino        </button>
+                <button type="button" data-setlang="ms">
+          <span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><g fill="#cc0001"><rect width="30" height="1.43"/><rect y="2.86" width="30" height="1.43"/><rect y="5.71" width="30" height="1.43"/><rect y="8.57" width="30" height="1.43"/><rect y="11.43" width="30" height="1.43"/><rect y="14.29" width="30" height="1.43"/><rect y="17.14" width="30" height="1.43"/></g><rect width="15" height="8.57" fill="#010066"/><circle cx="6" cy="4.3" r="2.6" fill="#fc0"/><circle cx="7.1" cy="4.3" r="2.2" fill="#010066"/><path fill="#fc0" transform="translate(10.5 4.3) scale(0.42)" d="M0,-5 1.123,-1.545 4.755,-1.545 1.816,0.59 2.939,4.045 0,1.91 -2.939,4.045 -1.816,0.59 -4.755,-1.545 -1.123,-1.545Z"/></svg></span>Bahasa Melayu        </button>
+              </div>
+    </div>
+  </div>
+</nav>
+<header class="hero">
+    <div class="hero-logo-wrap" style="--logo-img:url('../images/logo_arena.png')">
+    <img class="hero-logo" src="../images/logo_arena.png" alt="MU ARENA" width="500" height="468">
+    <span class="hero-logo-shine" aria-hidden="true"></span>
+  </div>
+      <video class="hero-vid" autoplay muted loop playsinline preload="auto"
+                  src="../images/background_new.mp4"></video>
+    <span class="eyebrow" data-vi="MU Online • Đa nền tảng • Miễn phí" data-en="MU Online • Cross-Platform • Free to Play" data-th="MU Online • ทุกแพลตฟอร์ม • เล่นฟรี" data-fil="MU Online • Cross-Platform • Libre" data-ms="MU Online • Pelbagai Platform • Percuma">MU Online • Đa nền tảng • Miễn phí</span>
+  <h1>MU ARENA</h1>
+  <p class="tagline" data-vi="Huyền thoại MU trở lại — chơi trên PC, Android và iOS cùng một tài khoản." data-en="The MU legend returns — play on PC, Android and iOS with one account." data-th="ตำนาน MU กลับมาแล้ว — เล่นบน PC, Android และ iOS ด้วยบัญชีเดียว" data-fil="Bumalik na ang alamat ng MU — laruin sa PC, Android at iOS gamit ang iisang account." data-ms="Legenda MU kembali — main di PC, Android dan iOS dengan satu akaun.">Huyền thoại MU trở lại — chơi trên PC, Android và iOS cùng một tài khoản.</p>
+  <p class="intro" data-vi="Cày cuốc chuẩn Season 6, sự kiện mỗi ngày, cộng đồng đông vui. Tải game và tham chiến ngay hôm nay." data-en="Classic Season 6 grind, daily events, an active community. Download and join the battle today." data-th="เก็บเวลสไตล์ Season 6 แท้ ๆ กิจกรรมทุกวัน คอมมูนิตี้คึกคัก ดาวน์โหลดและร่วมสนุกได้เลยวันนี้" data-fil="Klasikong Season 6 grind, araw-araw na events, masiglang komunidad. I-download at sumali ngayon." data-ms="Grind klasik Season 6, acara setiap hari, komuniti yang aktif. Muat turun dan sertai hari ini.">Cày cuốc chuẩn Season 6, sự kiện mỗi ngày, cộng đồng đông vui. Tải game và tham chiến ngay hôm nay.</p>
+  <div class="webplay-row">
+  <a class="btn-webplay" href="https://muweb.arenaglobal.asia/" rel="noopener">
+    <span class="wp-shine" aria-hidden="true"></span>
+    <span class="wp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+    <span class="wp-txt">
+      <span class="wp-title" data-vi="CHƠI NGAY TRÊN WEB" data-en="PLAY NOW ON WEB" data-th="เล่นทันทีบนเว็บ" data-fil="MAGLARO NA SA WEB" data-ms="MAIN SEKARANG DI WEB">CHƠI NGAY TRÊN WEB</span>
+      <span class="wp-sub" data-vi="Không cần tải • Vào game trong vài giây" data-en="No download • Jump in within seconds" data-th="ไม่ต้องดาวน์โหลด • เข้าเกมได้ในไม่กี่วินาที" data-fil="Walang download • Pasok agad sa ilang segundo" data-ms="Tanpa muat turun • Masuk dalam beberapa saat">Không cần tải • Vào game trong vài giây</span>
+    </span>
+  </a>
+</div>
+  <div class="cta-row">
+    <a class="btn btn-gold" href="../index.html#taigame" data-vi="⚔️ Tải game ngay" data-en="⚔️ Download Now" data-th="⚔️ ดาวน์โหลดเลย" data-fil="⚔️ I-download Ngayon" data-ms="⚔️ Muat Turun Sekarang">⚔️ Tải game ngay</a>
+    <a class="btn btn-ghost" href="https://id.arenaglobal.asia/usercp/index.php?p=register" data-vi="Đăng ký tài khoản" data-en="Create Account" data-th="สมัครบัญชี" data-fil="Gumawa ng Account" data-ms="Daftar Akaun">Đăng ký tài khoản</a>
+        <a class="btn btn-ghost" href="https://arenaglobal.asia/usercp/index.php?p=login" data-vi="Đăng nhập" data-en="Login" data-th="เข้าสู่ระบบ" data-fil="Mag-login" data-ms="Log Masuk">Đăng nhập</a>
+      </div>
+  <div class="meta">
+                <span data-vi="Phiên bản &lt;b&gt;Season 6 Custom&lt;/b&gt;" data-en="Version &lt;b&gt;Season 6 Custom&lt;/b&gt;" data-th="เวอร์ชัน &lt;b&gt;Season 6 Custom&lt;/b&gt;" data-fil="Bersyon &lt;b&gt;Season 6 Custom&lt;/b&gt;" data-ms="Versi &lt;b&gt;Season 6 Custom&lt;/b&gt;">Phiên bản <b>Season 6 Custom</b></span>
+          <span class="dot"></span>      <span data-vi="Miễn phí chơi" data-en="Free to play" data-th="เล่นฟรี" data-fil="Libreng laruin" data-ms="Percuma dimainkan">Miễn phí chơi</span>
+          <span class="dot"></span>      <span data-vi="Server hoạt động 24/7" data-en="Server online 24/7" data-th="เซิร์ฟเวอร์ออนไลน์ 24/7" data-fil="Online ang server 24/7" data-ms="Pelayan aktif 24/7">Server hoạt động 24/7</span>
+      </div>
+  </header>
+<section id="tintuc">
+  <div class="sec-head rv">
+    <span class="eyebrow" data-vi="Cập nhật mỗi ngày" data-en="Daily Updates" data-th="อัปเดตทุกวัน" data-fil="Araw-araw na Update" data-ms="Kemas Kini Harian">Cập nhật mỗi ngày</span>
+    <h2 data-vi="Tin tức &amp; Sự kiện" data-en="News &amp; Events" data-th="ข่าวสารและกิจกรรม" data-fil="Balita at Events" data-ms="Berita &amp; Acara">Tin tức &amp; Sự kiện</h2>
+  </div>
+
+  <div class="news-panel rv">
+    <!-- Tab phan loai -->
+    <div class="tabs">
+              <a class="" href="../index.html#tintuc" data-vi="Tất cả" data-en="All" data-th="ทั้งหมด" data-fil="Lahat" data-ms="Semua">Tất cả</a>
+              <a class="" href="../chuyen-muc/tin-tuc.html#tintuc" data-vi="Tin tức" data-en="News" data-th="ข่าวสาร" data-fil="Balita" data-ms="Berita">Tin tức</a>
+              <a class="cur" href="../chuyen-muc/su-kien.html#tintuc" data-vi="Sự kiện" data-en="Events" data-th="กิจกรรม" data-fil="Events" data-ms="Acara">Sự kiện</a>
+              <a class="" href="../chuyen-muc/bao-tri.html#tintuc" data-vi="Bảo trì" data-en="Maintenance" data-th="ปิดปรับปรุง" data-fil="Maintenance" data-ms="Penyelenggaraan">Bảo trì</a>
+              <a class="" href="../chuyen-muc/huong-dan.html#tintuc" data-vi="Hướng dẫn" data-en="Guide" data-th="คู่มือ" data-fil="Gabay" data-ms="Panduan">Hướng dẫn</a>
+          </div>
+
+            <ul class="news-list">
+            <li><a href="../tin-tuc/12-daily-event-schedule.html#tintuc">
+        <span class="badge" style="color:#5ad06c" data-vi="Sự kiện" data-en="Events" data-th="กิจกรรม" data-fil="Events" data-ms="Acara">Sự kiện</span>
+        <span class="news-tx">
+          <span class="news-ti">Daily Event Schedule</span>
+          <span class="news-ex"></span>
+        </span>
+        <span class="news-dt">09/08/2026</span>
+      </a></li>
+          </ul>
+    
+      </div>
+</section>
+<section id="taigame">
+  <div class="sec-head rv">
+    <span class="eyebrow" data-vi="Sẵn sàng tham chiến" data-en="Ready for Battle" data-th="พร้อมออกรบ" data-fil="Handa nang Lumaban" data-ms="Sedia Berjuang">Sẵn sàng tham chiến</span>
+    <h2 data-vi="Tải Game" data-en="Download" data-th="ดาวน์โหลด" data-fil="I-download" data-ms="Muat Turun">Tải Game</h2>
+  </div>
+  <nav class="downloads rv" aria-label="Tải game">
+    <a class="dl" href="https://cdn.arenaglobal.asia/CLIENT_MUARENA.exe" aria-label="Tải cho PC (Windows)">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.4 10.4 4.3v7.3H3V5.4Zm0 13.2 7.4 1.1v-7.2H3v6.1Zm8.3 1.2L21 21V12.6h-9.7v7.2ZM11.3 4.1 21 3v8.4h-9.7V4.1Z"/></svg></span>
+      <span class="tx"><span class="big" data-vi="Tải cho PC" data-en="Download for PC" data-th="ดาวน์โหลดสำหรับ PC" data-fil="I-download para sa PC" data-ms="Muat turun untuk PC">Tải cho PC</span><span class="sub">Windows 7 / 10 / 11 · 64-bit</span></span>
+    </a>
+    <a class="dl" href="https://cdn.arenaglobal.asia/apk/MU-ARENA_v38.apk" aria-label="Tải cho Android">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9h12v8.2A1.8 1.8 0 0 1 16.2 19H15v2.2a1.3 1.3 0 0 1-2.6 0V19h-.8v2.2a1.3 1.3 0 0 1-2.6 0V19H7.8A1.8 1.8 0 0 1 6 17.2V9Zm-2.6.2a1.3 1.3 0 0 1 2.6 0v5.4a1.3 1.3 0 0 1-2.6 0V9.2Zm14.6 0a1.3 1.3 0 0 1 2.6 0v5.4a1.3 1.3 0 0 1-2.6 0V9.2ZM7.6 8a4.5 4.5 0 0 1 8.8 0H7.6Zm1.2-3.3-.9-1.5a.35.35 0 0 1 .6-.36l.94 1.6a5.7 5.7 0 0 1 3.1 0l.94-1.6a.35.35 0 1 1 .6.35l-.9 1.5A4.5 4.5 0 0 1 15.8 7H8.2a4.5 4.5 0 0 1 .6-2.3ZM9.6 6a.7.7 0 1 0 0-1.4.7.7 0 0 0 0 1.4Zm4.8 0a.7.7 0 1 0 0-1.4.7.7 0 0 0 0 1.4Z"/></svg></span>
+      <span class="tx"><span class="big" data-vi="Tải cho Android" data-en="Download for Android" data-th="ดาวน์โหลดสำหรับ Android" data-fil="I-download para sa Android" data-ms="Muat turun untuk Android">Tải cho Android</span><span class="sub">Android 6.0+ · APK</span></span>
+    </a>
+    <a class="dl" href="https://testflight.apple.com/join/uQjMxrP9" target="_blank" rel="noopener" aria-label="Tải cho iOS">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2 1.6-3 1.7-3.05a3.7 3.7 0 0 0-2.9-1.57c-1.24-.13-2.42.72-3.05.72-.62 0-1.6-.7-2.63-.68A3.88 3.88 0 0 0 4.2 10c-1.4 2.44-.36 6.05 1 8.03.67.97 1.47 2.06 2.5 2.02 1-.04 1.38-.65 2.6-.65 1.2 0 1.55.65 2.6.63 1.08-.02 1.76-.99 2.42-1.96a8.6 8.6 0 0 0 1.09-2.24 3.6 3.6 0 0 1-2.21-3.29ZM14.4 6.2A3.5 3.5 0 0 0 15.23 3.6a3.56 3.56 0 0 0-2.32 1.2 3.33 3.33 0 0 0-.85 2.5 2.94 2.94 0 0 0 2.34-1.1Z"/></svg></span>
+      <span class="tx"><span class="big" data-vi="Tải cho iOS" data-en="Download for iOS" data-th="ดาวน์โหลดสำหรับ iOS" data-fil="I-download para sa iOS" data-ms="Muat turun untuk iOS">Tải cho iOS</span><span class="sub" data-vi="iOS 13.0+ · qua TestFlight" data-en="iOS 13.0+ · via TestFlight" data-th="iOS 13.0+ · ผ่าน TestFlight" data-fil="iOS 13.0+ · sa TestFlight" data-ms="iOS 13.0+ · melalui TestFlight">iOS 13.0+ · qua TestFlight</span></span>
+    </a>
+  </nav>
+</section>
+<section id="gioithieu">
+  <div class="sec-head rv">
+    <span class="eyebrow" data-vi="Vì sao chọn chúng tôi" data-en="Why Play Here" data-th="ทำไมต้องเล่นที่นี่" data-fil="Bakit Dito Maglaro" data-ms="Kenapa Main di Sini">Vì sao chọn chúng tôi</span>
+    <h2 data-vi="Giới thiệu máy chủ" data-en="About the Server" data-th="เกี่ยวกับเซิร์ฟเวอร์" data-fil="Tungkol sa Server" data-ms="Tentang Pelayan">Giới thiệu máy chủ</h2>
+  </div>
+  <div class="features">
+        <div class="feat-card rv">
+      <div class="fi">⚔️</div>
+      <h3 data-vi="Chuẩn Season 6" data-en="Classic Season 6" data-th="Season 6 แท้" data-fil="Klasikong Season 6" data-ms="Season 6 Klasik">Chuẩn Season 6</h3>
+      <p data-vi="Lối chơi nguyên bản, cân bằng 7 class, cày cuốc đúng chất MU." data-en="Original gameplay, 7 balanced classes, true MU grinding." data-th="เกมเพลย์ต้นฉบับ 7 คลาสสมดุล เก็บเวลสไตล์ MU แท้ ๆ" data-fil="Orihinal na gameplay, 7 balanseng class, tunay na MU grind." data-ms="Permainan asli, 7 kelas seimbang, grind MU sebenar.">Lối chơi nguyên bản, cân bằng 7 class, cày cuốc đúng chất MU.</p>
+    </div>
+        <div class="feat-card rv">
+      <div class="fi">📱</div>
+      <h3 data-vi="Đa nền tảng" data-en="Cross-Platform" data-th="ทุกแพลตฟอร์ม" data-fil="Cross-Platform" data-ms="Pelbagai Platform">Đa nền tảng</h3>
+      <p data-vi="PC, Android và iOS chung một thế giới, chung một tài khoản." data-en="PC, Android and iOS share one world, one account." data-th="PC, Android และ iOS โลกเดียวกัน บัญชีเดียวกัน" data-fil="Iisang mundo at iisang account sa PC, Android at iOS." data-ms="PC, Android dan iOS berkongsi satu dunia, satu akaun.">PC, Android và iOS chung một thế giới, chung một tài khoản.</p>
+    </div>
+        <div class="feat-card rv">
+      <div class="fi">🎁</div>
+      <h3 data-vi="Sự kiện mỗi ngày" data-en="Daily Events" data-th="กิจกรรมทุกวัน" data-fil="Araw-araw na Events" data-ms="Acara Harian">Sự kiện mỗi ngày</h3>
+      <p data-vi="Boss thế giới, Huyết Lâu, Quảng trường quỷ, đua top nhận thưởng." data-en="World bosses, Blood Castle, Devil Square, top races with rewards." data-th="บอสโลก, Blood Castle, Devil Square แข่งท็อปรับรางวัล" data-fil="World boss, Blood Castle, Devil Square, top race na may premyo." data-ms="Bos dunia, Blood Castle, Devil Square, saingan top berhadiah.">Boss thế giới, Huyết Lâu, Quảng trường quỷ, đua top nhận thưởng.</p>
+    </div>
+        <div class="feat-card rv">
+      <div class="fi">🛡️</div>
+      <h3 data-vi="Chống hack" data-en="Anti-Hack" data-th="ป้องกันแฮ็ก" data-fil="Anti-Hack" data-ms="Anti-Hack">Chống hack</h3>
+      <p data-vi="Hệ thống bảo vệ nhiều lớp, xử nghiêm gian lận, giữ server công bằng." data-en="Multi-layer protection keeps the server fair for everyone." data-th="ระบบป้องกันหลายชั้น จัดการโกงเด็ดขาด เซิร์ฟเวอร์ยุติธรรม" data-fil="Multi-layer na proteksyon para patas ang server para sa lahat." data-ms="Perlindungan berlapis memastikan pelayan adil untuk semua.">Hệ thống bảo vệ nhiều lớp, xử nghiêm gian lận, giữ server công bằng.</p>
+    </div>
+        <div class="feat-card rv">
+      <div class="fi">💎</div>
+      <h3 data-vi="Nạp thẻ tự động" data-en="Instant Top-up" data-th="เติมเงินอัตโนมัติ" data-fil="Instant Top-up" data-ms="Tambah Nilai Segera">Nạp thẻ tự động</h3>
+      <p data-vi="Nạp qua ngân hàng và USDT, cộng coin tự động trong vài giây." data-en="Bank &amp; USDT top-up, coins credited automatically in seconds." data-th="เติมผ่านธนาคารและ USDT รับคอยน์อัตโนมัติในไม่กี่วินาที" data-fil="Bank at USDT top-up, awtomatikong coins sa ilang segundo." data-ms="Topup bank &amp; USDT, koin masuk automatik dalam beberapa saat.">Nạp qua ngân hàng và USDT, cộng coin tự động trong vài giây.</p>
+    </div>
+        <div class="feat-card rv">
+      <div class="fi">🤝</div>
+      <h3 data-vi="Cộng đồng" data-en="Community" data-th="คอมมูนิตี้" data-fil="Komunidad" data-ms="Komuniti">Cộng đồng</h3>
+      <p data-vi="Fanpage và nhóm Discord hỗ trợ nhanh, admin online mỗi ngày." data-en="Fanpage &amp; Discord group with fast support, admins online daily." data-th="แฟนเพจและกลุ่มซัพพอร์ตตอบไว แอดมินออนไลน์ทุกวัน" data-fil="Fanpage at group na mabilis sumagot, online ang admin araw-araw." data-ms="Fanpage &amp; kumpulan sokongan pantas, admin online setiap hari.">Fanpage và nhóm Discord hỗ trợ nhanh, admin online mỗi ngày.</p>
+    </div>
+      </div>
+</section>
+<footer>
+  <div class="social" aria-label="Cộng đồng">
+        <a class="soc" href="https://www.facebook.com/ArenaMuOfWorld.VIP" target="_blank" rel="noopener" aria-label="Facebook">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.9h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94Z"/></svg>
+    </a>
+            <a class="soc" href="https://www.facebook.com/groups/3547811072068188" target="_blank" rel="noopener" aria-label="Nhóm Facebook">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2C6.48 2 2 6.24 2 11.47c0 2.98 1.45 5.63 3.72 7.36V22l3.4-1.87c.91.25 1.87.39 2.88.39 5.52 0 10-4.24 10-9.47C22 6.24 17.52 2 12 2Z"/>
+        <circle cx="8.5" cy="10.5" r="1.6" fill="#0d121c"/>
+        <circle cx="15.5" cy="10.5" r="1.6" fill="#0d121c"/>
+        <path d="M12 8.6c1.05 0 1.9.85 1.9 1.9s-.85 1.9-1.9 1.9-1.9-.85-1.9-1.9.85-1.9 1.9-1.9Z" fill="#0d121c"/>
+      </svg>
+    </a>
+            <a class="soc" href="https://discord.gg/YPHYs6zDSZ" target="_blank" rel="noopener" aria-label="Discord">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.3 5.34a17.6 17.6 0 0 0-4.35-1.35 12.3 12.3 0 0 0-.56 1.14 16.3 16.3 0 0 0-4.9 0 12 12 0 0 0-.57-1.14A17.5 17.5 0 0 0 4.6 5.35C1.85 9.42 1.1 13.39 1.47 17.3a17.7 17.7 0 0 0 5.4 2.73c.44-.6.82-1.23 1.15-1.9-.63-.23-1.23-.52-1.8-.86.15-.11.3-.23.44-.35a12.6 12.6 0 0 0 10.68 0c.15.13.3.24.44.35-.57.34-1.18.63-1.81.87.33.66.72 1.3 1.16 1.89a17.6 17.6 0 0 0 5.4-2.73c.43-4.53-.75-8.47-3.13-11.96ZM8.52 14.89c-1.04 0-1.9-.96-1.9-2.14 0-1.18.83-2.14 1.9-2.14s1.92.97 1.9 2.14c0 1.18-.84 2.14-1.9 2.14Zm6.96 0c-1.04 0-1.9-.96-1.9-2.14 0-1.18.84-2.14 1.9-2.14 1.07 0 1.92.97 1.9 2.14 0 1.18-.83 2.14-1.9 2.14Z"/></svg>
+    </a>
+      </div>
+    <div class="copy" data-vi="© 2026 MU ARENA. Tựa game MU Online." data-en="© 2026 MU ARENA. A MU Online server." data-th="© 2026 MU ARENA. เซิร์ฟเวอร์ MU Online" data-fil="© 2026 MU ARENA. Isang MU Online server." data-ms="© 2026 MU ARENA. Pelayan MU Online.">© 2026 MU ARENA. Tựa game MU Online.</div>
+</footer>
+
+
+<script src="../assets/js/landing.js"></script>
+</body>
+</html>

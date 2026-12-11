@@ -1,0 +1,57 @@
+/* Nut "CHOI NGAY TREN WEB" o hero landing — dung chung moi style (arena/ember/neon).
+   Noi bat: to hon nut thuong, nen gradient do-cam-vang chay, vien sang nhap nhay, vet sang quet ngang. */
+.webplay-row{margin-top:30px; display:flex; justify-content:center; width:100%}
+.webplay-row + .cta-row{margin-top:16px}
+
+.btn-webplay{
+  position:relative; overflow:hidden; isolation:isolate;
+  display:inline-flex; align-items:center; gap:16px; text-decoration:none; cursor:pointer;
+  padding:16px 38px 16px 22px; border-radius:16px; min-width:min(420px,100%);
+  color:#fff; text-align:left;
+  background:linear-gradient(110deg,#ff3d2e 0%,#ff7a1a 35%,#ffc23d 55%,#ff7a1a 75%,#ff3d2e 100%);
+  background-size:220% 100%;
+  border:2px solid rgba(255,236,170,.85);
+  box-shadow:0 0 0 0 rgba(255,122,26,.55), 0 14px 40px rgba(255,90,30,.45), inset 0 1px 0 rgba(255,255,255,.45);
+  animation:wp-flow 4s linear infinite, wp-pulse 2s ease-in-out infinite;
+  transition:transform .18s ease, filter .18s ease;
+}
+.btn-webplay:hover{transform:translateY(-2px) scale(1.02); filter:brightness(1.08)}
+.btn-webplay:active{transform:translateY(0) scale(.99)}
+
+.wp-ico{
+  flex:0 0 auto; display:grid; place-items:center; width:52px; height:52px; border-radius:50%;
+  background:rgba(255,255,255,.95); box-shadow:0 0 18px rgba(255,255,255,.75);
+}
+.wp-ico svg{width:26px; height:26px; fill:#ff4a1f; margin-left:4px}
+
+.wp-txt{display:flex; flex-direction:column; gap:3px; min-width:0}
+.wp-title{
+  font-weight:900; font-size:clamp(19px,3.2vw,24px); letter-spacing:.06em; line-height:1.1;
+  text-shadow:0 2px 0 rgba(120,20,0,.55), 0 0 18px rgba(255,255,255,.35);
+}
+.wp-sub{font-size:13px; font-weight:600; color:rgba(255,255,255,.92); text-shadow:0 1px 0 rgba(120,20,0,.5)}
+
+/* Vet sang quet ngang lap lai */
+.wp-shine{
+  position:absolute; top:0; left:-60%; width:45%; height:100%; z-index:-1; pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-20deg); animation:wp-shine 2.8s ease-in-out infinite;
+}
+
+@keyframes wp-flow{0%{background-position:0% 50%} 100%{background-position:220% 50%}}
+@keyframes wp-pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(255,122,26,.55), 0 14px 40px rgba(255,90,30,.45), inset 0 1px 0 rgba(255,255,255,.45)}
+  50%{box-shadow:0 0 0 12px rgba(255,122,26,0), 0 18px 52px rgba(255,90,30,.65), inset 0 1px 0 rgba(255,255,255,.45)}
+}
+@keyframes wp-shine{0%{left:-60%} 55%,100%{left:130%}}
+
+@media (max-width:640px){
+  .webplay-row{margin-top:24px}
+  .btn-webplay{width:100%; padding:14px 18px; gap:12px; justify-content:flex-start}
+  .wp-ico{width:44px; height:44px}
+  .wp-ico svg{width:22px; height:22px}
+  .wp-sub{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn-webplay, .wp-shine{animation:none}
+}
