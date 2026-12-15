@@ -299,7 +299,7 @@ html {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #0c1119;
+    background-color: rgb(210, 30, 33);
     opacity: 1;
     transition: opacity 0.5s ease;
 }
@@ -322,7 +322,7 @@ html {
     position: absolute;
     left: 50%;
     top: 50%;
-    width: calc(150 * var(--u));
+    width: calc(116 * var(--u));
     transform: translate(-50%, -50%);
 }
 
