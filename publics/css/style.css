@@ -47,6 +47,16 @@
     font-display: swap;
 }
 
+@keyframes lightSweep {
+    0% {
+        mask-position: 150% 0px;
+    }
+
+    100% {
+        mask-position: 0px 0px;
+    }
+}
+
 /* ---------- 1. Tokens ---------- */
 :root {
     --u: calc(100vw / 1920);
@@ -164,6 +174,18 @@ html {
 
 .invisible {
     visibility: hidden;
+}
+
+.lightSweep {
+    filter: brightness(2);
+    mask-image: -webkit-linear-gradient(-45deg, rgba(255, 255, 255, 0) 40%, rgb(255, 255, 255) 50%, rgba(255, 255, 255, 0) 60%);
+    mask-size: 300% 200%;
+    z-index: 1;
+    position: absolute;
+    animation: 3s linear 1s infinite normal none running lightSweep;
+    inset: 0px;
+    margin: auto;
+    overflow: hidden;
 }
 
 /* ---------- 3. Hiệu ứng chữ ---------- */
@@ -438,6 +460,7 @@ header #menu_mobile {
 }
 
 @media (max-width: 1023px) {
+
     /* z-index thấp hơn #backdrop (13) và #popup (15): mở popup thì header bị nền mờ che, không đè lên popup */
     header .main-header {
         position: fixed;
@@ -661,6 +684,20 @@ header #menu_mobile {
     z-index: 1;
     height: calc(1080 * var(--u));
     background-image: url("../images/tab1/bg-desk.webp");
+}
+
+.tab1 .logo-main-text {
+    position: absolute;
+    top: 1%;
+    left: 1.3%;
+    width: 9.8%;
+}
+
+.tab1 .text-award {
+    position: absolute;
+    top: 3.6%;
+    left: 12.6%;
+    width: 34%;
 }
 
 /* logo: (253, 125) 835 x 185 */
@@ -938,11 +975,72 @@ header #menu_mobile {
     pointer-events: none;
 }
 
+.tab1 .list-btn-redirect {
+    position: fixed;
+    top: 6%;
+    right: 2%;
+    z-index: 3;
+}
+
+.tab1 .list-btn-redirect .layout-redirect {
+    color: #fff;
+    border-radius: 2vw;
+    padding-inline: 0.2vw;
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    justify-content: end;
+    background-color: #000;
+    border-radius: 2vw;
+    overflow: hidden;
+}
+
+.tab1 .list-btn-redirect .layout-redirect a img {
+    width: 100%;
+    transition: .3s ease-out;
+}
+
+.tab1 .list-btn-redirect .layout-redirect a {
+    padding: 0.6vw 0.6vw;
+    cursor: pointer;
+    transition: .3s ease-out;
+    opacity: 1;
+    max-width: 5vw;
+    overflow: hidden;
+    transition: max-width 0.25s ease, opacity 0.25s ease, padding 0.25s ease;
+}
+
+.tab1 .list-btn-redirect .layout-redirect a:hover img {
+    opacity: .6;
+}
+
+.tab1 #btn-toggle-redirect img.hide {
+    transform: scaleX(-1);
+}
+
+.tab1 .list-btn-redirect .layout-redirect a.item.item.hide-item {
+    max-width: 0;
+    opacity: 0;
+    padding-inline: 0;
+}
+
 /* --- mobile: hero 640 x 1243 --- */
 @media (max-width: 1023px) {
+    .tab1 .list-btn-redirect {
+        display: none;
+    }
+
     .tab1 {
         height: calc(1243 * var(--u));
         background-image: url("../images/tab1/bg-mobi.webp");
+    }
+
+    .tab1 .logo-main-text {
+        display: none;
+    }
+
+    .tab1 .text-award {
+        display: none;
     }
 
     .tab1 .logo-text {
@@ -1044,9 +1142,17 @@ header #menu_mobile {
     animation: introPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-.tab1.intro-in #btn-action-tab1 .btn:nth-child(1) { animation-delay: 0.45s; }
-.tab1.intro-in #btn-action-tab1 .btn:nth-child(2) { animation-delay: 0.53s; }
-.tab1.intro-in #btn-action-tab1 .btn:nth-child(3) { animation-delay: 0.61s; }
+.tab1.intro-in #btn-action-tab1 .btn:nth-child(1) {
+    animation-delay: 0.45s;
+}
+
+.tab1.intro-in #btn-action-tab1 .btn:nth-child(2) {
+    animation-delay: 0.53s;
+}
+
+.tab1.intro-in #btn-action-tab1 .btn:nth-child(3) {
+    animation-delay: 0.61s;
+}
 
 /* nút đăng nhập đã có hiệu ứng phóng thu (zoomBtn) nên cho ảnh và chữ bên trong pop vào */
 .tab1.intro-in .frame-login img,
@@ -1067,33 +1173,94 @@ header #menu_mobile {
     animation: introRise 0.4s ease-out backwards;
 }
 
-.tab1.intro-in .day-labels span:nth-child(1) { animation-delay: 0.7s; }
-.tab1.intro-in .day-labels span:nth-child(2) { animation-delay: 0.75s; }
-.tab1.intro-in .day-labels span:nth-child(3) { animation-delay: 0.8s; }
-.tab1.intro-in .day-labels span:nth-child(4) { animation-delay: 0.85s; }
-.tab1.intro-in .day-labels span:nth-child(5) { animation-delay: 0.9s; }
-.tab1.intro-in .day-labels span:nth-child(6) { animation-delay: 0.95s; }
-.tab1.intro-in .day-labels span:nth-child(7) { animation-delay: 1s; }
+.tab1.intro-in .day-labels span:nth-child(1) {
+    animation-delay: 0.7s;
+}
+
+.tab1.intro-in .day-labels span:nth-child(2) {
+    animation-delay: 0.75s;
+}
+
+.tab1.intro-in .day-labels span:nth-child(3) {
+    animation-delay: 0.8s;
+}
+
+.tab1.intro-in .day-labels span:nth-child(4) {
+    animation-delay: 0.85s;
+}
+
+.tab1.intro-in .day-labels span:nth-child(5) {
+    animation-delay: 0.9s;
+}
+
+.tab1.intro-in .day-labels span:nth-child(6) {
+    animation-delay: 0.95s;
+}
+
+.tab1.intro-in .day-labels span:nth-child(7) {
+    animation-delay: 1s;
+}
 
 /* 14 ô quà: 7 ô "nhận miễn phí" rồi tới 7 ô "nạp 20K", mỗi ô cách 0,06s */
 .tab1.intro-in .item-list .item {
     animation: introPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-.tab1.intro-in .row-free .item:nth-child(1) { animation-delay: 0.85s; }
-.tab1.intro-in .row-free .item:nth-child(2) { animation-delay: 0.91s; }
-.tab1.intro-in .row-free .item:nth-child(3) { animation-delay: 0.97s; }
-.tab1.intro-in .row-free .item:nth-child(4) { animation-delay: 1.03s; }
-.tab1.intro-in .row-free .item:nth-child(5) { animation-delay: 1.09s; }
-.tab1.intro-in .row-free .item:nth-child(6) { animation-delay: 1.15s; }
-.tab1.intro-in .row-free .item:nth-child(7) { animation-delay: 1.21s; }
-.tab1.intro-in .row-charge .item:nth-child(1) { animation-delay: 1.27s; }
-.tab1.intro-in .row-charge .item:nth-child(2) { animation-delay: 1.33s; }
-.tab1.intro-in .row-charge .item:nth-child(3) { animation-delay: 1.39s; }
-.tab1.intro-in .row-charge .item:nth-child(4) { animation-delay: 1.45s; }
-.tab1.intro-in .row-charge .item:nth-child(5) { animation-delay: 1.51s; }
-.tab1.intro-in .row-charge .item:nth-child(6) { animation-delay: 1.57s; }
-.tab1.intro-in .row-charge .item:nth-child(7) { animation-delay: 1.63s; }
+.tab1.intro-in .row-free .item:nth-child(1) {
+    animation-delay: 0.85s;
+}
+
+.tab1.intro-in .row-free .item:nth-child(2) {
+    animation-delay: 0.91s;
+}
+
+.tab1.intro-in .row-free .item:nth-child(3) {
+    animation-delay: 0.97s;
+}
+
+.tab1.intro-in .row-free .item:nth-child(4) {
+    animation-delay: 1.03s;
+}
+
+.tab1.intro-in .row-free .item:nth-child(5) {
+    animation-delay: 1.09s;
+}
+
+.tab1.intro-in .row-free .item:nth-child(6) {
+    animation-delay: 1.15s;
+}
+
+.tab1.intro-in .row-free .item:nth-child(7) {
+    animation-delay: 1.21s;
+}
+
+.tab1.intro-in .row-charge .item:nth-child(1) {
+    animation-delay: 1.27s;
+}
+
+.tab1.intro-in .row-charge .item:nth-child(2) {
+    animation-delay: 1.33s;
+}
+
+.tab1.intro-in .row-charge .item:nth-child(3) {
+    animation-delay: 1.39s;
+}
+
+.tab1.intro-in .row-charge .item:nth-child(4) {
+    animation-delay: 1.45s;
+}
+
+.tab1.intro-in .row-charge .item:nth-child(5) {
+    animation-delay: 1.51s;
+}
+
+.tab1.intro-in .row-charge .item:nth-child(6) {
+    animation-delay: 1.57s;
+}
+
+.tab1.intro-in .row-charge .item:nth-child(7) {
+    animation-delay: 1.63s;
+}
 
 /* khối lớn (logo, ruy băng, bảng): phóng từ 50% với một nhịp nảy nhẹ */
 @keyframes introGrow {
@@ -1153,6 +1320,7 @@ header #menu_mobile {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     /* không có animation thì hiện thẳng, kể cả khi chưa có .intro-in */
     .js .tab1:not(.intro-in) .logo-text,
     .js .tab1:not(.intro-in) .text-slogan,
@@ -1587,14 +1755,77 @@ header #menu_mobile {
 }
 
 /* animation-delay: lúc pop vào, rồi độ lệch pha của lúc trôi (số âm = đang trôi từ trước) */
-.tab3 .stage .cloud:nth-of-type(1) { --x: 200.24; --y: 291.4; --w: 589.52; --h: 289.83; --b: 2.81; animation-delay: 0s, -1s; }
-.tab3 .stage .cloud:nth-of-type(2) { --x: 501.26; --y: 81.75; --w: 592.43; --h: 242.32; --b: 1.67; animation-delay: 0.1s, -4.8s; }
-.tab3 .stage .cloud:nth-of-type(3) { --x: 585.2; --y: 361.54; --w: 715.74; --h: 358.49; --b: 6; animation-delay: 0.2s, -2.5s; }
-.tab3 .stage .cloud:nth-of-type(4) { --x: 959.66; --y: 155.23; --w: 864.08; --h: 393.67; --b: 2.83; animation-delay: 0.3s, -6s; }
-.tab3 .stage .cloud:nth-of-type(5) { --x: 1045.13; --y: 528.72; --w: 696.87; --h: 314.01; --b: 2.85; animation-delay: 0.4s, -3.7s; }
-.tab3 .stage .cloud:nth-of-type(6) { --x: 803.26; --y: 273.68; --w: 345.72; --h: 185.99; --b: 4.15; animation-delay: 0.5s, -5.2s; }
-.tab3 .stage .cloud:nth-of-type(7) { --x: 625.89; --y: 653.15; --w: 653.76; --h: 264.25; --b: 5.11; animation-delay: 0.6s, -1.9s; }
-.tab3 .stage .cloud:nth-of-type(8) { --x: 186.97; --y: 482.66; --w: 736.88; --h: 341.41; --b: 8.58; animation-delay: 0.7s, -6.8s; }
+.tab3 .stage .cloud:nth-of-type(1) {
+    --x: 200.24;
+    --y: 291.4;
+    --w: 589.52;
+    --h: 289.83;
+    --b: 2.81;
+    animation-delay: 0s, -1s;
+}
+
+.tab3 .stage .cloud:nth-of-type(2) {
+    --x: 501.26;
+    --y: 81.75;
+    --w: 592.43;
+    --h: 242.32;
+    --b: 1.67;
+    animation-delay: 0.1s, -4.8s;
+}
+
+.tab3 .stage .cloud:nth-of-type(3) {
+    --x: 585.2;
+    --y: 361.54;
+    --w: 715.74;
+    --h: 358.49;
+    --b: 6;
+    animation-delay: 0.2s, -2.5s;
+}
+
+.tab3 .stage .cloud:nth-of-type(4) {
+    --x: 959.66;
+    --y: 155.23;
+    --w: 864.08;
+    --h: 393.67;
+    --b: 2.83;
+    animation-delay: 0.3s, -6s;
+}
+
+.tab3 .stage .cloud:nth-of-type(5) {
+    --x: 1045.13;
+    --y: 528.72;
+    --w: 696.87;
+    --h: 314.01;
+    --b: 2.85;
+    animation-delay: 0.4s, -3.7s;
+}
+
+.tab3 .stage .cloud:nth-of-type(6) {
+    --x: 803.26;
+    --y: 273.68;
+    --w: 345.72;
+    --h: 185.99;
+    --b: 4.15;
+    animation-delay: 0.5s, -5.2s;
+}
+
+.tab3 .stage .cloud:nth-of-type(7) {
+    --x: 625.89;
+    --y: 653.15;
+    --w: 653.76;
+    --h: 264.25;
+    --b: 5.11;
+    animation-delay: 0.6s, -1.9s;
+}
+
+.tab3 .stage .cloud:nth-of-type(8) {
+    --x: 186.97;
+    --y: 482.66;
+    --w: 736.88;
+    --h: 341.41;
+    --b: 8.58;
+    animation-delay: 0.7s, -6.8s;
+}
 
 @keyframes cloudIn {
     0% {
@@ -1635,25 +1866,74 @@ header #menu_mobile {
  * Số hiệu: 1 Châu Âu, 2 Châu Á, 3 Châu Phi, 4 Châu Mỹ, 5 Châu Úc, 6 Nam Cực, 7 Bắc Cực.
  */
 .tab3 .piece[data-piece="1"],
-.tab3 .hole[data-piece="1"] { --x: 998; --y: 344; --cx: 990; --cy: 345; --rx: 165; --ry: 135; }
+.tab3 .hole[data-piece="1"] {
+    --x: 998;
+    --y: 344;
+    --cx: 990;
+    --cy: 345;
+    --rx: 165;
+    --ry: 135;
+}
 
 .tab3 .piece[data-piece="2"],
-.tab3 .hole[data-piece="2"] { --x: 1260.5; --y: 371.5; --cx: 1340; --cy: 375; --rx: 310; --ry: 235; }
+.tab3 .hole[data-piece="2"] {
+    --x: 1260.5;
+    --y: 371.5;
+    --cx: 1340;
+    --cy: 375;
+    --rx: 310;
+    --ry: 235;
+}
 
 .tab3 .piece[data-piece="3"],
-.tab3 .hole[data-piece="3"] { --x: 958; --y: 552; --cx: 940; --cy: 600; --rx: 165; --ry: 185; }
+.tab3 .hole[data-piece="3"] {
+    --x: 958;
+    --y: 552;
+    --cx: 940;
+    --cy: 600;
+    --rx: 165;
+    --ry: 185;
+}
 
 .tab3 .piece[data-piece="4"],
-.tab3 .hole[data-piece="4"] { --x: 622; --y: 647; --cx: 590; --cy: 480; --rx: 300; --ry: 400; }
+.tab3 .hole[data-piece="4"] {
+    --x: 622;
+    --y: 647;
+    --cx: 590;
+    --cy: 480;
+    --rx: 300;
+    --ry: 400;
+}
 
 .tab3 .piece[data-piece="5"],
-.tab3 .hole[data-piece="5"] { --x: 1453; --y: 714; --cx: 1460; --cy: 715; --rx: 175; --ry: 115; }
+.tab3 .hole[data-piece="5"] {
+    --x: 1453;
+    --y: 714;
+    --cx: 1460;
+    --cy: 715;
+    --rx: 175;
+    --ry: 115;
+}
 
 .tab3 .piece[data-piece="6"],
-.tab3 .hole[data-piece="6"] { --x: 998; --y: 853; --cx: 920; --cy: 868; --rx: 540; --ry: 75; }
+.tab3 .hole[data-piece="6"] {
+    --x: 998;
+    --y: 853;
+    --cx: 920;
+    --cy: 868;
+    --rx: 540;
+    --ry: 75;
+}
 
 .tab3 .piece[data-piece="7"],
-.tab3 .hole[data-piece="7"] { --x: 873; --y: 177; --cx: 860; --cy: 210; --rx: 260; --ry: 115; }
+.tab3 .hole[data-piece="7"] {
+    --x: 873;
+    --y: 177;
+    --cx: 860;
+    --cy: 210;
+    --rx: 260;
+    --ry: 115;
+}
 
 /*
  * Vùng mây tan: bản đồ không mây, chỉ hiện trong một elip quanh châu lục đã mở.
@@ -1714,13 +1994,47 @@ header #menu_mobile {
  * animation-delay: lúc pop vào, rồi lúc bắt đầu nhấp nhô;
  * --glow / --sway: độ lệch pha quầng sáng và độ lắc của từng huy hiệu.
  */
-.tab3 .stage .piece[data-piece="1"] { animation-delay: 0.5s, 1.2s; --glow: -1s; --sway: -1.1s; }
-.tab3 .stage .piece[data-piece="2"] { animation-delay: 0.6s, 2.8s; --glow: -1.6s; --sway: -2s; }
-.tab3 .stage .piece[data-piece="3"] { animation-delay: 0.7s, 1.9s; --glow: -2.2s; --sway: -0.6s; }
-.tab3 .stage .piece[data-piece="4"] { animation-delay: 0.8s, 3.4s; --glow: -0.8s; --sway: -2.6s; }
-.tab3 .stage .piece[data-piece="5"] { animation-delay: 0.9s, 1.5s; --glow: -1.9s; --sway: -1.5s; }
-.tab3 .stage .piece[data-piece="6"] { animation-delay: 1s, 2.4s; --glow: -2.6s; --sway: -0.9s; }
-.tab3 .stage .piece[data-piece="7"] { animation-delay: 1.1s, 3.1s; --glow: -1.3s; --sway: -2.3s; }
+.tab3 .stage .piece[data-piece="1"] {
+    animation-delay: 0.5s, 1.2s;
+    --glow: -1s;
+    --sway: -1.1s;
+}
+
+.tab3 .stage .piece[data-piece="2"] {
+    animation-delay: 0.6s, 2.8s;
+    --glow: -1.6s;
+    --sway: -2s;
+}
+
+.tab3 .stage .piece[data-piece="3"] {
+    animation-delay: 0.7s, 1.9s;
+    --glow: -2.2s;
+    --sway: -0.6s;
+}
+
+.tab3 .stage .piece[data-piece="4"] {
+    animation-delay: 0.8s, 3.4s;
+    --glow: -0.8s;
+    --sway: -2.6s;
+}
+
+.tab3 .stage .piece[data-piece="5"] {
+    animation-delay: 0.9s, 1.5s;
+    --glow: -1.9s;
+    --sway: -1.5s;
+}
+
+.tab3 .stage .piece[data-piece="6"] {
+    animation-delay: 1s, 2.4s;
+    --glow: -2.6s;
+    --sway: -0.9s;
+}
+
+.tab3 .stage .piece[data-piece="7"] {
+    animation-delay: 1.1s, 3.1s;
+    --glow: -1.3s;
+    --sway: -2.3s;
+}
 
 @keyframes pieceIn {
     0% {
@@ -1745,6 +2059,7 @@ header #menu_mobile {
 }
 
 @keyframes pieceBob {
+
     0%,
     100% {
         translate: 0 0;
@@ -1766,6 +2081,7 @@ header #menu_mobile {
 }
 
 @keyframes pieceGlow {
+
     0%,
     100% {
         filter: drop-shadow(0 0 0 rgba(255, 200, 90, 0));
@@ -1795,6 +2111,7 @@ header #menu_mobile {
 }
 
 @keyframes pieceHit {
+
     0%,
     100% {
         scale: 1;
@@ -1832,6 +2149,7 @@ header #menu_mobile {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .tab3 .stage.floats-in .cloud,
     .tab3 .stage.floats-in .piece,
     .tab3 .stage.floats-in .piece img,
@@ -1960,13 +2278,47 @@ header #menu_mobile {
         filter: none;
     }
 
-    .tab3 .stage .cloud:nth-of-type(1) { --x: 199; --y: 265; --w: 588; }
-    .tab3 .stage .cloud:nth-of-type(2) { --x: 429; --y: 80; --w: 588; }
-    .tab3 .stage .cloud:nth-of-type(3) { --x: 414; --y: 406; --w: 756; }
-    .tab3 .stage .cloud:nth-of-type(4) { --x: 829; --y: 135; --w: 864; }
-    .tab3 .stage .cloud:nth-of-type(5) { --x: 1059; --y: 454; --w: 693; }
-    .tab3 .stage .cloud:nth-of-type(6) { --x: 602; --y: 253; --w: 369; }
-    .tab3 .stage .cloud:nth-of-type(7) { --x: 655; --y: 660; --w: 650; }
+    .tab3 .stage .cloud:nth-of-type(1) {
+        --x: 199;
+        --y: 265;
+        --w: 588;
+    }
+
+    .tab3 .stage .cloud:nth-of-type(2) {
+        --x: 429;
+        --y: 80;
+        --w: 588;
+    }
+
+    .tab3 .stage .cloud:nth-of-type(3) {
+        --x: 414;
+        --y: 406;
+        --w: 756;
+    }
+
+    .tab3 .stage .cloud:nth-of-type(4) {
+        --x: 829;
+        --y: 135;
+        --w: 864;
+    }
+
+    .tab3 .stage .cloud:nth-of-type(5) {
+        --x: 1059;
+        --y: 454;
+        --w: 693;
+    }
+
+    .tab3 .stage .cloud:nth-of-type(6) {
+        --x: 602;
+        --y: 253;
+        --w: 369;
+    }
+
+    .tab3 .stage .cloud:nth-of-type(7) {
+        --x: 655;
+        --y: 660;
+        --w: 650;
+    }
 
     .tab3 .stage .cloud:nth-of-type(8) {
         display: none;
@@ -1986,25 +2338,74 @@ header #menu_mobile {
     }
 
     .tab3 .piece[data-piece="1"],
-    .tab3 .hole[data-piece="1"] { --x: 880; --y: 330; --cx: 880; --cy: 335; --rx: 115; --ry: 100; }
+    .tab3 .hole[data-piece="1"] {
+        --x: 880;
+        --y: 330;
+        --cx: 880;
+        --cy: 335;
+        --rx: 115;
+        --ry: 100;
+    }
 
     .tab3 .piece[data-piece="2"],
-    .tab3 .hole[data-piece="2"] { --x: 1110; --y: 330; --cx: 1140; --cy: 335; --rx: 125; --ry: 105; }
+    .tab3 .hole[data-piece="2"] {
+        --x: 1110;
+        --y: 330;
+        --cx: 1140;
+        --cy: 335;
+        --rx: 125;
+        --ry: 105;
+    }
 
     .tab3 .piece[data-piece="3"],
-    .tab3 .hole[data-piece="3"] { --x: 985; --y: 480; --cx: 985; --cy: 490; --rx: 125; --ry: 115; }
+    .tab3 .hole[data-piece="3"] {
+        --x: 985;
+        --y: 480;
+        --cx: 985;
+        --cy: 490;
+        --rx: 125;
+        --ry: 115;
+    }
 
     .tab3 .piece[data-piece="4"],
-    .tab3 .hole[data-piece="4"] { --x: 700; --y: 440; --cx: 690; --cy: 440; --rx: 75; --ry: 110; }
+    .tab3 .hole[data-piece="4"] {
+        --x: 700;
+        --y: 440;
+        --cx: 690;
+        --cy: 440;
+        --rx: 75;
+        --ry: 110;
+    }
 
     .tab3 .piece[data-piece="5"],
-    .tab3 .hole[data-piece="5"] { --x: 1180; --y: 640; --cx: 1195; --cy: 640; --rx: 95; --ry: 100; }
+    .tab3 .hole[data-piece="5"] {
+        --x: 1180;
+        --y: 640;
+        --cx: 1195;
+        --cy: 640;
+        --rx: 95;
+        --ry: 100;
+    }
 
     .tab3 .piece[data-piece="6"],
-    .tab3 .hole[data-piece="6"] { --x: 940; --y: 790; --cx: 940; --cy: 790; --rx: 190; --ry: 80; }
+    .tab3 .hole[data-piece="6"] {
+        --x: 940;
+        --y: 790;
+        --cx: 940;
+        --cy: 790;
+        --rx: 190;
+        --ry: 80;
+    }
 
     .tab3 .piece[data-piece="7"],
-    .tab3 .hole[data-piece="7"] { --x: 960; --y: 190; --cx: 960; --cy: 200; --rx: 150; --ry: 95; }
+    .tab3 .hole[data-piece="7"] {
+        --x: 960;
+        --y: 190;
+        --cx: 960;
+        --cy: 200;
+        --rx: 150;
+        --ry: 95;
+    }
 
     /* HUD chuyển sang phải tiêu đề: bên phải huy hiệu 7 và phía trên huy hiệu 2 */
     .tab3 .game-hud {
@@ -2790,6 +3191,7 @@ footer .warning img {
 }
 
 @media (min-width: 1024px) {
+
     /* 2 dòng giới thiệu: chữ 27 đậm, cách dòng 43.5, nằm ngay dưới tiêu đề */
     #popup .shard-intro {
         font-size: calc(27 * var(--u));
@@ -2843,7 +3245,7 @@ footer .warning img {
         gap: calc(45.8 * var(--u));
     }
 
-    .shard-row + .shard-row {
+    .shard-row+.shard-row {
         margin-top: calc(30.5 * var(--u));
     }
 
@@ -2936,7 +3338,7 @@ footer .warning img {
         display: contents;
     }
 
-    .shard-row + .shard-row {
+    .shard-row+.shard-row {
         margin-top: 0;
     }
 
@@ -2972,6 +3374,7 @@ footer .warning img {
 
 /* nội dung dài hơn khung thì để cuộn, không bóp méo các khối */
 @media (max-width: 1023px) {
+
     .shard-code-row,
     .shard-label,
     .shard-list,

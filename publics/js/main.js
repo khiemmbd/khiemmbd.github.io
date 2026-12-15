@@ -987,6 +987,25 @@ $(function () {
         }
     });
 
+    let isOpen = true;
+
+        $("#btn-toggle-redirect").click(function() {
+            let items = $(".layout-redirect .item");
+            isOpen = !isOpen;
+
+            $(this).find("img").toggleClass("hide");
+
+            if (!isOpen) {
+                $(items.get().reverse()).each(function(index) {
+                    setTimeout(() => $(this).addClass("hide-item"), index * 60);
+                });
+            } else {
+                items.each(function(index) {
+                    setTimeout(() => $(this).removeClass("hide-item"), index * 60);
+                });
+            }
+        });
+
     /*
      * Hiện dần khi cuộn tới: hàng BXH (tab2), thẻ quà (tab4), sân chơi tab 3
      * (mây pop vào rồi trôi, huy hiệu pop vào rồi bồng bềnh — xem mục 11 trong style.css)
