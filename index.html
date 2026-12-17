@@ -1,946 +1,149 @@
 <!doctype html>
-<html lang="vi">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=1"
-    />
-    <title>Dòng Máu Anh Hùng</title>
-    <meta name="robots" content="index,follow" />
-    <meta name="revisit-after" content="1days" />
-    <meta name="googlebot" content="index,follow" />
-    <meta property="fb:app_id" content="100093797528251" />
-    <!-- TODO: cập nhật banner share khi upload ảnh lên CDN (file mẫu: publics/images/banner-share.webp) -->
-    <meta
-      property="og:image"
-      content="https://cdn.gzone.tech/website/gp01/recharge2026-12-14/publics/images/banner-share.webp"
-    />
-    <meta property="og:image:type" content="image/webp" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content="vi_VN" />
-    <meta property="og:site_name" content="Dòng Máu Anh Hùng" />
-    <meta property="og:title" content="Dòng Máu Anh Hùng" />
-    <meta
-      property="og:description"
-      content="Bloodline: Dòng Máu Anh Hùng - Siêu Phẩm Chiến Thuật Đẳng Cấp Châu Âu"
-    />
-    <!-- TODO: cập nhật URL thật của landing khi deploy -->
-    <meta property="og:url" content="https://dmah.zoneplay.vn/uu-dai-nap-24" />
-    <meta property="og:type" content="website" />
-
-    <link
-      rel="shortcut icon"
-      href="publics/images/tab1/logo-app.webp"
-      type="image/webp"
-    />
-    <!-- tải sớm font chữ + nền hero -->
-    <link
-      rel="preload"
-      href="publics/fonts/Philosopher-Regular.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="publics/fonts/Philosopher-Bold.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="publics/images/tab1/bg-desk.webp"
-      as="image"
-      media="(min-width: 1024px)"
-    />
-    <link
-      rel="preload"
-      href="publics/images/tab1/bg-mobi.webp"
-      as="image"
-      media="(max-width: 1023px)"
-    />
-    <link
-      rel="stylesheet"
-      href="https://dmah.zoneplay.vn/libs/toastr/toastr.min.css"
-    />
-    <link rel="stylesheet" href="publics/css/style.css?v=24" />
-    <!-- đánh dấu JS đang bật: các khối chờ animation mới được ẩn trước khi hiện -->
-    <script>
-      document.documentElement.classList.add("js");
-    </script>
-  </head>
-
-  <body>
-    <!-- ================= LOADING ================= -->
-    <div id="loading" class="active">
-      <div class="spinner"></div>
-      <img src="publics/images/logo-gzone.webp" class="logo" alt="Gzone" />
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070708">
+  <meta name="description" content="Lorenia Reborn — MU Season 6 Classic. Classic reset gameplay, eight character classes, free trading and custom guild and team PvP.">
+  <title>Lorenia Reborn — MU Season 6 Classic</title>
+  <link rel="icon" type="image/webp" href="assets/icon.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script src="vendor/jquery-3.7.1.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-in">
+      <a class="nav-brand" href="#home" aria-label="Lorenia Reborn home">
+        <img src="assets/icon.webp" width="40" height="40" alt="">
+        <span>Lorenia <em>Reborn</em></span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+      <nav id="main-nav" aria-label="Main navigation">
+        <a href="#server">Server Info</a>
+        <div class="nav-menu">
+          <button class="guide-toggle" aria-expanded="false" aria-controls="guide-menu">Guides <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button>
+          <div class="dropdown" id="guide-menu" hidden>
+            <a href="#characters">Character Classes</a>
+            <a href="#progression">Reset Progression</a>
+            <a href="#pvp">Custom PvP</a>
+            <button disabled title="Not available yet">Drop Rates <small>Coming soon</small></button>
+          </div>
+        </div>
+        <button disabled title="Coming soon">Roadmap</button>
+        <button disabled title="Coming soon">Item Lookup</button>
+        <button disabled title="Coming soon">Account</button>
+        <button class="nav-topup" disabled title="Coming soon">Top Up</button>
+        <a href="#rules">Rules</a>
+      </nav>
     </div>
+  </header>
 
-    <div id="content">
-      <!-- ==========================================================
-             HEADER (chỉ mobile): logo app + tên game + App Store + menu
-             ========================================================== -->
-      <header>
-        <div class="main-header">
-          <a class="logo" href="/">
-            <span class="logo-app">
-              <img
-                src="publics/images/tab1/logo-app.webp"
-                alt="Dòng Máu Anh Hùng"
-              />
-              <img
-                class="ic-flag"
-                src="publics/images/tab1/ic-flag.webp"
-                alt=""
-              />
-              <span class="gzone-bar"
-                ><img src="publics/images/tab1/logo-gzone-sm.webp" alt="Gzone"
-              /></span>
-            </span>
-            <p>Dòng Máu<br />Anh Hùng</p>
-          </a>
-
-          <a
-            class="btn-appstore"
-            href="https://apps.apple.com/vn/app/id6755216123"
-            target="_blank"
-            rel="noopener"
-          >
-            <img
-              class="ic-apple"
-              src="publics/images/tab1/ic-apple.svg"
-              alt=""
-            />
-            <span class="text">
-              <span class="small">Download on the</span>
-              <span class="big">App Store</span>
-            </span>
-          </a>
-
-          <div
-            id="btn-menu_mobile"
-            role="button"
-            aria-label="Menu"
-            onclick="handleMenuMobile()"
-          >
-            <div class="item_menu top"></div>
-            <div class="item_menu center"></div>
-            <div class="item_menu bottom"></div>
-          </div>
-        </div>
-
-        <div id="menu_mobile">
-          <a href="/">Trang chủ</a>
-          <a href="javascript:void(0);" onclick="getFanpageLink()">Fanpage</a>
-          <a href="javascript:void(0);" onclick="getGroupLink()">Cộng Đồng</a>
-          <a href="javascript:void(0);" onclick="logout()">Đăng xuất</a>
-        </div>
-      </header>
-
-      <!-- ==========================================================
-             TAB 1 — HERO: logo, thời gian, nút hành động, đăng nhập,
-                     bảng điểm danh hàng ngày          (1920 x 1080)
-             ========================================================== -->
-      <section class="tab1">
-        <div class="logo-main-text">
-          <img src="publics/images/logo-main-text.webp" width="100%" />
-          <img
-            src="publics/images/logo-main-text.webp"
-            class="lightSweep"
-            width="100%"
-          />
-        </div>
-
-        <div class="text-award">
-          <img src="publics/images/tab1/text-award.webp?=v5" width="100%" />
-          <img
-            src="publics/images/tab1/text-award.webp?=v5"
-            width="100%"
-            class="lightSweep"
-          />
-        </div>
-
-        <div class="logo-text">
-          <img src="publics/images/tab1/logo.webp" alt="Đêm Noel Diệu Kỳ" />
-          <img
-            src="publics/images/tab1/logo.webp"
-            alt="Đêm Noel Diệu Kỳ"
-            class="lightSweep"
-          />
-        </div>
-
-        <div class="text-slogan">
-          <img class="bg" src="publics/images/tab1/bg-slogan.webp" alt="" />
-          <p class="text-zoneplay">
-            ÁP DỤNG KHI NẠP TẠI <span>ZONEPLAY.VN</span>
-          </p>
-          <p class="text-time">
-            Thời Gian Còn Lại:
-            <span id="countdown-text">0 Ngày 0 Giờ 0 Phút 0 Giây</span>
-          </p>
-        </div>
-
-        <div id="btn-action-tab1" class="list-btn">
-          <div class="btn btn-blue" onclick="showHistory()">Lịch Sử</div>
-          <div class="btn btn-blue" onclick="openTheLe('home')">Hướng Dẫn</div>
-          <div class="btn btn-blue" onclick="checkRecharge()">Kiểm Tra Nạp</div>
-        </div>
-
-        <div class="frame-login btn-zoom" onclick="checkLogin()">
-          <img src="publics/images/tab1/btn-login.webp" alt="" />
-          <span>ĐĂNG NHẬP</span>
-        </div>
-        <p class="text-login text-outline">Đăng Nhập Hàng Ngày Nhận Huyết Ấn</p>
-
-        <!-- bảng điểm danh: hàng "nhận miễn phí" (type 1-7) + hàng "nạp 20K/ngày" (type 11-17) -->
-        <div class="list-item_daily">
-          <img class="bg" src="publics/images/tab1/bg-daily.webp" alt="" />
-          <p
-            class="title outline-behind"
-            data-text="ĐIỂM DANH HÀNG&#10;NGÀY NHẬN QUÀ"
-          >
-            <span class="text-gold">ĐIỂM DANH HÀNG<br />NGÀY NHẬN QUÀ</span>
-          </p>
-
-          <div class="day-labels text-gold">
-            <span>Ngày 1</span>
-            <span>Ngày 2</span>
-            <span>Ngày 3</span>
-            <span>Ngày 4</span>
-            <span>Ngày 5</span>
-            <span>Ngày 6</span>
-            <span>Ngày 7</span>
-          </div>
-
-          <div class="daily-row row-free">
-            <p class="label text-gold">Nhận Miễn Phí</p>
-            <div class="item-list">
-              <div class="item" data-type="1" onclick="getCode(1)">
-                <img class="bg-item" src="publics/images/bg-item.webp" alt="" />
-                <img
-                  class="icon"
-                  src="publics/images/tab1/item-diamond.webp"
-                  alt=""
-                />
-                <p class="name text-outline">Kim Cương<br />*200</p>
-              </div>
-              <div class="item" data-type="2" onclick="getCode(2)">
-                <img class="bg-item" src="publics/images/bg-item.webp" alt="" />
-                <img
-                  class="icon"
-                  src="publics/images/tab1/item-diamond.webp"
-                  alt=""
-                />
-                <p class="name text-outline">Kim Cương<br />*200</p>
-              </div>
-              <div class="item" data-type="3" onclick="getCode(3)">
-                <img class="bg-item" src="publics/images/bg-item.webp" alt="" />
-                <img
-                  class="icon"
-                  src="publics/images/tab1/item-diamond.webp"
-                  alt=""
-                />
-                <p class="name text-outline">Kim Cương<br />*200</p>
-              </div>
-              <div class="item" data-type="4" onclick="getCode(4)">
-                <img class="bg-item" src="publics/images/bg-item.webp" alt="" />
-                <img
-                  class="icon"
-                  src="publics/images/tab1/item-diamond.webp"
-                  alt=""
-                />
-                <p class="name text-outline">Kim Cương<br />*200</p>
-              </div>
-              <div class="item" data-type="5" onclick="getCode(5)">
-                <img class="bg-item" src="publics/images/bg-item.webp" alt="" />
-                <img
-                  class="icon"
-                  src="publics/images/tab1/item-diamond.webp"
-                  alt=""
-                />
-                <p class="name text-outline">Kim Cương<br />*200</p>
-              </div>
-              <div class="item" data-type="6" onclick="getCode(6)">
-                <img class="bg-item" src="publics/images/bg-item.webp" alt="" />
-                <img
-                  class="icon"
-                  src="publics/images/tab1/item-diamond.webp"
-                  alt=""
-                />
-                <p class="name text-outline">Kim Cương<br />*200</p>
-              </div>
-              <div class="item" data-type="7" onclick="getCode(7)">
-                <img class="bg-item" src="publics/images/bg-item.webp" alt="" />
-                <img
-                  class="icon"
-                  src="publics/images/tab1/item-diamond.webp"
-                  alt=""
-                />
-                <p class="name text-outline">Kim Cương<br />*200</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="daily-row row-charge">
-            <p class="label text-gold">Nạp 20K/ngày<br />Để Nhận</p>
-            <div class="item-list">
-              <div class="item" data-type="11" onclick="checkDailyRecharge(11)">
-                <img class="bg-item" src="publics/images/bg-item.webp" alt="" />
-                <img
-                  class="icon"
-                  src="publics/images/tab1/item-diamond.webp"
-                  alt=""
-                />
-                <p class="name text-outline">Kim Cương<br />*200</p>
-              </div>
-              <div class="item" data-type="12" onclick="checkDailyRecharge(12)">
-                <img class="bg-item" src="publics/images/bg-item.webp" alt="" />
-                <img
-                  class="icon"
-                  src="publics/images/tab1/item-diamond.webp"
-                  alt=""
-                />
-                <p class="name text-outline">Kim Cương<br />*200</p>
-              </div>
-              <div class="item" data-type="13" onclick="checkDailyRecharge(13)">
-                <img class="bg-item" src="publics/images/bg-item.webp" alt="" />
-                <img
-                  class="icon"
-                  src="publics/images/tab1/item-diamond.webp"
-                  alt=""
-                />
-                <p class="name text-outline">Kim Cương<br />*200</p>
-              </div>
-              <div class="item" data-type="14" onclick="checkDailyRecharge(14)">
-                <img class="bg-item" src="publics/images/bg-item.webp" alt="" />
-                <img
-                  class="icon"
-                  src="publics/images/tab1/item-diamond.webp"
-                  alt=""
-                />
-                <p class="name text-outline">Kim Cương<br />*200</p>
-              </div>
-              <div class="item" data-type="15" onclick="checkDailyRecharge(15)">
-                <img class="bg-item" src="publics/images/bg-item.webp" alt="" />
-                <img
-                  class="icon"
-                  src="publics/images/tab1/item-diamond.webp"
-                  alt=""
-                />
-                <p class="name text-outline">Kim Cương<br />*200</p>
-              </div>
-              <div class="item" data-type="16" onclick="checkDailyRecharge(16)">
-                <img class="bg-item" src="publics/images/bg-item.webp" alt="" />
-                <img
-                  class="icon"
-                  src="publics/images/tab1/item-diamond.webp"
-                  alt=""
-                />
-                <p class="name text-outline">Kim Cương<br />*200</p>
-              </div>
-              <div class="item" data-type="17" onclick="checkDailyRecharge(17)">
-                <img class="bg-item" src="publics/images/bg-item.webp" alt="" />
-                <img
-                  class="icon"
-                  src="publics/images/tab1/item-diamond.webp"
-                  alt=""
-                />
-                <p class="name text-outline">Kim Cương<br />*200</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="list-btn-redirect">
-          <div class="layout-redirect">
-            <a id="btn-toggle-redirect"
-              ><img src="publics/images/tab1/ic-hide.webp"
-            /></a>
-            <a href="javascript:void(0);" class="item"
-              ><img src="publics/images/tab1/ic-home.webp"
-            /></a>
-            <a href="javascript:void(0);" class="item"
-              ><img src="publics/images/tab1/ic-fb.webp"
-            /></a>
-            <a href="javascript:void(0);" class="item"
-              ><img src="publics/images/tab1/ic-commu.webp"
-            /></a>
-            <a href="javascript:void(0);" class="item"
-              ><img src="publics/images/tab1/ic-youtube.webp"
-            /></a>
-            <a
-              href="https://www.tiktok.com/@bloodline_dongmauanhhung"
-              target="_blank"
-              class="item"
-              ><img src="publics/images/tab1/ic-toptop.webp"
-            /></a>
-            <a href="https://zalo.me/g/zx7dxgbdckayzsgvnqzk" class="item"
-              ><img src="publics/images/tab1/ic-zalo.webp"
-            /></a>
-            <a
-              href="javascript:void(0);"
-              onclick="logout()"
-              target="_blank"
-              class="item"
-              ><img src="publics/images/tab1/ic-out.webp"
-            /></a>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==========================================================
-             LANDING: gộp 3 section sự kiện (giống cấu trúc landing cũ)
-             ========================================================== -->
-      <section class="landing">
-        <!-- TAB 2 — CÂY THÔNG ƯỚC NGUYỆN: rung cây nhận quà + BXH đua top (1920 x 1012) -->
-        <section class="tab2">
-          <img class="elm" src="publics/images/elm.webp" alt="" />
-
-          <h2 class="title title-script" data-text="CÂY THÔNG ƯỚC NGUYỆN">
-            <span>CÂY THÔNG ƯỚC NGUYỆN</span>
-          </h2>
-
-          <div class="img-tree">
-            <img
-              src="publics/images/tab2/img-tree.webp"
-              alt="Cây thông ước nguyện"
-            />
-          </div>
-
-          <div class="list-btn btn-side">
-            <div class="btn btn-blue" onclick="openTheLe('tree')">Thể Lệ</div>
-            <div class="btn btn-blue" onclick="openPopup('popup-tich-nap')">
-              Tích Nạp Nhận Quà
-            </div>
-            <div class="btn btn-blue" onclick="openPopup('popup-doi-diem')">
-              Đổi Quà
-            </div>
-            <div class="btn btn-blue" onclick="showHistory()">Lịch Sử</div>
-          </div>
-
-          <!-- BXH đua top (desktop) -->
-          <div class="frame-bxh">
-            <p class="title text-gold">BXH Đua Top</p>
-            <div class="bxh-head">
-              <span class="col-rank"><b class="text-gold">Hạng</b></span>
-              <span class="col-name"><b class="text-gold">Tên</b></span>
-              <span class="col-gift"><b class="text-gold">Quà</b></span>
-            </div>
-            <div class="bxh-body" id="bxh-body"></div>
-          </div>
-
-          <!-- BXH (mobile): mở bảng xếp hạng trong popup -->
-          <div class="btn-bxh" onclick="openPopup('popup-bxh')">
-            <img src="publics/images/tab2/img-bxh.webp" alt="BXH đua top" />
-            <span class="bxh-label">BXH</span>
-          </div>
-
-          <div class="btn btn-red btn-xemqua" onclick="showTreeRewards()">
-            Xem Quà
-          </div>
-
-          <div class="list-btn list-action">
-            <div class="btn btn-red" onclick="shakeTree(1)">Rung 1 Lần</div>
-            <div class="btn btn-red" onclick="shakeTree(10)">Rung 10 Lần</div>
-            <div class="btn btn-red" onclick="shakeTree(50)">Rung 50 Lần</div>
-          </div>
-        </section>
-
-        <!-- TAB 3 — SANTA VI VU: mỗi lượt Vi Vu mở ngẫu nhiên 1 trong 7 mảnh châu lục (1920 x 1079) -->
-        <section class="tab3">
-          <img class="elm" src="publics/images/elm.webp" alt="" />
-
-          <h2 class="title title-script" data-text="SANTA VI VU">
-            <span>SANTA VI VU</span>
-          </h2>
-
-          <!--
-                    Sân chơi 1920px căn giữa màn hình; mobile chỉ hiện phần giữa 640px như trong design.
-                    Thứ tự lớp: mây → .hole (bản đồ không mây, chỉ hiện trong vùng elip quanh châu lục đã mở)
-                    → .piece (huy hiệu số). Toạ độ mây và của từng mảnh nằm trong CSS: mây theo nth-of-type,
-                    mảnh theo data-piece (1 → 7).
-                -->
-          <div class="stage">
-            <img class="cloud" src="publics/images/tab3/cloud.webp" alt="" />
-            <img class="cloud" src="publics/images/tab3/cloud.webp" alt="" />
-            <img class="cloud" src="publics/images/tab3/cloud.webp" alt="" />
-            <img class="cloud" src="publics/images/tab3/cloud.webp" alt="" />
-            <img class="cloud" src="publics/images/tab3/cloud.webp" alt="" />
-            <img class="cloud" src="publics/images/tab3/cloud.webp" alt="" />
-            <img class="cloud" src="publics/images/tab3/cloud.webp" alt="" />
-            <img class="cloud" src="publics/images/tab3/cloud.webp" alt="" />
-
-            <i class="hole" data-piece="1"></i>
-            <i class="hole" data-piece="2"></i>
-            <i class="hole" data-piece="3"></i>
-            <i class="hole" data-piece="4"></i>
-            <i class="hole" data-piece="5"></i>
-            <i class="hole" data-piece="6"></i>
-            <i class="hole" data-piece="7"></i>
-
-            <div
-              class="piece"
-              data-piece="1"
-              role="img"
-              aria-label="Mảnh 1 - Châu Âu"
-            >
-              <img src="publics/images/tab3/piece-1.webp" alt="" />
-            </div>
-            <div
-              class="piece"
-              data-piece="2"
-              role="img"
-              aria-label="Mảnh 2 - Châu Á"
-            >
-              <img src="publics/images/tab3/piece-2.webp" alt="" />
-            </div>
-            <div
-              class="piece"
-              data-piece="3"
-              role="img"
-              aria-label="Mảnh 3 - Châu Phi"
-            >
-              <img src="publics/images/tab3/piece-3.webp" alt="" />
-            </div>
-            <div
-              class="piece"
-              data-piece="4"
-              role="img"
-              aria-label="Mảnh 4 - Châu Mỹ"
-            >
-              <img src="publics/images/tab3/piece-4.webp" alt="" />
-            </div>
-            <div
-              class="piece"
-              data-piece="5"
-              role="img"
-              aria-label="Mảnh 5 - Châu Úc"
-            >
-              <img src="publics/images/tab3/piece-5.webp" alt="" />
-            </div>
-            <div
-              class="piece"
-              data-piece="6"
-              role="img"
-              aria-label="Mảnh 6 - Nam Cực"
-            >
-              <img src="publics/images/tab3/piece-6.webp" alt="" />
-            </div>
-            <div
-              class="piece"
-              data-piece="7"
-              role="img"
-              aria-label="Mảnh 7 - Bắc Cực"
-            >
-              <img src="publics/images/tab3/piece-7.webp" alt="" />
-            </div>
-          </div>
-
-          <div class="game-hud" aria-live="polite">
-            <span
-              >Mảnh: <b id="santa-open">0</b>/<i id="santa-total">7</i></span
-            >
-            <span>Lượt: <b id="santa-turns">0</b></span>
-          </div>
-
-          <div class="list-btn btn-side">
-            <div class="btn btn-blue" onclick="openTheLe('santa')">Thể Lệ</div>
-            <div class="btn btn-blue" onclick="getTurn()">Nhận Lượt</div>
-            <div class="btn btn-blue" onclick="exchangeShard()">Đổi Mảnh</div>
-            <div class="btn btn-blue" onclick="openCollection()">
-              Bộ Sưu Tập
-            </div>
-            <div class="btn btn-blue" onclick="showHistory()">Lịch Sử</div>
-          </div>
-
-          <button
-            type="button"
-            class="btn btn-red btn-play"
-            onclick="playSantaGame()"
-          >
-            Vi Vu
+  <main id="main">
+    <div class="hero" id="home">
+      <video class="hero-bg" autoplay muted loop playsinline aria-hidden="true" tabindex="-1">
+        <source src="assets/main.webm" type="video/webm">
+      </video>
+      <div class="wrap">
+        <div class="hero-logo"><img src="assets/logo.webp" alt="Lorenia Reborn" width="1700" height="900" fetchpriority="high"></div>
+        <h1>MU Season 6 Classic</h1>
+        <p class="hero-concept">Classic MU gameplay with custom PvP modes</p>
+        <p class="lede">Return to the world you remember. Build your character through resets,<br class="desktop-break"> trade freely, and fight for your guild. No VIP. No Combat Power system.</p>
+        <div class="downloads" aria-label="Game platforms">
+          <button class="store" disabled title="Download link coming soon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f25022" d="M3 4.6 11 3.5v7.9H3z"/><path fill="#7fba00" d="M12 3.4 21 2v9.4h-9z"/><path fill="#00a4ef" d="M3 12.6h8v7.9L3 19.4z"/><path fill="#ffb900" d="M12 12.6h9V22l-9-1.4z"/></svg>
+            <span><small>PC client</small><b>Windows</b></span>
           </button>
-        </section>
-
-        <!-- TAB 4 — SHOP ĐỔI HUYẾT ẤN (1920 x 998) -->
-        <section class="tab4">
-          <img class="elm" src="publics/images/elm.webp" alt="" />
-
-          <h2 class="title title-script" data-text="SHOP ĐỔI HUYẾT ẤN">
-            <span>SHOP ĐỔI HUYẾT ẤN</span>
-          </h2>
-
-          <p class="text-infor">
-            Sử dụng huyết ấn nhận được từ sự kiện tích nạp để đổi thêm các phần
-            quà vô cùng hấp dẫn
-          </p>
-
-          <p class="frame-count invisible">
-            Huyết Ấn hiện có: <span id="count_huyetan">0</span>
-          </p>
-
-          <!-- dải thẻ quà: trên mobile cuộn ngang được (vuốt, phím mũi tên, hoặc thanh cuộn bên dưới) -->
-          <div
-            class="list-gift"
-            tabindex="0"
-            role="region"
-            aria-label="Danh sách quà đổi huyết ấn, cuộn ngang để xem thêm"
-          >
-            <div class="gift">
-              <img
-                class="bg-gift"
-                src="publics/images/tab4/bg-gift.webp"
-                alt=""
-              />
-              <img
-                class="item-img"
-                src="publics/images/tab4/item-1.webp"
-                alt=""
-              />
-              <div class="btn btn-red" onclick="exchangeShop(1)">
-                15 Huyết Ấn
-              </div>
-            </div>
-            <div class="gift">
-              <img
-                class="bg-gift"
-                src="publics/images/tab4/bg-gift.webp"
-                alt=""
-              />
-              <img
-                class="item-img"
-                src="publics/images/tab4/item-2.webp"
-                alt=""
-              />
-              <div class="btn btn-red" onclick="exchangeShop(2)">
-                25 Huyết Ấn
-              </div>
-            </div>
-            <div class="gift">
-              <img
-                class="bg-gift"
-                src="publics/images/tab4/bg-gift.webp"
-                alt=""
-              />
-              <img
-                class="item-img"
-                src="publics/images/tab4/item-3.webp"
-                alt=""
-              />
-              <div class="btn btn-red" onclick="exchangeShop(3)">
-                100 Huyết Ấn
-              </div>
-            </div>
-          </div>
-
-          <!-- thanh cuộn ngang (mobile) của dải thẻ quà — xem initScrollbarX() trong main.js -->
-          <div
-            class="scrollbar-x"
-            data-target=".tab4 .list-gift"
-            aria-hidden="true"
-          >
-            <div class="scrollbar-x-thumb"></div>
-          </div>
-        </section>
-      </section>
-
-      <!-- ==========================================================
-             FOOTER (1920 x 272) — cấu trúc giữ như landing cũ:
-             .logo (gzone + ảnh 18+ + badge giấy phép) / .main-content / .warning
-             Desktop: .logo chỉ hiện logo gzone, ảnh 18+ + badge giấy phép nằm bên phải (.warning).
-             Mobile: gộp về một hàng .logo căn giữa, ẩn .warning.
-             ========================================================== -->
-      <footer>
-        <div class="content">
-          <div class="logo">
-            <img
-              src="publics/images/logo-gzone.webp"
-              class="logo-gzone"
-              alt="Gzone"
-            />
-            <img
-              src="publics/images/footer-warning.webp"
-              class="footer-warning"
-              alt="Chơi quá 180 phút một ngày sẽ ảnh hưởng xấu đến sức khỏe"
-            />
-            <a
-              href="https://giayphep.abei.gov.vn/g1/131880"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Giấy phép trò chơi điện tử G1"
-            >
-              <img
-                src="https://giayphep.abei.gov.vn/images/license/GameG1.svg"
-                width="100%"
-                alt=""
-              />
-            </a>
-          </div>
-
-          <div class="main-content">
-            <p>
-              <a href="https://gzone.vn" target="_blank">About Gzone</a> |
-              <a href="http://gzone.vn/rules" target="_blank">Điều Khoản</a> |
-              <a href="https://id.zoneplay.vn" target="_blank">Tài Khoản</a> |
-              <a href="https://zoneplay.vn/payment" target="_blank">Nạp Thẻ</a>
-              |
-              <a href="https://id.zoneplay.vn/support" target="_blank"
-                >Hỗ trợ KH</a
-              >
-            </p>
-            <p>Bản quyền © 2020 Gzone</p>
-            <p>Email: Hotro@Gzone.vn | Hotline: 1900 088 885</p>
-            <p>Thời gian: 8:00 - 22:00 tất cả các ngày (GMT + 7)</p>
-            <p>
-              Quyết định phê duyệt nội dung kịch bản trò chơi điện tử G1 trên
-              mạng: Số 66/QĐ-PTTH&amp;TTĐT cấp ngày 10/02/2026
-            </p>
-            <p>Chơi quá 180 phút một ngày sẽ ảnh hưởng xấu đến sức khỏe</p>
-            <p>Chịu trách nhiệm nội dung: Ông Bùi Đức Hồng</p>
-          </div>
-
-          <div class="warning">
-            <img
-              src="publics/images/footer-warning.webp"
-              class="img-warning"
-              alt="Chơi quá 180 phút một ngày sẽ ảnh hưởng xấu đến sức khỏe"
-            />
-            <a
-              href="https://giayphep.abei.gov.vn/g1/131880"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Giấy phép trò chơi điện tử G1"
-            >
-              <img
-                src="https://giayphep.abei.gov.vn/images/license/GameG1.svg"
-                width="100%"
-                alt=""
-              />
-            </a>
-          </div>
+          <button class="store" disabled title="Browser client coming soon">
+            <svg viewBox="0 0 24 24" class="line-icon" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.5h14M5 17.5h14"/></svg>
+            <span><small>Play in your</small><b>Browser</b></span>
+          </button>
+          <button class="store" disabled title="Android client coming soon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3ddc84" d="m17.2 9.2 1.7-2.9a.4.4 0 1 0-.7-.4l-1.7 2.9a9.9 9.9 0 0 0-9 0L5.8 5.9a.4.4 0 1 0-.7.4l1.7 2.9A9.7 9.7 0 0 0 2 17.5h20a9.7 9.7 0 0 0-4.8-8.3z"/><circle cx="7.7" cy="13.1" r="1.1" fill="#000"/><circle cx="16.3" cy="13.1" r="1.1" fill="#000"/></svg>
+            <span><small>Mobile client</small><b>Android</b></span>
+          </button>
+          <button class="store" disabled title="iOS client coming soon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.3 12.5c0-2 1.6-3 1.7-3.1-1-1.5-2.6-1.7-3.2-1.8-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-2.9-.7-1.5 0-2.9.9-3.6 2.2-1.5 2.7-.4 6.6 1.1 8.8.7 1.1 1.6 2.2 2.8 2.2 1.1 0 1.5-.7 2.9-.7s1.8.7 2.9.7c1.2 0 2-1.1 2.7-2.2.9-1.2 1.2-2.4 1.2-2.5-.1 0-2.2-.9-2.2-3.7ZM15 6.2c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.6 1.3-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.2Z"/></svg>
+            <span><small>Mobile client</small><b>iOS</b></span>
+          </button>
         </div>
-      </footer>
-
-      <!-- ==========================================================
-             POPUP — khung chung 1200 x 710
-             ========================================================== -->
-      <div id="popup">
-        <div id="backdrop" onclick="closePopup()"></div>
-
-        <div class="main-popup">
-          <!-- THỂ LỆ -->
-          <div id="popup-the-le" class="item-popup">
-            <div class="bg-popup"></div>
-            <div class="btn-close" onclick="closePopup()">
-              <img src="publics/images/popup/btn-close.webp" alt="Đóng" />
-            </div>
-            <div class="main-content">
-              <h3 class="popup-title popup-title-lg">Thể Lệ</h3>
-              <div class="content-popup">
-                <p id="the-le-content" class="popup_mess-noti"></p>
-              </div>
-            </div>
-          </div>
-
-          <!-- THÔNG BÁO: thông điệp / lưới quà nhận được / mã code -->
-          <div id="popup-thong-bao" class="item-popup">
-            <div class="bg-popup"></div>
-            <div class="btn-close" onclick="closePopup()">
-              <img src="publics/images/popup/btn-close.webp" alt="Đóng" />
-            </div>
-            <div class="main-content">
-              <h3 class="popup-title popup-title-lg">Thông Báo</h3>
-              <p class="popup-subtitle" id="thong-bao-title"></p>
-              <div class="content-popup">
-                <p id="popup_mess-noti" class="popup_mess-noti"></p>
-                <div id="reward-grid" class="reward-grid"></div>
-                <div id="giftcode-wrapper">
-                  <p>Mã Code:</p>
-                  <div class="layout-copy">
-                    <span id="giftcode-text"></span>
-                    <button type="button" onclick="copyGiftCode()">Copy</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- TÍCH NẠP NHẬN QUÀ -->
-          <div id="popup-tich-nap" class="item-popup">
-            <div class="bg-popup"></div>
-            <div class="btn-close" onclick="closePopup()">
-              <img src="publics/images/popup/btn-close.webp" alt="Đóng" />
-            </div>
-            <div class="main-content">
-              <h3 class="popup-title popup-title-sm">Tích Nạp Nhận Quà</h3>
-              <p class="popup-subtitle invisible" id="sub-tich-nap">
-                Số Vé Đã Sử Dụng: <span id="count_ve">0</span>
-              </p>
-              <div class="content-popup popup-scroll">
-                <div id="tich-nap-grid" class="gift-grid"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ĐỔI ĐIỂM NHẬN QUÀ -->
-          <div id="popup-doi-diem" class="item-popup">
-            <div class="bg-popup"></div>
-            <div class="btn-close" onclick="closePopup()">
-              <img src="publics/images/popup/btn-close.webp" alt="Đóng" />
-            </div>
-            <div class="main-content">
-              <h3 class="popup-title popup-title-sm">Đổi Điểm Nhận Quà</h3>
-              <p class="popup-subtitle invisible" id="sub-doi-diem">
-                Mỗi Lần Đổi Sẽ Trừ Đi Số Điểm đang có:
-                <span id="count_diem">0</span>
-              </p>
-              <div class="content-popup popup-scroll">
-                <ul id="doi-diem-list" class="exchange-list"></ul>
-              </div>
-            </div>
-          </div>
-
-          <!-- TRAO ĐỔI MẢNH (Santa vi vu): khung 1150 x 680, danh sách mảnh render bởi renderShards() -->
-          <div id="popup-doi-manh" class="item-popup">
-            <div class="bg-popup"></div>
-            <div class="btn-close" onclick="closePopup()">
-              <img src="publics/images/popup/btn-close.webp" alt="Đóng" />
-            </div>
-            <div class="main-content">
-              <h3 class="popup-title popup-title-sm">Trao Đổi Mảnh</h3>
-              <p class="popup-subtitle shard-intro">
-                <span class="shard-line1"
-                  >Đây Là Mã Của Hội Viên - Bạn Bè Dùng Mã Này Để</span
-                ><br /><span>Tặng Mảnh Cho Hội Viên:</span>
-              </p>
-              <div class="content-popup">
-                <div class="shard-code-row">
-                  <span id="shard-code"></span>
-                  <div
-                    class="btn btn-red"
-                    id="btn-copy-shard"
-                    onclick="copyShardCode()"
-                  >
-                    Sao Chép
-                  </div>
-                </div>
-                <p class="shard-label">Chọn Mảnh Được Muốn Tặng</p>
-                <div id="shard-list" class="shard-list"></div>
-                <input
-                  type="text"
-                  id="shard-receiver"
-                  placeholder="Nhập Mã Người Nhận"
-                  autocomplete="off"
-                  maxlength="50"
-                />
-                <div class="btn btn-blue btn-send-shard" onclick="sendShard()">
-                  Gửi Mảnh
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- BXH ĐUA TOP (dùng trên mobile, thay bảng trong tab2) -->
-          <div id="popup-bxh" class="item-popup">
-            <div class="bg-popup"></div>
-            <div class="btn-close" onclick="closePopup()">
-              <img src="publics/images/popup/btn-close.webp" alt="Đóng" />
-            </div>
-            <div class="main-content">
-              <h3 class="popup-title popup-title-sm">BXH Đua Top</h3>
-              <div class="content-popup">
-                <div class="bxh-table">
-                  <div class="bxh-head">
-                    <span class="col-rank"><b class="text-gold">Hạng</b></span>
-                    <span class="col-name"><b class="text-gold">Tên</b></span>
-                    <span class="col-gift"><b class="text-gold">Quà</b></span>
-                  </div>
-                  <div class="bxh-body" id="bxh-body-popup"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- LỊCH SỬ NHẬN CODE -->
-          <div id="popup-lich-su" class="item-popup">
-            <div class="bg-popup"></div>
-            <div class="btn-close" onclick="closePopup()">
-              <img src="publics/images/popup/btn-close.webp" alt="Đóng" />
-            </div>
-            <div class="main-content">
-              <h3 class="popup-title popup-title-lg">Lịch Sử</h3>
-              <div class="content-popup">
-                <div class="table-wrap">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>STT</th>
-                        <th>Mã Code</th>
-                        <th>Loại Code</th>
-                        <th>Thời gian</th>
-                        <th>Action</th>
-                      </tr>
-                    </thead>
-                    <tbody id="lich-su-nhan-code"></tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ĐĂNG NHẬP -->
-          <div id="popup-dang-nhap" class="item-popup">
-            <div class="bg-popup"></div>
-            <div class="btn-close" onclick="closePopup()">
-              <img src="publics/images/popup/btn-close.webp" alt="Đóng" />
-            </div>
-            <div class="main-content">
-              <h3 class="popup-title popup-title-lg">Đăng Nhập</h3>
-              <div class="content-popup">
-                <div class="list-input">
-                  <input
-                    type="text"
-                    id="phone_number"
-                    placeholder="Nhập Số Điện Thoại"
-                    autocomplete="tel"
-                  />
-                  <input
-                    type="password"
-                    id="password"
-                    placeholder="Nhập Mật Khẩu"
-                    autocomplete="current-password"
-                  />
-                </div>
-                <label class="privacy">
-                  <input type="checkbox" id="dieu-khoan" name="dieu-khoan" />
-                  Bạn đồng ý để Gzone thu thập thông tin
-                </label>
-                <div id="btn_dangnhap" class="btn btn-red">Đăng Nhập</div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <p class="dl-note"><a href="#server">Server details</a> <span>·</span> <a href="#characters">Explore the classes</a></p>
       </div>
     </div>
 
-    <!-- loader khi gọi API -->
-    <div class="load-api">
-      <span class="element"></span>
-      <span class="element"></span>
-      <span class="element"></span>
+    <div class="strip">
+      <ul class="wrap" aria-label="Server highlights">
+        <li><b>S6</b><span>Classic Season</span></li>
+        <li><b>8</b><span>Character Classes</span></li>
+        <li><b>Reset</b><span>Based Progression</span></li>
+        <li><b>PvP</b><span>Guild &amp; Team Battles</span></li>
+        <li><b>No VIP</b><span>No Combat Power</span></li>
+      </ul>
     </div>
 
-    <!-- tuyết rơi toàn màn hình: publics/js/snow.js vẽ vào đây (nằm trên nội dung, dưới lớp popup) -->
-    <canvas id="snow" aria-hidden="true"></canvas>
+    <section id="characters" class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Choose your path</p>
+        <h2>Eight Classes. One Realm.</h2>
+        <p>Steel, sorcery, or the power of light. Find your fighting style<br class="desktop-break"> and make your mark in Lorenia.</p>
+      </div>
+      <div class="chars">
+        <article class="char wizard">
+          <div class="char-art"><div class="char-figure"><img src="assets/dark-wizard.webp" width="600" height="638" alt="Dark Wizard in blue and gold armor with white wings" loading="lazy"></div></div>
+          <div class="char-body"><h3>Dark Wizard</h3><p class="role">Ranged · Arcane</p><p class="char-description">Command the arcane and overwhelm your enemies with destructive magic.</p><dl><dt>Combat</dt><dd>Spellcasting</dd><dt>Weapon</dt><dd>Staff</dd><dt>Style</dt><dd>Ranged magic</dd></dl></div>
+        </article>
+        <article class="char knight">
+          <div class="char-art"><div class="char-figure"><img src="assets/dark-knight.webp" width="600" height="638" alt="Dark Knight in crimson armor with red dragon wings" loading="lazy"></div></div>
+          <div class="char-body"><h3>Dark Knight</h3><p class="role">Melee · Vanguard</p><p class="char-description">Stand at the heart of battle. Meet every challenge with steel and strength.</p><dl><dt>Combat</dt><dd>Close quarters</dd><dt>Weapon</dt><dd>Sword</dd><dt>Style</dt><dd>Frontline fighter</dd></dl></div>
+        </article>
+        <article class="char elf">
+          <div class="char-art"><div class="char-figure"><img src="assets/fairy-elf.webp" width="600" height="638" alt="Fairy Elf with a bow and luminous blue wings" loading="lazy"></div></div>
+          <div class="char-body"><h3>Fairy Elf</h3><p class="role">Ranged · Support</p><p class="char-description">Strike with precision from afar or lend your strength to those beside you.</p><dl><dt>Combat</dt><dd>Archery &amp; support</dd><dt>Weapon</dt><dd>Bow</dd><dt>Style</dt><dd>Versatile ally</dd></dl></div>
+        </article>
+        <article class="char summoner">
+          <div class="char-art"><div class="char-figure"><img src="assets/summoner.webp" width="768" height="855" alt="Summoner with purple wings, magenta armor and a glowing staff" loading="lazy"></div></div>
+          <div class="char-body"><h3>Summoner</h3><p class="role">Magic · Enchantment</p><p class="char-description">Call upon mysterious powers and turn the flow of battle with dark sorcery.</p><dl><dt>Combat</dt><dd>Dark magic</dd><dt>Weapon</dt><dd>Staff &amp; book</dd><dt>Style</dt><dd>Curses &amp; spells</dd></dl></div>
+        </article>
+        <article class="char fighter">
+          <div class="char-art"><div class="char-figure"><img src="assets/rage-fighter.webp" width="768" height="960" alt="Rage Fighter in red armor with fiery gauntlets" loading="lazy"></div></div>
+          <div class="char-body"><h3>Rage Fighter</h3><p class="role">Melee · Brawler</p><p class="char-description">Close the distance and unleash relentless power with every crushing strike.</p><dl><dt>Combat</dt><dd>Hand-to-hand</dd><dt>Weapon</dt><dd>Gauntlets</dd><dt>Style</dt><dd>Relentless offense</dd></dl></div>
+        </article>
+        <article class="char gladiator">
+          <div class="char-art"><div class="char-figure"><img src="assets/magic-gladiator.webp" width="600" height="638" alt="Magic Gladiator wearing violet armor and carrying a sword" loading="lazy"></div></div>
+          <div class="char-body"><h3>Magic Gladiator</h3><p class="role">Hybrid · Sword &amp; Spell</p><p class="char-description">Bring blade and magic together. Shape your own balance of might and sorcery.</p><dl><dt>Combat</dt><dd>Physical &amp; magic</dd><dt>Weapon</dt><dd>Sword or staff</dd><dt>Style</dt><dd>Hybrid warrior</dd></dl></div>
+        </article>
+        <article class="char lord">
+          <div class="char-art"><div class="char-figure"><img src="assets/dark-lord.webp" width="768" height="768" alt="Dark Lord riding an armored warhorse beneath a soaring eagle" loading="lazy"></div></div>
+          <div class="char-body"><h3>Dark Lord</h3><p class="role">Command · Dominion</p><p class="char-description">Lead with authority. Wield the scepter and the power of your dark companions.</p><dl><dt>Combat</dt><dd>Command &amp; power</dd><dt>Weapon</dt><dd>Scepter</dd><dt>Style</dt><dd>Battle commander</dd></dl></div>
+        </article>
+        <article class="char light">
+          <div class="char-art"><div class="char-figure"><img src="assets/light-wizard.webp" width="768" height="1152" alt="Blond Light Wizard in white, red and gold robes with a floating winged spellbook" loading="lazy"></div></div>
+          <div class="char-body"><h3>Light Wizard</h3><p class="role">Ranged · Radiance</p><p class="char-description">Walk the path of light and bring a new kind of magic to the classic realm.</p><dl><dt>Combat</dt><dd>Light magic</dd><dt>Weapon</dt><dd>Staff</dd><dt>Style</dt><dd>Radiant spellcaster</dd></dl></div>
+        </article>
+      </div>
+    </section>
 
-    <script src="https://cdn.gzone.tech/g22/landing2023-02-13/src/vendor/jquery-3.3.1.min.js"></script>
-    <script src="https://dmah.zoneplay.vn/libs/toastr/toastr.min.js"></script>
-    <script src="https://dmah.zoneplay.vn/libs/sweetalert/sweetalert.min.js"></script>
-    <script src="publics/js/main.js?v=12"></script>
-    <script src="publics/js/snow.js?v=1"></script>
-  </body>
+    <hr class="rule">
+    <section id="server" class="wrap">
+      <div class="section-head"><p class="eyebrow">How it plays</p><h2>The Server</h2><p>A classic foundation. A new rivalry.<br>One shared realm for Vietnam, the Philippines, Thailand, and China.</p></div>
+      <div class="panels">
+        <article class="panel"><h3>Classic Foundation</h3><dl><div><dt>Version</dt><dd>MU Season 6 Classic</dd></div><div><dt>Gameplay</dt><dd>Classic MU</dd></div><div><dt>Server</dt><dd>One shared realm</dd></div></dl><p class="panel-note">Vietnam · Philippines · Thailand · China</p></article>
+        <article class="panel" id="progression"><h3>Reset Progression</h3><dl><div><dt>Progression</dt><dd>Classic resets</dd></div><div><dt>Reset points</dt><dd>Exchange for items</dd></div><div><dt>Exchange</dt><dd>Reset Point Shop</dd></div></dl><p class="panel-note">Every reset moves your journey forward.</p></article>
+        <article class="panel"><h3>Equipment &amp; Trading</h3><dl><div><dt>Equipment</dt><dd>Excellent gear</dd></div><div><dt>Excellent options</dt><dd>1–2 options</dd></div><div><dt>Wings</dt><dd>Tier 2</dd></div><div><dt>Trading</dt><dd>Free player-to-player</dd></div></dl></article>
+        <article class="panel" id="pvp"><h3>Custom PvP</h3><dl><div><dt>Blood Castle</dt><dd>Guild vs Guild</dd></div><div><dt>Devil Square</dt><dd>Guild vs Guild</dd></div><div><dt>Kanturu</dt><dd>Team vs Team</dd></div></dl><p class="panel-note">Bring your guild. Fight together.</p></article>
+        <article class="panel"><h3>Fair Play &amp; Cash Shop</h3><dl><div><dt>VIP system</dt><dd>None</dd></div><div><dt>Combat Power</dt><dd>None</dd></div><div><dt>Cash Shop</dt><dd>Leveling convenience</dd></div></dl><p class="panel-note">No jewels or power-boosting equipment sold.</p></article>
+        <article class="panel"><h3>Play Your Way</h3><dl><div><dt>Desktop</dt><dd>PC client</dd></div><div><dt>Browser</dt><dd>Web client</dd></div><div><dt>Mobile</dt><dd>Android &amp; iOS</dd></div></dl><p class="panel-note">One realm, across your devices.</p></article>
+      </div>
+    </section>
+
+    <hr class="rule">
+    <section id="rules" class="wrap">
+      <div class="rules"><h2>Client Limitations</h2><p>One player, one client. Enforced by hardware ID.</p><ul><li><b class="yes">1</b> PC / HWID client maximum</li><li><b class="yes">1</b> Mobile client maximum</li><li><b class="no" aria-hidden="true">×</b> No emulator</li><li><b class="no" aria-hidden="true">×</b> No VMware or virtual machine</li></ul></div>
+    </section>
+  </main>
+
+  <footer><div class="wrap foot"><div class="footer-brand"><img src="assets/icon.webp" width="36" height="36" alt=""><div><b>Lorenia Reborn</b><small>© 2026 Lorenia Reborn · MU Season 6 Classic</small></div></div><nav aria-label="Footer navigation"><a href="#characters">Classes</a><a href="#server">Server Info</a><a href="#rules">Rules</a><a href="#home">Back to top</a></nav></div></footer>
+</body>
 </html>
+

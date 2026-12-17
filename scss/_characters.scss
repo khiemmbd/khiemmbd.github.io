@@ -1,0 +1,131 @@
+@use "sass:list";
+
+.chars {
+  display: grid;
+  gap: 26px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.char {
+  --accent:var(--gold);
+  position: relative;
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  padding: 0 0 24px;
+  overflow: hidden;
+  transition: border-color 0.25s, transform 0.25s;
+}
+
+.char:hover {
+  border-color: var(--accent);
+}
+
+.char-art {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(20px, 2.1vw, 31px) 0 16px;
+  background: radial-gradient(90% 62% at 50% 92%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%), linear-gradient(180deg, var(--panel-2), var(--panel));
+}
+
+/* Each square is the visible silhouette, not the transparent file canvas.
+   Values below compensate for alpha padding while preserving the natural aspect ratio. */
+.char-figure {
+  position: relative;
+  width: min(90%, 294px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+.char-figure img {
+  position: absolute;
+  left: calc(50% + var(--center-adjust, 0%));
+  top: var(--art-top);
+  transform: translateX(-50%);
+  height: var(--art-height);
+  width: auto;
+  max-width: none;
+  filter: drop-shadow(0 11px 15px rgba(0, 0, 0, 0.5333333333));
+}
+
+// Class, accent, image height, vertical offset, optional horizontal correction.
+$portraits: (
+  wizard: (#6da5f3, 117.930%, -16.081%),
+  knight: (#e76951, 109.622%, -8.419%),
+  elf: (#78d0dc, 121.989%, -18.164%, -.096%),
+  summoner: (#c689d8, 100.470%, -.470%),
+  fighter: (#d3a06c, 100.840%, -.210%, .315%),
+  gladiator: (#ad86e6, 116.850%, -15.385%),
+  lord: (#d4b263, 103.784%, -.541%, -.473%),
+  light: (#d1d7ec, 103.226%, -.627%, .134%)
+);
+
+@each $name, $values in $portraits {
+  .#{$name} {
+    --accent: #{list.nth($values, 1)};
+    --art-height: #{list.nth($values, 2)};
+    --art-top: #{list.nth($values, 3)};
+    @if list.length($values) > 3 {
+      --center-adjust: #{list.nth($values, 4)};
+    }
+  }
+}
+
+.char-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 95%, var(--panel) 100%);
+}
+
+.char-body {
+  padding: 19px 22px 0;
+  text-align: center;
+  position: relative;
+}
+
+.char h3 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.char .role {
+  font-family: var(--serif);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 9px 0 15px;
+}
+
+.char-description {
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 0 0 20px;
+  min-height: 70px;
+  color: var(--text);
+}
+
+.char dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 7px 10px;
+  font-size: 14px;
+  text-align: left;
+  border-top: 1px solid var(--edge);
+  padding-top: 17px;
+}
+
+.char dt {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.char dd {
+  margin: 0;
+  color: var(--parch);
+  text-align: right;
+}
