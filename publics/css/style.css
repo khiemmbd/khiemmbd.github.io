@@ -2536,9 +2536,9 @@ header #menu_mobile {
 /* icon quà: (61, 93) 195 x 195 */
 .tab4 .gift .item-img {
     position: absolute;
-    left: 19.12%;
-    top: 19.21%;
-    width: 61.13%;
+    left: 28.12%;
+    top: 25.21%;
+    width: 44%;
 }
 
 /* nút đổi: (52, 305) 214 x 50 */
@@ -3971,7 +3971,8 @@ footer .warning img {
 #popup-nhiem-vu .turn-missions {
     justify-content: flex-start;
     gap: calc(18 * var(--u));
-    padding-top: calc(12 * var(--u));
+    justify-content: center;
+    margin-top: -4%;
 }
 
 #popup-nhiem-vu .turn-mission-note {
@@ -3981,6 +3982,7 @@ footer .warning img {
     font-size: calc(18 * var(--u));
     line-height: 1.35;
     text-align: center;
+    margin-top: 1%;
 }
 
 #popup-nhiem-vu .turn-mission-row {
@@ -4090,11 +4092,12 @@ footer .warning img {
         justify-content: flex-start;
         gap: 2.4vw;
         padding: 1vw 0 2vw;
+        margin-top: unset;
     }
 
     #popup-nhiem-vu .turn-mission-note {
         width: 92%;
-        margin-bottom: 0;
+        margin-bottom: 6%;
         font-size: 3.5vw;
     }
 
