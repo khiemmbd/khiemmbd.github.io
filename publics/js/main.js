@@ -640,8 +640,7 @@ function getTurn() {
     if (!requireLogin()) {
         return;
     }
-    // TODO API: nhận lượt chơi Santa vi vu
-    apiPending('Nhận Lượt');
+    openPopup('popup-nhiem-vu');
 }
 
 /** Nút "Đổi Mảnh": mở popup Trao đổi mảnh với danh sách mảnh đang có. */

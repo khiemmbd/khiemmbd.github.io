@@ -917,6 +917,52 @@
               </div>
             </div>
           </div>
+
+          <!-- NHẬN LƯỢT SANTA VI VU -->
+          <div id="popup-nhiem-vu" class="item-popup">
+            <div class="bg-popup"></div>
+            <div class="btn-close" onclick="closePopup()">
+              <img src="publics/images/popup/btn-close.webp" alt="Đóng" />
+            </div>
+            <div class="main-content">
+              <h3 class="popup-title popup-title-lg">Nhận Lượt</h3>
+              <div class="content-popup turn-missions">
+                <p class="turn-mission-note">
+                  Hoàn thành nhiệm vụ để nhận thêm 1 lượt Santa Vi Vu/ngày
+                </p>
+
+                <div class="turn-mission-row">
+                  <div class="turn-mission-info">
+                    <strong>Đăng nhập</strong>
+                    <span>Nhận 1 lượt/ngày</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn btn-red turn-mission-btn"
+                    id="btn-turn-login"
+                    onclick="claimLoginTurn()"
+                  >
+                    Nhận
+                  </button>
+                </div>
+
+                <div class="turn-mission-row">
+                  <div class="turn-mission-info">
+                    <strong>Chia sẻ</strong>
+                    <span>Nhận 1 lượt/ngày</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn btn-red turn-mission-btn"
+                    id="btn-turn-share"
+                    onclick="claimShareTurn()"
+                  >
+                    Chia sẻ
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
