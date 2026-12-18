@@ -989,7 +989,7 @@ header #menu_mobile {
     position: fixed;
     top: 6%;
     right: 2%;
-    z-index: 3;
+    z-index: 7;
 }
 
 .tab1 .list-btn-redirect .layout-redirect {
