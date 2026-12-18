@@ -3483,7 +3483,7 @@ footer .warning img {
 #popup-lich-su td {
     padding: calc(8 * var(--u)) calc(10 * var(--u));
     font-size: calc(16 * var(--u));
-    line-height: 1.3;
+    line-height: calc(24 * var(--u));
     color: #fff;
     border: calc(1 * var(--u)) solid rgba(255, 255, 255, 0.9);
     background-color: transparent;
@@ -3964,5 +3964,209 @@ footer .warning img {
         zoom: 0.7;
         min-height: min(54.5vw, calc((100dvh - 8vw) / 0.7));
         max-height: calc((100dvh - 8vw) / 0.7);
+    }
+}
+
+/* --- 14.x Nhiệm vụ nhận lượt Santa Vi Vu --- */
+#popup-nhiem-vu .turn-missions {
+    justify-content: flex-start;
+    gap: calc(18 * var(--u));
+    padding-top: calc(12 * var(--u));
+}
+
+#popup-nhiem-vu .turn-mission-note {
+    width: 70%;
+    margin-bottom: calc(4 * var(--u));
+    color: rgba(255, 245, 216, 0.82);
+    font-size: calc(18 * var(--u));
+    line-height: 1.35;
+    text-align: center;
+}
+
+#popup-nhiem-vu .turn-mission-row {
+    position: relative;
+    width: 70%;
+    min-height: calc(94 * var(--u));
+    display: grid;
+    grid-template-columns: calc(68 * var(--u)) minmax(0, 1fr) calc(170 * var(--u));
+    align-items: center;
+    gap: calc(14 * var(--u));
+    padding: calc(12 * var(--u)) calc(16 * var(--u)) calc(12 * var(--u)) calc(12 * var(--u));
+    border: calc(1 * var(--u)) solid rgba(244, 199, 122, 0.48);
+    border-radius: calc(14 * var(--u));
+    background:
+        linear-gradient(90deg, rgba(244, 199, 122, 0.10), transparent 38%),
+        linear-gradient(135deg, rgba(13, 34, 58, 0.96), rgba(5, 14, 27, 0.96));
+    box-shadow:
+        inset 0 0 calc(18 * var(--u)) rgba(235, 184, 93, 0.06),
+        0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, 0.28);
+}
+
+#popup-nhiem-vu .turn-mission-row::after {
+    content: "";
+    position: absolute;
+    inset: calc(5 * var(--u));
+    border: calc(1 * var(--u)) solid rgba(255, 245, 216, 0.05);
+    border-radius: calc(9 * var(--u));
+    pointer-events: none;
+}
+
+#popup-nhiem-vu .turn-mission-icon {
+    width: calc(68 * var(--u));
+    height: calc(68 * var(--u));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: calc(1 * var(--u)) solid rgba(255, 227, 169, 0.62);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #6d9bc1 0%, #294d72 48%, #17283e 100%);
+    box-shadow: 0 calc(5 * var(--u)) calc(12 * var(--u)) rgba(0, 0, 0, 0.32);
+}
+
+#popup-nhiem-vu .turn-mission-share .turn-mission-icon {
+    background: radial-gradient(circle at 35% 30%, #d7b66d 0%, #9a6840 48%, #563321 100%);
+}
+
+#popup-nhiem-vu .turn-mission-icon svg {
+    width: 56%;
+    height: 56%;
+    fill: #fff5d8;
+    filter: drop-shadow(0 calc(2 * var(--u)) calc(2 * var(--u)) rgba(0, 0, 0, 0.45));
+}
+
+#popup-nhiem-vu .turn-mission-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: calc(5 * var(--u));
+}
+
+#popup-nhiem-vu .turn-mission-info strong {
+    color: #ffe4a8;
+    font-size: calc(24 * var(--u));
+    line-height: 1.1;
+}
+
+#popup-nhiem-vu .turn-mission-info span {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: calc(17 * var(--u));
+    line-height: 1.25;
+}
+
+#popup-nhiem-vu .turn-mission-btn {
+    position: relative;
+    z-index: 1;
+    width: calc(170 * var(--u));
+    height: calc(52 * var(--u));
+    aspect-ratio: auto;
+    border: calc(1 * var(--u)) solid rgba(255, 220, 159, 0.72);
+    border-radius: calc(26 * var(--u));
+    background-image: linear-gradient(180deg, #d95d50 0%, #a52c32 55%, #741d29 100%);
+    background-position: center;
+    background-size: cover;
+    box-shadow:
+        inset 0 calc(2 * var(--u)) calc(6 * var(--u)) rgba(255, 228, 186, 0.22),
+        0 calc(5 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, 0.32);
+    font-size: calc(18 * var(--u));
+}
+
+#popup-nhiem-vu .turn-mission-btn:hover {
+    filter: brightness(1.12);
+}
+
+#popup-nhiem-vu .turn-mission-btn:disabled,
+#popup-nhiem-vu .turn-mission-btn.completed,
+#popup-nhiem-vu .turn-mission-btn.claimed {
+    border-color: rgba(202, 211, 206, 0.38);
+    background-image: linear-gradient(180deg, #657166, #414b43);
+    box-shadow: none;
+    color: rgba(255, 255, 255, 0.72);
+    cursor: default;
+    filter: none;
+}
+
+@media (max-width: 1023px) {
+    #popup-nhiem-vu .turn-missions {
+        justify-content: flex-start;
+        gap: 2.4vw;
+        padding: 1vw 0 2vw;
+    }
+
+    #popup-nhiem-vu .turn-mission-note {
+        width: 92%;
+        margin-bottom: 0;
+        font-size: 3.5vw;
+    }
+
+    #popup-nhiem-vu .turn-mission-row {
+        width: 100%;
+        min-height: 16vw;
+        grid-template-columns: 12vw minmax(0, 1fr) 23vw;
+        gap: 2vw;
+        padding: 2vw 2.4vw 2vw 2vw;
+        border-width: 1px;
+        border-radius: 2.4vw;
+        box-shadow:
+            inset 0 0 3vw rgba(235, 184, 93, 0.06),
+            0 1.2vw 3vw rgba(0, 0, 0, 0.28);
+    }
+
+    #popup-nhiem-vu .turn-mission-row::after {
+        inset: 0.8vw;
+        border-width: 1px;
+        border-radius: 1.6vw;
+    }
+
+    #popup-nhiem-vu .turn-mission-icon {
+        width: 12vw;
+        height: 12vw;
+        border-width: 1px;
+    }
+
+    #popup-nhiem-vu .turn-mission-info {
+        gap: 0.8vw;
+    }
+
+    #popup-nhiem-vu .turn-mission-info strong {
+        font-size: 4.2vw;
+    }
+
+    #popup-nhiem-vu .turn-mission-info span {
+        font-size: 3.1vw;
+        line-height: 1.2;
+    }
+
+    #popup-nhiem-vu .turn-mission-btn {
+        width: 23vw;
+        height: 8.5vw;
+        border-width: 1px;
+        border-radius: 4.25vw;
+        font-size: 3.3vw;
+    }
+}
+
+@media (max-width: 479px) {
+    #popup-nhiem-vu .turn-mission-row {
+        grid-template-columns: 13vw minmax(0, 1fr) 24vw;
+        gap: 1.6vw;
+        padding-right: 1.8vw;
+    }
+
+    #popup-nhiem-vu .turn-mission-icon {
+        width: 13vw;
+        height: 13vw;
+    }
+
+    #popup-nhiem-vu .turn-mission-info strong {
+        font-size: 4.4vw;
+    }
+
+    #popup-nhiem-vu .turn-mission-info span {
+        font-size: 3.15vw;
+    }
+
+    #popup-nhiem-vu .turn-mission-btn {
+        width: 24vw;
+        font-size: 3.2vw;
     }
 }
