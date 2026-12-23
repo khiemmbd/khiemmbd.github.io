@@ -7,10 +7,8 @@
      ví dụ nút cao 40px  →  height: calc(40 * var(--u)).
    - Vị trí các khối lớn dùng % theo chiều rộng / cao của section
      (comment ghi toạ độ Figma: left-top (x, y) và kích thước w x h).
-   - Chuyển desktop / mobile tại 1023px (bố cục desktop co dưới 53% thì chữ
-     quá nhỏ, nên máy tính bảng dùng bản mobile). Mobile override đặt ngay
-     trong @media cuối từng section. Muốn về 767px như landing cũ thì tìm/
-     thay "max-width: 1023px".
+   - Mobile là (max-width: 767px), PC là từ 768px trở lên — chuẩn chung như
+     landing cũ. Mobile override đặt ngay trong @media cuối từng section.
    - Muốn đổi cỡ theo tỉ lệ khác, chỉ cần sửa --u.
    ========================================================================== */
 
@@ -69,7 +67,7 @@
             #ca9a60 100%);
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 767px) {
     :root {
         --u: calc(100vw / 640);
     }
@@ -450,7 +448,7 @@ header #menu_mobile {
     display: none;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 767px) {
 
     /* z-index thấp hơn #backdrop (13) và #popup (15): mở popup thì header bị nền mờ che, không đè lên popup */
     header .main-header {
@@ -1032,7 +1030,7 @@ header #menu_mobile {
 }
 
 /* --- mobile: hero 640 x 1243 --- */
-@media (max-width: 1023px) {
+@media (max-width: 767px) {
     .tab1 .elm {
         bottom: -1.8%;
     }
@@ -1605,7 +1603,7 @@ header #menu_mobile {
 }
 
 /* --- mobile: 640 x 1091 (design chồng lấn 42px lên TAB 3 → chỉ hiện 1049) --- */
-@media (max-width: 1023px) {
+@media (max-width: 767px) {
     .tab2 {
         height: calc(1049 * var(--u));
         background-image: url("../images/tab2/bg-mobi.webp");
@@ -2255,7 +2253,7 @@ header #menu_mobile {
 }
 
 /* --- mobile: hiện phần giữa 640px của sân chơi 1920px --- */
-@media (max-width: 1023px) {
+@media (max-width: 767px) {
     .tab3 {
         background-image: url("../images/tab3/bg-mobi.webp");
     }
@@ -2586,7 +2584,7 @@ header #menu_mobile {
 }
 
 /* --- mobile: hiện phần giữa 640px, các trang quà vuốt ngang --- */
-@media (max-width: 1023px) {
+@media (max-width: 767px) {
     .tab4 {
         background-image: url("../images/tab4/bg-mobi.webp");
         margin-bottom: calc(-126 * var(--u));
@@ -2736,7 +2734,7 @@ footer .warning img {
 /* --- mobile: cỡ theo landing cũ (vw) ---
    Design 640 để chữ footer 12px → trên máy 390px chỉ còn ~7px, không đọc được,
    nên dùng đúng cỡ của landing cũ: chữ 3vw, hàng logo căn giữa. 8vw = 51.2u */
-@media (max-width: 1023px) {
+@media (max-width: 767px) {
     footer {
         height: auto;
         padding: calc(38.4 * var(--u)) calc(12.8 * var(--u));
@@ -3201,7 +3199,7 @@ footer .warning img {
     font-size: calc(24 * var(--u));
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
 
     /* 2 dòng giới thiệu: chữ 27 đậm, cách dòng 43.5, nằm ngay dưới tiêu đề */
     #popup .shard-intro {
@@ -3286,7 +3284,7 @@ footer .warning img {
 /* mobile / tablet: xếp dọc theo nội dung (Figma chưa có bản mobile), chữ to đủ để đọc,
    nội dung dài quá thì cuộn trong popup như các popup khác.
    --su = 1vw nhưng không vượt quá 5.6px (cỡ 560px trở lên thì giữ nguyên kích thước, tránh phóng quá to trên máy tính bảng). */
-@media (max-width: 1023px) {
+@media (max-width: 767px) {
     #popup #popup-doi-manh {
         --su: min(1vw, 5.6px);
     }
@@ -3384,7 +3382,7 @@ footer .warning img {
 }
 
 /* nội dung dài hơn khung thì để cuộn, không bóp méo các khối */
-@media (max-width: 1023px) {
+@media (max-width: 767px) {
 
     .shard-code-row,
     .shard-label,
@@ -3397,7 +3395,7 @@ footer .warning img {
 }
 
 /* màn rộng từ 560px (máy tính bảng): 4 nút mảnh mỗi hàng và các khoảng cách gọn hơn */
-@media (min-width: 560px) and (max-width: 1023px) {
+@media (min-width: 560px) and (max-width: 767px) {
     .shard-btn {
         flex: 0 0 calc((100% - 6 * var(--su)) / 4);
     }
@@ -3530,7 +3528,7 @@ footer .warning img {
  * Desktop: khung cao 710 nên lấy cả khối "tiêu đề + form" căn giữa theo chiều dọc của lòng popup
  * (trước đây tiêu đề dính sát mép trên, dưới trống). Bản mobile khung cao theo nội dung nên không cần.
  */
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
     #popup-dang-nhap .main-content {
         justify-content: center;
     }
@@ -3642,7 +3640,7 @@ footer .warning img {
 }
 
 /* --- 14.9 POPUP trên mobile: rộng 92vw, cao theo nội dung --- */
-@media (max-width: 1023px) {
+@media (max-width: 767px) {
     #popup {
         padding: 4vw;
     }
@@ -3937,13 +3935,6 @@ footer .warning img {
     }
 }
 
-/* Tích nạp nhận quà trên màn rộng (tablet / màn dọc lớn): 4 cột thay vì 3 để ít phải cuộn */
-@media (min-width: 560px) and (max-width: 1023px) {
-    #popup-tich-nap .gift-grid {
-        grid-template-columns: repeat(4, 1fr);
-    }
-}
-
 /* Điện thoại nhỏ: ô quà trong popup BXH chỉ ~25-30px, tên quà không đọc được → chỉ hiện icon */
 @media (max-width: 479px) {
     #popup-bxh .bxh-row .col-gift .item .name {
@@ -3956,7 +3947,7 @@ footer .warning img {
  * chiếm gần hết chiều cao → thu nhỏ cả popup. zoom cũng nhân các chiều dài theo viewport,
  * nên giới hạn chiều cao phải chia lại cho zoom.
  */
-@media (max-width: 1023px) and (max-height: 520px) {
+@media (max-width: 767px) and (max-height: 520px) {
     #popup .item-popup {
         zoom: 0.7;
         min-height: min(54.5vw, calc((100dvh - 8vw) / 0.7));
@@ -4084,7 +4075,7 @@ footer .warning img {
     filter: none;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 767px) {
     #popup-nhiem-vu .turn-missions {
         justify-content: flex-start;
         gap: 2.4vw;
