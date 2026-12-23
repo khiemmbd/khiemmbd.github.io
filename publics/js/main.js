@@ -38,16 +38,32 @@ var CONFIG = {
  * 2. DỮ LIỆU GIAO DIỆN (theo design — thay bằng dữ liệu API khi tích hợp)
  * ------------------------------------------------------------------- */
 
-// BXH đua top: design chỉ có hàng 01 (5 ô quà) + hàng 02, các hàng để trống
-var BXH_TOP = [
-    { name: '', gifts: new Array(5).fill({ icon: IMG + 'tab1/item-diamond.webp', name: 'Kim Cương<br>*200' }) },
-    { name: '', gifts: [] },
-    { name: '', gifts: [] },
-    { name: '', gifts: [] },
-    { name: '', gifts: [] },
-    { name: '', gifts: [] },
-    { name: '', gifts: [] },
+// BXH đua top: 10 hạng, mỗi hạng 4 ô quà — ảnh gift_bxh_1-4 dùng chung cho
+// hạng 1 → 10, chỉ khác số lượng theo hạng (hạng 4 → 10 cùng mức quà)
+var BXH_GIFTS = [
+    { icon: IMG + 'all_gift/gift_bxh_1.webp', label: 'KC' },
+    { icon: IMG + 'all_gift/gift_bxh_2.webp', label: 'Bonus Vàng (1h)' },
+    { icon: IMG + 'all_gift/gift_bxh_3.webp', label: 'Chìa Khoá Thần Ban' },
+    { icon: IMG + 'all_gift/gift_bxh_4.webp', label: 'Tinh Hoa Thần Ban' },
 ];
+
+// số lượng quà theo hạng, theo thứ tự BXH_GIFTS — hạng không liệt kê (4 → 10) dùng mảng hạng 4
+var BXH_GIFT_QTY = {
+    1: [20000, 100, 3, 500000],
+    2: [10000, 80, 2, 300000],
+    3: [8000, 50, 1, 200000],
+    4: [5000, 30, 1, 100000],
+};
+
+var BXH_TOP = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (rank) {
+    const qty = BXH_GIFT_QTY[Math.min(rank, 4)];
+    return {
+        name: '',
+        gifts: BXH_GIFTS.map(function (gift, i) {
+            return { icon: gift.icon, name:'*' + qty[i] };
+        }),
+    };
+});
 
 // Quà nhận được khi rung cây (popup "Lần Rung Cây này nhận Được").
 // File gift-N.webp được cắt theo thứ tự cột trong design (1,3,5 = hàng 1; 2,4,6 = hàng 2)
@@ -483,8 +499,7 @@ function updateCountdown() {
  * ------------------------------------------------------------------- */
 function giftItemHtml(icon, name) {
     return '<div class="item">' +
-        '<img class="bg-item" src="' + IMG + 'bg-item.webp" alt="" />' +
-        '<img class="icon" src="' + icon + '" alt="" />' +
+        '<img class="bg-item" src="' + icon + '" alt="" />' +
         '<p class="name text-outline">' + name + '</p>' +
         '</div>';
 }

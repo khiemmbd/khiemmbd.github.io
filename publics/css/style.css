@@ -1580,7 +1580,7 @@ header #menu_mobile {
 
 .bxh-row .col-gift .item {
     flex: none;
-    width: calc(60 * var(--u));
+    width: calc(68 * var(--u));
 }
 
 .bxh-row .col-gift .item .icon {
@@ -1592,9 +1592,10 @@ header #menu_mobile {
 
 .bxh-row .col-gift .item .name {
     left: 6.67%;
-    top: 56.67%;
-    font-size: calc(11.111 * var(--u));
+    top: 67.67%;
+    font-size: calc(14.111 * var(--u));
     --o: calc(1.111 * var(--u));
+    font-weight: 400;
 }
 
 /* nút BXH (chỉ mobile): (453, 172) 136 x 127 — icon 136 x 125 + chữ "BXH" */
@@ -2859,6 +2860,7 @@ footer .warning img {
     width: 8.917%;
     cursor: pointer;
     transition: transform 0.2s ease-out;
+    outline: none;
 }
 
 #popup .btn-close:hover {
@@ -3843,7 +3845,10 @@ footer .warning img {
         gap: 0.622%;
     }
 
-    /* ô quà co theo bề rộng cột QUÀ (không giữ cỡ cố định, không sẽ đẩy lệch các cột) */
+    .bxh-row .col-gift {
+        padding-inline: calc(6 * var(--u));
+    }
+
     #popup-bxh .bxh-row .col-gift .item {
         flex: 0 1 11vw;
         width: 11vw;
