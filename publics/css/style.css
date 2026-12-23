@@ -1,0 +1,4172 @@
+/* ==========================================================================
+   DÒNG MÁU ANH HÙNG — ĐÊM NOEL DIỆU KỲ
+   Design: Figma "GP01" › page "noel 2026"  (desktop 1920px / mobile 640px)
+
+   QUY ƯỚC
+   - --u = 1px trong file design. Mọi kích thước ghi đúng số liệu Figma,
+     ví dụ nút cao 40px  →  height: calc(40 * var(--u)).
+   - Vị trí các khối lớn dùng % theo chiều rộng / cao của section
+     (comment ghi toạ độ Figma: left-top (x, y) và kích thước w x h).
+   - Chuyển desktop / mobile tại 1023px (bố cục desktop co dưới 53% thì chữ
+     quá nhỏ, nên máy tính bảng dùng bản mobile). Mobile override đặt ngay
+     trong @media cuối từng section. Muốn về 767px như landing cũ thì tìm/
+     thay "max-width: 1023px".
+   - Muốn đổi cỡ theo tỉ lệ khác, chỉ cần sửa --u.
+   ========================================================================== */
+
+/* ---------- 0. Font (woff2 + TTF dự phòng) ---------- */
+@font-face {
+    font-family: "Philosopher";
+    src: url("../fonts/Philosopher-Regular.woff2") format("woff2"),
+        url("../fonts/Philosopher-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Philosopher";
+    src: url("../fonts/Philosopher.ttf");
+}
+
+@font-face {
+    font-family: "Exo2";
+    src: url("../fonts/Exo2.ttf");
+}
+
+@font-face {
+    font-family: "UTM God's Word";
+    src: url("../fonts/UTM God's WordR.ttf");
+}
+
+@keyframes lightSweep {
+    0% {
+        mask-position: 150% 0px;
+    }
+
+    100% {
+        mask-position: 0px 0px;
+    }
+}
+
+/* ---------- 1. Tokens ---------- */
+:root {
+    --u: calc(100vw / 1920);
+
+    --font-main: "Philosopher", Arial, sans-serif;
+    --font-title: "UTM God's Word", "Philosopher", serif;
+
+    --cream: #fff5d8;
+    --gold-light: #ffe4ba;
+    --gold-dark: #d39b4d;
+
+    /* gradient "champagne gold" của tiêu đề */
+    --champagne: linear-gradient(180deg,
+            #fff2d6 0%,
+            #e6bc79 30%,
+            #fff4dc 47%,
+            #d6aa6d 72%,
+            #f2d5a1 88%,
+            #ca9a60 100%);
+}
+
+@media (max-width: 1023px) {
+    :root {
+        --u: calc(100vw / 640);
+    }
+}
+
+/* ---------- 2. Reset & base ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+    font-family: var(--font-main);
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+body,
+ul,
+li,
+p,
+h2,
+h3 {
+    margin: 0;
+}
+
+ul,
+li {
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    border: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+html,
+body {
+    background: #000;
+    overflow-x: hidden;
+}
+
+/* nền tối toàn trang → chữ mặc định màu trắng */
+body {
+    color: #fff;
+}
+
+html.no-scroll {
+    overflow: hidden;
+}
+
+/* ẩn scrollbar như các landing khác của GP01 */
+html {
+    scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+    display: none;
+}
+
+.gz-font-exo2 {
+    font-family: "Exo2";
+}
+
+.gz-pointer,
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.gz-events-none {
+    pointer-events: none;
+}
+
+.d-none {
+    display: none;
+}
+
+.invisible {
+    visibility: hidden;
+}
+
+.lightSweep {
+    filter: brightness(2);
+    mask-image: -webkit-linear-gradient(-45deg, rgba(255, 255, 255, 0) 40%, rgb(255, 255, 255) 50%, rgba(255, 255, 255, 0) 60%);
+    mask-size: 300% 200%;
+    z-index: 1;
+    position: absolute;
+    animation: 3s linear 1s infinite normal none running lightSweep;
+    inset: 0px;
+    margin: auto;
+    overflow: hidden;
+}
+
+/* ---------- 3. Hiệu ứng chữ ---------- */
+
+/* chữ vàng gradient: #ffe4ba → #d39b4d (dọc) */
+.text-gold {
+    background-image: linear-gradient(180deg, var(--gold-light) 39%, var(--gold-dark) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 700;
+}
+
+/* viền ngoài cho chữ trắng (Figma: stroke ngoài). --o = độ dày, --c = màu */
+.text-outline {
+    --o: calc(1 * var(--u));
+    --c: #000;
+    color: #fff;
+    text-shadow:
+        var(--o) 0 var(--c),
+        calc(-1 * var(--o)) 0 var(--c),
+        0 var(--o) var(--c),
+        0 calc(-1 * var(--o)) var(--c),
+        var(--o) var(--o) var(--c),
+        calc(-1 * var(--o)) var(--o) var(--c),
+        var(--o) calc(-1 * var(--o)) var(--c),
+        calc(-1 * var(--o)) calc(-1 * var(--o)) var(--c);
+}
+
+/*
+ * Chữ có viền ngoài + nền gradient (hoặc cần bóng đổ): không thể dùng text-shadow
+ * trên chính chữ gradient (bóng sẽ phủ lên nền), nên vẽ lớp viền ở ::before.
+ * HTML: <p class="outline-behind" data-text="..."><span class="text-gold">...</span></p>
+ * --o = độ dày viền, --c = màu viền
+ */
+.outline-behind {
+    position: relative;
+}
+
+.outline-behind::before {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    text-align: inherit;
+    color: #fff;
+    text-shadow:
+        var(--o) 0 var(--c),
+        calc(-1 * var(--o)) 0 var(--c),
+        0 var(--o) var(--c),
+        0 calc(-1 * var(--o)) var(--c),
+        var(--o) var(--o) var(--c),
+        calc(-1 * var(--o)) var(--o) var(--c),
+        var(--o) calc(-1 * var(--o)) var(--c),
+        calc(-1 * var(--o)) calc(-1 * var(--o)) var(--c),
+        var(--shadow, 0 0 0 transparent);
+}
+
+.outline-behind>span {
+    position: relative;
+    z-index: 1;
+}
+
+/*
+ * Tiêu đề section — font UTM God's Word, mặt chữ gradient champagne,
+ * "thân chữ" nâu #82562f đẩy xuống 1 → 3px.
+ * HTML: <h2 class="title title-script" data-text="..."><span>...</span></h2>
+ */
+.title-script {
+    position: absolute;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: calc(50.264 * var(--u));
+    line-height: calc(67.052 * var(--u));
+    letter-spacing: 0;
+    pointer-events: none;
+}
+
+.title-script::before {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(1 * var(--u));
+    z-index: 0;
+    color: #82562f;
+    text-shadow:
+        0 calc(1 * var(--u)) #82562f,
+        0 calc(2 * var(--u)) #82562f;
+}
+
+.title-script>span {
+    position: relative;
+    z-index: 1;
+    display: block;
+    background-image: var(--champagne);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    /* -webkit-text-stroke: calc(0.739 * var(--u)) #f1d3a0; */
+}
+
+/* ---------- 4. Loading & loader ---------- */
+#loading {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(210, 30, 33);
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+#loading.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#loading .spinner {
+    width: calc(180 * var(--u));
+    height: calc(180 * var(--u));
+    border: 8px solid rgba(255, 255, 255, 0.12);
+    border-top-color: var(--gold-light);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+#loading .logo {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(116 * var(--u));
+    transform: translate(-50%, -50%);
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------- 4b. Tuyết rơi toàn màn hình (publics/js/snow.js vẽ vào canvas này) ---------- */
+/*
+ * Phủ cố định hết màn hình: trên nội dung và header (z-index 11 / 12), dưới lớp popup
+ * (#backdrop 13, #popup 15) để tuyết không rơi lên chữ trong popup. Không bắt sự kiện chuột.
+ */
+#snow {
+    position: fixed;
+    inset: 0;
+    z-index: 12;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.load-api {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    gap: calc(14 * var(--u));
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(4px);
+}
+
+.load-api .element {
+    width: calc(16 * var(--u));
+    height: calc(16 * var(--u));
+    border-radius: 50%;
+    border: calc(5 * var(--u)) solid #fff;
+    animation: preloader 0.6s ease-in-out alternate infinite;
+}
+
+.load-api .element:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.load-api .element:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes preloader {
+    to {
+        transform: scale(1.8);
+    }
+}
+
+/* ---------- 5. Nút ---------- */
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.011em;
+    color: var(--cream);
+    white-space: nowrap;
+    background-position: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.btn:hover {
+    filter: brightness(1.4);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn-blue {
+    background-image: url("../images/btn-blue.webp");
+}
+
+.btn-red {
+    background-image: url("../images/btn-red.webp");
+}
+
+/* ---------- 6. Ô item (dùng chung: điểm danh, BXH, popup) ---------- */
+.item {
+    position: relative;
+    aspect-ratio: 1;
+}
+
+.item .bg-item {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.item .icon {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 66%;
+    height: auto;
+    transform: translate(-50%, -50%);
+}
+
+.item .name {
+    position: absolute;
+    left: 3%;
+    right: 3%;
+    top: 68%;
+    text-align: center;
+    font-size: calc(13.107 * var(--u));
+    line-height: 1.2;
+    letter-spacing: -0.019em;
+}
+
+/* ==========================================================================
+   7. HEADER — chỉ hiện trên mobile (Figma "top mobile" 640 x 94)
+   ========================================================================== */
+header .main-header {
+    display: none;
+}
+
+header #menu_mobile {
+    display: none;
+}
+
+@media (max-width: 1023px) {
+
+    /* z-index thấp hơn #backdrop (13) và #popup (15): mở popup thì header bị nền mờ che, không đè lên popup */
+    header .main-header {
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 11;
+        display: block;
+        width: 100%;
+        height: calc(94 * var(--u));
+        background-color: #000;
+    }
+
+    /* logo app: (14, 7) 81 x 81, bo góc 18 */
+    header .logo {
+        position: absolute;
+        left: 2.19%;
+        top: 7.45%;
+        height: 86.17%;
+        display: flex;
+        align-items: center;
+        gap: calc(10 * var(--u));
+    }
+
+    header .logo-app {
+        position: relative;
+        height: 100%;
+        aspect-ratio: 1;
+        border-radius: 22.3%;
+        overflow: hidden;
+    }
+
+    header .logo-app img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    header .logo-app .ic-flag {
+        position: absolute;
+        left: 37.8%;
+        top: 8.4%;
+        width: 17.8%;
+        border-radius: 50%;
+    }
+
+    header .logo-app .gzone-bar {
+        position: absolute;
+        left: 20.2%;
+        top: 86%;
+        width: 59.6%;
+        padding: calc(1.2 * var(--u)) 0;
+        border-radius: 999px;
+        background-color: rgba(255, 255, 255, 0.8);
+    }
+
+    header .logo-app .gzone-bar img {
+        width: 52.4%;
+        margin: 0 auto;
+    }
+
+    header .logo p {
+        font-family: "Exo2";
+        font-weight: 600;
+        font-size: calc(16 * var(--u));
+        line-height: calc(19.2 * var(--u));
+        letter-spacing: 0.06em;
+        color: #ffc971;
+        white-space: nowrap;
+    }
+
+    /* nút App Store: (331, 9) 199 x 75 */
+    header .btn-appstore {
+        position: absolute;
+        left: 51.72%;
+        top: 9.57%;
+        width: 31.09%;
+        aspect-ratio: 199 / 75;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: calc(11.6 * var(--u));
+        background-color: #0c0d10;
+        border: calc(2 * var(--u)) solid #a6a6a6;
+        border-radius: calc(12 * var(--u));
+        color: #fff;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    header .btn-appstore .ic-apple {
+        width: 19.1%;
+    }
+
+    header .btn-appstore span {
+        display: block;
+        line-height: 1;
+    }
+
+    header .btn-appstore .small {
+        font-size: calc(14 * var(--u));
+    }
+
+    header .btn-appstore .big {
+        font-size: calc(24 * var(--u));
+        font-weight: 700;
+    }
+
+    /* nút menu: (560, 26) 67 x 40 */
+    #btn-menu_mobile {
+        position: absolute;
+        left: 87.5%;
+        top: 27.66%;
+        width: 10.47%;
+        height: 42.55%;
+        cursor: pointer;
+    }
+
+    #btn-menu_mobile .item_menu {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 22.5%;
+        border-radius: 999px;
+        background-color: #d9d9d9;
+        transition: 0.4s ease-in-out;
+    }
+
+    #btn-menu_mobile .item_menu.top {
+        top: 0;
+    }
+
+    #btn-menu_mobile .item_menu.center {
+        top: 37.5%;
+    }
+
+    #btn-menu_mobile .item_menu.bottom {
+        top: 77.5%;
+    }
+
+    #btn-menu_mobile.active .item_menu.top {
+        top: 38.75%;
+        transform: rotate(45deg);
+    }
+
+    #btn-menu_mobile.active .item_menu.center {
+        opacity: 0;
+    }
+
+    #btn-menu_mobile.active .item_menu.bottom {
+        top: 38.75%;
+        transform: rotate(-45deg);
+    }
+
+    /* menu trượt xuống (tái sử dụng cấu trúc landing cũ) */
+    header #menu_mobile {
+        display: block;
+        position: fixed;
+        right: 2%;
+        top: calc(100 * var(--u));
+        z-index: 12;
+        min-width: calc(240 * var(--u));
+        padding: calc(8 * var(--u)) calc(20 * var(--u));
+        border: calc(1 * var(--u)) solid rgba(241, 211, 160, 0.6);
+        border-radius: calc(12 * var(--u));
+        background-color: rgba(2, 10, 19, 0.96);
+        opacity: 0;
+        transform: translateY(calc(-12 * var(--u)));
+        pointer-events: none;
+        transition: 0.3s ease-in-out;
+    }
+
+    header #menu_mobile.active {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+
+    header #menu_mobile a {
+        display: block;
+        padding: calc(12 * var(--u)) 0;
+        font-weight: 700;
+        font-size: calc(16 * var(--u));
+        line-height: calc(20 * var(--u));
+        color: #fff;
+        white-space: nowrap;
+        text-align: center;
+        border-bottom: calc(1 * var(--u)) solid rgba(255, 255, 255, 0.2);
+    }
+
+    header #menu_mobile a:last-child {
+        border-bottom: 0;
+    }
+}
+
+/* ==========================================================================
+   8. SECTION CHUNG
+   ========================================================================== */
+.tab1,
+.tab2,
+.tab3,
+.tab4 {
+    position: relative;
+    background-position: top center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+/* dải trang trí giữa các section (Figma "elm") — nằm giữa ranh giới 2 section */
+.elm {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    z-index: 6;
+    width: 102.45%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   9. TAB 1 — HERO + ĐIỂM DANH HÀNG NGÀY        (1920 x 1080)
+   ========================================================================== */
+.tab1 {
+    z-index: 3;
+    height: calc(1080 * var(--u));
+    background-image: url("../images/tab1/bg-desk.webp");
+}
+
+.tab1 .elm {
+    position: absolute;
+    left: 50%;
+    top: unset;
+    bottom: -6%;
+    z-index: 6;
+    width: 102.45%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.tab1 .logo-main-text {
+    position: absolute;
+    top: 1%;
+    left: 1.3%;
+    width: 9.8%;
+}
+
+.tab1 .text-award {
+    position: absolute;
+    top: 3.6%;
+    left: 12.6%;
+    width: 34%;
+}
+
+/* logo: (253, 125) 835 x 185 */
+.tab1 .logo-text {
+    position: absolute;
+    left: 13.177%;
+    top: 11.574%;
+    width: 43.489%;
+}
+
+/* ruy băng thời gian: (247, 688) 664 x 109 */
+.tab1 .text-slogan {
+    position: absolute;
+    left: 12.865%;
+    top: 63.704%;
+    width: 34.583%;
+    aspect-ratio: 664 / 109;
+}
+
+.tab1 .text-slogan .bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.tab1 .text-zoneplay,
+.tab1 .text-time {
+    position: absolute;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.tab1 .text-zoneplay {
+    top: 15.6%;
+    font-size: calc(29.027 * var(--u));
+    line-height: calc(43.541 * var(--u));
+    letter-spacing: -0.011em;
+}
+
+/* "ZONEPLAY.VN" màu vàng như design */
+.tab1 .text-zoneplay span {
+    color: #ffae00;
+}
+
+.tab1 .text-time {
+    top: 52.3%;
+    font-size: calc(21.77 * var(--u));
+    line-height: calc(32.656 * var(--u));
+    letter-spacing: -0.011em;
+}
+
+.tab1 #countdown-text {
+    font-weight: 700;
+}
+
+/* 3 nút: (316, 811) 526 x 40 — nút 171 x 40, gap 5.9 */
+.tab1 #btn-action-tab1 {
+    position: absolute;
+    left: 16.458%;
+    top: 75.093%;
+    width: 27.396%;
+    display: flex;
+    gap: calc(5.876 * var(--u));
+}
+
+.tab1 #btn-action-tab1 .btn {
+    flex: 1;
+    aspect-ratio: 171 / 40;
+    font-size: calc(18.24 * var(--u));
+}
+
+/* nút đăng nhập: (358, 855) 443 x 123 */
+.tab1 .frame-login {
+    position: absolute;
+    left: 18.646%;
+    top: 79.167%;
+    width: 23.073%;
+    aspect-ratio: 443 / 123;
+    cursor: pointer;
+}
+
+.tab1 .frame-login img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.tab1 .frame-login span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 29.27%;
+    text-align: center;
+    font-weight: 700;
+    font-size: calc(39.167 * var(--u));
+    line-height: calc(58.75 * var(--u));
+    letter-spacing: -0.011em;
+    color: var(--cream);
+    white-space: nowrap;
+}
+
+/* dòng chú thích dưới nút: (377, 980) — căn giữa theo nút */
+.tab1 .text-login {
+    position: absolute;
+    left: 18.646%;
+    top: 90.74%;
+    width: 23.073%;
+    text-align: center;
+    font-weight: 700;
+    font-size: calc(24 * var(--u));
+    line-height: calc(24 * var(--u));
+    letter-spacing: -0.011em;
+    white-space: nowrap;
+    --o: calc(2 * var(--u));
+    --c: #002d6b;
+}
+
+.btn-zoom {
+    animation: zoomBtn 0.9s ease-in-out infinite;
+}
+
+@keyframes zoomBtn {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* --- bảng điểm danh: (1022, 730) 700 x 253 --- */
+.tab1 .list-item_daily {
+    position: absolute;
+    left: 53.229%;
+    top: 67.593%;
+    width: 36.458%;
+    aspect-ratio: 700 / 253;
+    font-size: calc(16 * var(--u));
+}
+
+.tab1 .list-item_daily>.bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* "ĐIỂM DANH HÀNG NGÀY NHẬN QUÀ": (38, 45) 129 x 30, chữ 14.5, viền #121a37 + bóng */
+/* 2 dòng: "ĐIỂM DANH HÀNG" / "NGÀY NHẬN QUÀ" (129 x 30) */
+.tab1 .list-item_daily>.title {
+    position: absolute;
+    left: 5.39%;
+    top: 11.79%;
+    width: 18.5%;
+    font-size: 0.907em;
+    line-height: 1.035;
+    letter-spacing: -0.011em;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: pre-line;
+    --o: calc(1 * var(--u));
+    --c: #121a37;
+    --shadow: 0 calc(1 * var(--u)) calc(1.1 * var(--u)) rgba(0, 0, 0, 0.45);
+}
+
+.tab1 .list-item_daily>.title.outline-behind::before {
+    display: none;
+}
+
+/* nhãn "Ngày 1 → 7" thẳng hàng với các ô quà */
+.tab1 .day-labels,
+.tab1 .item-list {
+    position: absolute;
+    left: 26.43%;
+    width: 68.57%;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    column-gap: 1.4286%;
+}
+
+.tab1 .day-labels {
+    top: 20.16%;
+    height: 9.49%;
+    align-items: center;
+}
+
+.tab1 .day-labels span {
+    text-align: center;
+    font-size: 1em;
+    line-height: 1.5;
+    letter-spacing: -0.011em;
+}
+
+/* mỗi hàng phủ kín cả bảng: khối hàng không bắt click, chỉ ô quà mới bắt
+   (nếu không hàng dưới sẽ che mất ô quà của hàng trên) */
+.tab1 .daily-row {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.tab1 .daily-row .item {
+    pointer-events: auto;
+}
+
+/* đường kẻ: y = 84 / 158, x 23 → 677 */
+.tab1 .daily-row::before {
+    content: "";
+    position: absolute;
+    left: 3.286%;
+    width: 93.43%;
+    height: calc(1 * var(--u));
+    background-color: #384869;
+}
+
+.tab1 .row-free::before {
+    top: 33.2%;
+}
+
+.tab1 .row-charge::before {
+    top: 62.45%;
+}
+
+.tab1 .row-free .item-list {
+    top: 35.97%;
+}
+
+.tab1 .row-charge .item-list {
+    top: 64.43%;
+}
+
+.tab1 .item-list .item {
+    cursor: pointer;
+}
+
+/* ô quà 60 x 60: icon (6, -4) 50 x 50, tên chữ 11.1 */
+.tab1 .item-list .item .icon {
+    left: 10%;
+    top: -6.67%;
+    width: 83.33%;
+    transform: none;
+}
+
+.tab1 .item-list .item .name {
+    left: 6.67%;
+    top: 56.67%;
+    font-size: 0.694em;
+    --o: calc(1.111 * var(--u));
+}
+
+/* nhãn hàng: "Nhận miễn phí" (22, 108) / "Nạp 20K/ngày để nhận" (38, 178) */
+.tab1 .daily-row .label {
+    position: absolute;
+    left: 2.8%;
+    top: 42.69%;
+    width: 22.6%;
+    text-align: center;
+    font-size: 1em;
+    line-height: 1.5;
+    letter-spacing: -0.011em;
+}
+
+.tab1 .row-charge .label {
+    top: 70.36%;
+    line-height: 1;
+}
+
+/* đã nhận: làm xám + khoá click */
+.tab1 .item.disabled-claimed {
+    filter: grayscale(1);
+    pointer-events: none;
+}
+
+.tab1 .list-btn-redirect {
+    position: fixed;
+    top: 6%;
+    right: 2%;
+    z-index: 7;
+}
+
+.tab1 .list-btn-redirect .layout-redirect {
+    color: #fff;
+    border-radius: 2vw;
+    padding-inline: 0.2vw;
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    justify-content: end;
+    background-color: #000;
+    border-radius: 2vw;
+    overflow: hidden;
+}
+
+.tab1 .list-btn-redirect .layout-redirect a img {
+    width: 100%;
+    transition: .3s ease-out;
+}
+
+.tab1 .list-btn-redirect .layout-redirect a {
+    padding: 0.6vw 0.6vw;
+    cursor: pointer;
+    transition: .3s ease-out;
+    opacity: 1;
+    max-width: 5vw;
+    overflow: hidden;
+    transition: max-width 0.25s ease, opacity 0.25s ease, padding 0.25s ease;
+}
+
+.tab1 .list-btn-redirect .layout-redirect a:hover img {
+    opacity: .6;
+}
+
+.tab1 #btn-toggle-redirect img.hide {
+    transform: scaleX(-1);
+}
+
+.tab1 .list-btn-redirect .layout-redirect a.item.item.hide-item {
+    max-width: 0;
+    opacity: 0;
+    padding-inline: 0;
+}
+
+/* --- mobile: hero 640 x 1243 --- */
+@media (max-width: 1023px) {
+    .tab1 .elm {
+        bottom: -1.8%;
+    }
+
+    .tab1 .list-btn-redirect {
+        display: none;
+    }
+
+    .tab1 {
+        height: calc(1243 * var(--u));
+        background-image: url("../images/tab1/bg-mobi.webp");
+    }
+
+    .tab1 .logo-main-text {
+        display: none;
+    }
+
+    .tab1 .text-award {
+        display: none;
+    }
+
+    .tab1 .logo-text {
+        left: 4.688%;
+        top: 13.837%;
+        width: 92.813%;
+    }
+
+    .tab1 .text-slogan {
+        left: 8.906%;
+        top: 25.342%;
+        width: 82.188%;
+    }
+
+    .tab1 .text-zoneplay {
+        top: 16.09%;
+        font-size: calc(22.995 * var(--u));
+        line-height: calc(34.492 * var(--u));
+    }
+
+    .tab1 .text-time {
+        top: 51.72%;
+        font-size: calc(17.245 * var(--u));
+        line-height: calc(25.869 * var(--u));
+    }
+
+    .tab1 #btn-action-tab1 {
+        left: 8.438%;
+        top: 63.8%;
+        width: 82.188%;
+    }
+
+    .tab1 .frame-login {
+        left: 20%;
+        top: 67.902%;
+        width: 60.625%;
+    }
+
+    .tab1 .frame-login span {
+        top: 28.7%;
+        font-size: calc(34.26 * var(--u));
+        line-height: calc(51.39 * var(--u));
+    }
+
+    .tab1 .text-login {
+        left: 20%;
+        top: 76.67%;
+        width: 60.625%;
+        font-size: calc(20 * var(--u));
+        line-height: calc(20 * var(--u));
+        --o: calc(1.75 * var(--u));
+        --c: #00132f;
+    }
+
+    .tab1 .list-item_daily {
+        left: 0;
+        top: 79.083%;
+        width: 100%;
+        aspect-ratio: 640 / 231;
+        font-size: calc(14.629 * var(--u));
+    }
+
+    .tab1 .list-item_daily>.title {
+        font-size: 0.907em;
+    }
+}
+
+/* ---------- 9b. TAB 1 — hiệu ứng xuất hiện ---------- */
+/*
+ * Các phần tử của hero xuất hiện lần lượt ngay khi mở trang (khởi động sau khi màn hình loading
+ * bắt đầu mờ đi): logo → ruy băng thời gian → bảng điểm danh → 3 nút hành động → nút đăng nhập +
+ * dòng chú thích; trong bảng điểm danh: tiêu đề + nhãn hàng → nhãn ngày → 14 ô quà.
+ * main.js thêm class .intro-in vào .tab1 (cùng cơ chế "hiện dần khi cuộn tới" của BXH, thẻ quà, tab 3).
+ * Khi JS đang bật, các phần tử được ẩn cho tới lúc đó. Chỉ dùng opacity / scale / translate
+ * (thuộc tính riêng) nên không đụng transform của hover và hiệu ứng phóng thu của nút đăng nhập.
+ */
+.js .tab1:not(.intro-in) .logo-text,
+.js .tab1:not(.intro-in) .text-slogan,
+.js .tab1:not(.intro-in) #btn-action-tab1 .btn,
+.js .tab1:not(.intro-in) .frame-login,
+.js .tab1:not(.intro-in) .text-login,
+.js .tab1:not(.intro-in) .list-item_daily {
+    opacity: 0;
+}
+
+.tab1.intro-in .logo-text {
+    animation: introGrow 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.tab1.intro-in .text-slogan {
+    animation: introGrow 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s backwards;
+}
+
+.tab1.intro-in .list-item_daily {
+    animation: introGrow 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s backwards;
+}
+
+.tab1.intro-in #btn-action-tab1 .btn {
+    animation: introPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.tab1.intro-in #btn-action-tab1 .btn:nth-child(1) {
+    animation-delay: 0.45s;
+}
+
+.tab1.intro-in #btn-action-tab1 .btn:nth-child(2) {
+    animation-delay: 0.53s;
+}
+
+.tab1.intro-in #btn-action-tab1 .btn:nth-child(3) {
+    animation-delay: 0.61s;
+}
+
+/* nút đăng nhập đã có hiệu ứng phóng thu (zoomBtn) nên cho ảnh và chữ bên trong pop vào */
+.tab1.intro-in .frame-login img,
+.tab1.intro-in .frame-login span {
+    animation: introPop 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.7s backwards;
+}
+
+.tab1.intro-in .text-login {
+    animation: introRise 0.5s ease-out 0.85s backwards;
+}
+
+.tab1.intro-in .list-item_daily>.title,
+.tab1.intro-in .daily-row .label {
+    animation: introRise 0.5s ease-out 0.6s backwards;
+}
+
+.tab1.intro-in .day-labels span {
+    animation: introRise 0.4s ease-out backwards;
+}
+
+.tab1.intro-in .day-labels span:nth-child(1) {
+    animation-delay: 0.7s;
+}
+
+.tab1.intro-in .day-labels span:nth-child(2) {
+    animation-delay: 0.75s;
+}
+
+.tab1.intro-in .day-labels span:nth-child(3) {
+    animation-delay: 0.8s;
+}
+
+.tab1.intro-in .day-labels span:nth-child(4) {
+    animation-delay: 0.85s;
+}
+
+.tab1.intro-in .day-labels span:nth-child(5) {
+    animation-delay: 0.9s;
+}
+
+.tab1.intro-in .day-labels span:nth-child(6) {
+    animation-delay: 0.95s;
+}
+
+.tab1.intro-in .day-labels span:nth-child(7) {
+    animation-delay: 1s;
+}
+
+/* 14 ô quà: 7 ô "nhận miễn phí" rồi tới 7 ô "nạp 20K", mỗi ô cách 0,06s */
+.tab1.intro-in .item-list .item {
+    animation: introPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.tab1.intro-in .row-free .item:nth-child(1) {
+    animation-delay: 0.85s;
+}
+
+.tab1.intro-in .row-free .item:nth-child(2) {
+    animation-delay: 0.91s;
+}
+
+.tab1.intro-in .row-free .item:nth-child(3) {
+    animation-delay: 0.97s;
+}
+
+.tab1.intro-in .row-free .item:nth-child(4) {
+    animation-delay: 1.03s;
+}
+
+.tab1.intro-in .row-free .item:nth-child(5) {
+    animation-delay: 1.09s;
+}
+
+.tab1.intro-in .row-free .item:nth-child(6) {
+    animation-delay: 1.15s;
+}
+
+.tab1.intro-in .row-free .item:nth-child(7) {
+    animation-delay: 1.21s;
+}
+
+.tab1.intro-in .row-charge .item:nth-child(1) {
+    animation-delay: 1.27s;
+}
+
+.tab1.intro-in .row-charge .item:nth-child(2) {
+    animation-delay: 1.33s;
+}
+
+.tab1.intro-in .row-charge .item:nth-child(3) {
+    animation-delay: 1.39s;
+}
+
+.tab1.intro-in .row-charge .item:nth-child(4) {
+    animation-delay: 1.45s;
+}
+
+.tab1.intro-in .row-charge .item:nth-child(5) {
+    animation-delay: 1.51s;
+}
+
+.tab1.intro-in .row-charge .item:nth-child(6) {
+    animation-delay: 1.57s;
+}
+
+.tab1.intro-in .row-charge .item:nth-child(7) {
+    animation-delay: 1.63s;
+}
+
+/* khối lớn (logo, ruy băng, bảng): phóng từ 50% với một nhịp nảy nhẹ */
+@keyframes introGrow {
+    0% {
+        opacity: 0;
+        scale: 0.5;
+    }
+
+    70% {
+        opacity: 1;
+        scale: 1.06;
+    }
+
+    100% {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+/* nút, ô quà: pop từ 0 kèm một chút xoay, cùng nhịp với mây / huy hiệu ở tab 3 */
+@keyframes introPop {
+    0% {
+        opacity: 0;
+        scale: 0;
+        rotate: -12deg;
+    }
+
+    62% {
+        opacity: 1;
+        scale: 1.12;
+        rotate: 4deg;
+    }
+
+    82% {
+        scale: 0.95;
+        rotate: -2deg;
+    }
+
+    100% {
+        opacity: 1;
+        scale: 1;
+        rotate: 0deg;
+    }
+}
+
+/* dòng chữ: trôi lên từ dưới */
+@keyframes introRise {
+    from {
+        opacity: 0;
+        translate: 0 calc(26 * var(--u));
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    /* không có animation thì hiện thẳng, kể cả khi chưa có .intro-in */
+    .js .tab1:not(.intro-in) .logo-text,
+    .js .tab1:not(.intro-in) .text-slogan,
+    .js .tab1:not(.intro-in) #btn-action-tab1 .btn,
+    .js .tab1:not(.intro-in) .frame-login,
+    .js .tab1:not(.intro-in) .text-login,
+    .js .tab1:not(.intro-in) .list-item_daily {
+        opacity: 1;
+    }
+
+    .tab1.intro-in .logo-text,
+    .tab1.intro-in .text-slogan,
+    .tab1.intro-in .list-item_daily,
+    .tab1.intro-in #btn-action-tab1 .btn,
+    .tab1.intro-in .frame-login img,
+    .tab1.intro-in .frame-login span,
+    .tab1.intro-in .text-login,
+    .tab1.intro-in .list-item_daily>.title,
+    .tab1.intro-in .daily-row .label,
+    .tab1.intro-in .day-labels span,
+    .tab1.intro-in .item-list .item {
+        animation: none;
+    }
+}
+
+/* ==========================================================================
+   10. TAB 2 — CÂY THÔNG ƯỚC NGUYỆN               (1920 x 1012)
+   ========================================================================== */
+.tab2 {
+    z-index: 2;
+    height: calc(1012 * var(--u));
+    background-image: url("../images/tab2/bg-desk.webp");
+}
+
+/* tiêu đề: (639, 44) 642 x 69 */
+.tab2 .title {
+    top: 4.35%;
+}
+
+/* cây thông: (294, 132) 666 x 782 */
+.tab2 .img-tree {
+    position: absolute;
+    left: 15.313%;
+    top: 13.043%;
+    width: 34.688%;
+    z-index: 1;
+    transform-origin: 50% 96%;
+}
+
+.tab2 .img-tree.shaking {
+    animation: treeShake 0.5s ease-in-out 3;
+}
+
+@keyframes treeShake {
+
+    0%,
+    100% {
+        transform: rotate(0);
+    }
+
+    25% {
+        transform: rotate(1.6deg);
+    }
+
+    75% {
+        transform: rotate(-1.6deg);
+    }
+}
+
+/* cột nút trái: (291, 295) 171 x 198 — 4 nút, gap 12.6 */
+.tab2 .btn-side {
+    position: absolute;
+    left: 15.156%;
+    top: 29.15%;
+    width: 8.906%;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: calc(12.558 * var(--u));
+}
+
+.tab2 .btn-side .btn {
+    width: 100%;
+    aspect-ratio: 171 / 40;
+    font-size: calc(18.24 * var(--u));
+}
+
+/* hàng nút rung: (292, 893) 675 x 50 — nút 214 x 50, gap 16 */
+.tab2 .list-action {
+    position: absolute;
+    left: 15.208%;
+    top: 88.24%;
+    width: 35.156%;
+    z-index: 3;
+    display: flex;
+    gap: calc(16 * var(--u));
+}
+
+.tab2 .list-action .btn,
+.tab2 .btn-xemqua {
+    aspect-ratio: 214 / 50;
+    font-size: calc(22.823 * var(--u));
+}
+
+.tab2 .list-action .btn {
+    flex: 1;
+}
+
+/* "Xem quà": (1223, 893) 214 x 50 */
+.tab2 .btn-xemqua {
+    position: absolute;
+    left: 63.698%;
+    top: 88.24%;
+    width: 11.146%;
+    z-index: 3;
+}
+
+/* --- bảng xếp hạng: (980, 178) 700 x 673 --- */
+.tab2 .frame-bxh {
+    position: absolute;
+    left: 51.042%;
+    top: 17.589%;
+    width: 36.458%;
+    aspect-ratio: 700 / 673;
+    z-index: 2;
+    font-size: calc(20 * var(--u));
+    background: url("../images/tab2/bg-bxh.webp") center / 100% 100% no-repeat;
+}
+
+.tab2 .frame-bxh>.title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 7.73%;
+    text-align: center;
+    font-size: 1.5em;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.011em;
+    text-transform: uppercase;
+}
+
+/* header bảng: (29, 90) 643 x 31 — danh sách hàng: (29, 125) 643 x 518 (cuộn) */
+.tab2 .frame-bxh .bxh-head {
+    position: absolute;
+    left: 4.143%;
+    top: 13.374%;
+    width: 91.857%;
+    height: 4.609%;
+}
+
+.tab2 .frame-bxh .bxh-body {
+    position: absolute;
+    left: 4.143%;
+    top: 18.573%;
+    width: 91.857%;
+    height: 76.97%;
+    overflow-y: auto;
+}
+
+/* --- bảng xếp hạng: component dùng chung cho tab2 (desktop) và popup-bxh (mobile) --- */
+.bxh-head {
+    display: flex;
+    gap: 0.622%;
+}
+
+.bxh-head span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    background-color: #450a08;
+    font-size: 1em;
+    line-height: 1;
+    letter-spacing: -0.011em;
+    text-transform: uppercase;
+}
+
+.bxh-body {
+    display: flex;
+    flex-direction: column;
+    gap: calc(3 * var(--u));
+}
+
+/* hàng: cao 76, 3 cột 97 / 189 / 349, gap 4 */
+.bxh-row {
+    position: relative;
+    flex: none;
+    height: calc(76 * var(--u));
+    display: flex;
+    gap: calc(4 * var(--u));
+}
+
+/* hàng hiện dần khi cuộn tới (transition: có class .animate-in là chắc chắn hiện) */
+.js .tab2 .frame-bxh .bxh-row {
+    opacity: 0;
+    transform: scale(0.6) translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.js .tab2 .frame-bxh .bxh-row.animate-in {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+/*
+ * Cột 97 / 189 / 349 (gap 4, hàng rộng 643) đặt theo % bề rộng hàng thay vì flex-grow:
+ * ô TÊN có padding ngang, nếu dùng flex-grow thì padding cộng dồn vào bề rộng ô và
+ * đường phân cột của hàng sẽ lệch ~5px so với tiêu đề.
+ */
+.col-rank {
+    flex: 0 1 15.0855%;
+}
+
+.col-name {
+    flex: 0 1 29.3935%;
+}
+
+.col-gift {
+    flex: 0 1 54.2753%;
+}
+
+.bxh-row>span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    background-color: #32435d;
+    font-size: 1em;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.011em;
+}
+
+.bxh-row .col-name {
+    padding: 0 calc(8 * var(--u));
+    color: #fff;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* ô quà trong hàng: (342, 133) 312 x 60 so với khung, gap 3 */
+.bxh-row .col-gift {
+    justify-content: flex-start;
+    gap: calc(3 * var(--u));
+    padding-left: calc(19 * var(--u));
+}
+
+.bxh-row .col-gift .item {
+    flex: none;
+    width: calc(60 * var(--u));
+}
+
+.bxh-row .col-gift .item .icon {
+    left: 10%;
+    top: -6.67%;
+    width: 83.33%;
+    transform: none;
+}
+
+.bxh-row .col-gift .item .name {
+    left: 6.67%;
+    top: 56.67%;
+    font-size: calc(11.111 * var(--u));
+    --o: calc(1.111 * var(--u));
+}
+
+/* nút BXH (chỉ mobile): (453, 172) 136 x 127 — icon 136 x 125 + chữ "BXH" */
+.tab2 .btn-bxh {
+    display: none;
+}
+
+/* --- mobile: 640 x 1091 (design chồng lấn 42px lên TAB 3 → chỉ hiện 1049) --- */
+@media (max-width: 1023px) {
+    .tab2 {
+        height: calc(1049 * var(--u));
+        background-image: url("../images/tab2/bg-mobi.webp");
+        background-size: 100% calc(1091 * var(--u));
+    }
+
+    .tab2 .title {
+        top: 5.866%;
+        font-size: calc(37.698 * var(--u));
+        line-height: calc(50.289 * var(--u));
+    }
+
+    .tab2 .img-tree {
+        left: -0.78%;
+        top: 16.35%;
+        width: 101.4%;
+    }
+
+    .tab2 .btn-side {
+        left: 6.875%;
+        top: 17.23%;
+        width: 24.0625%;
+        gap: calc(20.533 * var(--u));
+    }
+
+    .tab2 .btn-side .btn {
+        aspect-ratio: 154 / 36;
+        font-size: calc(16.402 * var(--u));
+    }
+
+    .tab2 .frame-bxh {
+        display: none;
+    }
+
+    .tab2 .btn-bxh {
+        position: absolute;
+        left: 70.78%;
+        top: 16.35%;
+        width: 21.25%;
+        z-index: 3;
+        display: block;
+        cursor: pointer;
+    }
+
+    .tab2 .btn-bxh img {
+        width: 100%;
+    }
+
+    /* chữ "BXH": gradient trắng → xám, viền ngoài 2px #161c25 vẽ ở ::before để không nuốt nét chữ */
+    .tab2 .bxh-label {
+        position: absolute;
+        left: 31.6%;
+        top: 75.6%;
+        width: 36.8%;
+        text-align: center;
+        font-family: var(--font-title);
+        font-weight: 700;
+        font-size: calc(23.561 * var(--u));
+        line-height: calc(31.43 * var(--u));
+        background-image: linear-gradient(180deg, #fff 51.6%, #d2d2d2 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 calc(1 * var(--u)) calc(3.5 * var(--u)) rgba(0, 0, 0, 0.8));
+    }
+
+    .tab2 .bxh-label::before {
+        content: "BXH";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        color: transparent;
+        -webkit-text-stroke: calc(4 * var(--u)) #161c25;
+    }
+
+    .tab2 .btn-xemqua {
+        left: 70%;
+        top: 30.22%;
+        width: 24.0625%;
+        aspect-ratio: 154 / 36;
+        font-size: calc(16.433 * var(--u));
+    }
+
+    .tab2 .list-action {
+        left: 3.125%;
+        top: 89.04%;
+        width: 93.28%;
+        gap: calc(9 * var(--u));
+    }
+
+    .tab2 .list-action .btn {
+        aspect-ratio: 193 / 45;
+        font-size: calc(20.541 * var(--u));
+    }
+}
+
+/* ==========================================================================
+   11. TAB 3 — SANTA VI VU (mở 7 mảnh châu lục)     (1920 x 1079)
+   ========================================================================== */
+.tab3 {
+    z-index: 2;
+    height: calc(1079 * var(--u));
+    background-image: url("../images/tab3/bg-desk.webp");
+    /* overflow: hidden; */
+}
+
+.tab3 .title {
+    top: 4.08%;
+    z-index: 3;
+}
+
+/*
+ * Sân chơi rộng 1920px, luôn căn giữa màn hình.
+ * Mobile chỉ hiện đúng phần giữa (640px) như trong design.
+ */
+.tab3 .stage {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: calc(1920 * var(--u));
+    height: 100%;
+    transform: translateX(-50%);
+}
+
+/*
+ * Mây: toạ độ / kích thước / độ mờ (--b) theo frame "TAB 3" trong Figma, đơn vị px design.
+ * Thứ tự = thứ tự lớp (mây 1 nằm dưới cùng).
+ */
+.tab3 .stage .cloud {
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u));
+    width: calc(var(--w) * var(--u));
+    height: calc(var(--h) * var(--u));
+    filter: blur(calc(var(--b) * var(--u)));
+    pointer-events: none;
+}
+
+/*
+ * Mây trôi, huy hiệu bồng bềnh — làm theo #xmClouds của landing mynuonsen.com.
+ * Khi tab 3 cuộn tới, main.js thêm class .floats-in vào .stage (cùng cơ chế "hiện dần khi cuộn tới"
+ * của hàng BXH và thẻ quà tab4):
+ *   - mây pop vào trước (cloudIn, mỗi đám cách 0.1s) rồi trôi chậm qua lại (cloudDrift);
+ *   - huy hiệu pop vào sau (pieceIn, bắt đầu từ 0.5s), rồi nhấp nhô (pieceBob), lắc nhẹ (pieceSway)
+ *     và quầng sáng lên xuống (pieceGlow).
+ * translate / rotate / scale là 3 thuộc tính riêng nên cộng được với transform của trạng thái
+ * (.hot / .open) và không đè nhau.
+ */
+.js .tab3 .stage:not(.floats-in) .cloud {
+    scale: 0;
+    rotate: -18deg;
+}
+
+.tab3 .stage.floats-in .cloud {
+    animation:
+        cloudIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards,
+        cloudDrift 4.5s ease-in-out infinite alternate;
+}
+
+/* animation-delay: lúc pop vào, rồi độ lệch pha của lúc trôi (số âm = đang trôi từ trước) */
+.tab3 .stage .cloud:nth-of-type(1) {
+    --x: 200.24;
+    --y: 291.4;
+    --w: 589.52;
+    --h: 289.83;
+    --b: 2.81;
+    animation-delay: 0s, -1s;
+}
+
+.tab3 .stage .cloud:nth-of-type(2) {
+    --x: 501.26;
+    --y: 81.75;
+    --w: 592.43;
+    --h: 242.32;
+    --b: 1.67;
+    animation-delay: 0.1s, -4.8s;
+}
+
+.tab3 .stage .cloud:nth-of-type(3) {
+    --x: 585.2;
+    --y: 361.54;
+    --w: 715.74;
+    --h: 358.49;
+    --b: 6;
+    animation-delay: 0.2s, -2.5s;
+}
+
+.tab3 .stage .cloud:nth-of-type(4) {
+    --x: 959.66;
+    --y: 155.23;
+    --w: 864.08;
+    --h: 393.67;
+    --b: 2.83;
+    animation-delay: 0.3s, -6s;
+}
+
+.tab3 .stage .cloud:nth-of-type(5) {
+    --x: 1045.13;
+    --y: 528.72;
+    --w: 696.87;
+    --h: 314.01;
+    --b: 2.85;
+    animation-delay: 0.4s, -3.7s;
+}
+
+.tab3 .stage .cloud:nth-of-type(6) {
+    --x: 803.26;
+    --y: 273.68;
+    --w: 345.72;
+    --h: 185.99;
+    --b: 4.15;
+    animation-delay: 0.5s, -5.2s;
+}
+
+.tab3 .stage .cloud:nth-of-type(7) {
+    --x: 625.89;
+    --y: 653.15;
+    --w: 653.76;
+    --h: 264.25;
+    --b: 5.11;
+    animation-delay: 0.6s, -1.9s;
+}
+
+.tab3 .stage .cloud:nth-of-type(8) {
+    --x: 186.97;
+    --y: 482.66;
+    --w: 736.88;
+    --h: 341.41;
+    --b: 8.58;
+    animation-delay: 0.7s, -6.8s;
+}
+
+@keyframes cloudIn {
+    0% {
+        scale: 0;
+        rotate: -18deg;
+    }
+
+    62% {
+        scale: 1.12;
+        rotate: 5deg;
+    }
+
+    82% {
+        scale: 0.95;
+        rotate: -2deg;
+    }
+
+    100% {
+        scale: 1;
+        rotate: 0deg;
+    }
+}
+
+@keyframes cloudDrift {
+    from {
+        translate: 0 0;
+    }
+
+    to {
+        translate: calc(16 * var(--u)) calc(-9 * var(--u));
+    }
+}
+
+/*
+ * 7 mảnh châu lục — toạ độ theo Figma (khung "TAB 3"), đơn vị px design:
+ *   --x / --y    tâm huy hiệu (ảnh huy hiệu 150 x 150, phần tròn rộng khoảng 139)
+ *   --cx / --cy  tâm vùng mây tan; --rx / --ry hai bán kính của elip
+ * Số hiệu: 1 Châu Âu, 2 Châu Á, 3 Châu Phi, 4 Châu Mỹ, 5 Châu Úc, 6 Nam Cực, 7 Bắc Cực.
+ */
+.tab3 .piece[data-piece="1"],
+.tab3 .hole[data-piece="1"] {
+    --x: 998;
+    --y: 344;
+    --cx: 990;
+    --cy: 345;
+    --rx: 165;
+    --ry: 135;
+}
+
+.tab3 .piece[data-piece="2"],
+.tab3 .hole[data-piece="2"] {
+    --x: 1260.5;
+    --y: 371.5;
+    --cx: 1340;
+    --cy: 375;
+    --rx: 310;
+    --ry: 235;
+}
+
+.tab3 .piece[data-piece="3"],
+.tab3 .hole[data-piece="3"] {
+    --x: 958;
+    --y: 552;
+    --cx: 940;
+    --cy: 600;
+    --rx: 165;
+    --ry: 185;
+}
+
+.tab3 .piece[data-piece="4"],
+.tab3 .hole[data-piece="4"] {
+    --x: 622;
+    --y: 647;
+    --cx: 590;
+    --cy: 480;
+    --rx: 300;
+    --ry: 400;
+}
+
+.tab3 .piece[data-piece="5"],
+.tab3 .hole[data-piece="5"] {
+    --x: 1453;
+    --y: 714;
+    --cx: 1460;
+    --cy: 715;
+    --rx: 175;
+    --ry: 115;
+}
+
+.tab3 .piece[data-piece="6"],
+.tab3 .hole[data-piece="6"] {
+    --x: 998;
+    --y: 853;
+    --cx: 920;
+    --cy: 868;
+    --rx: 540;
+    --ry: 75;
+}
+
+.tab3 .piece[data-piece="7"],
+.tab3 .hole[data-piece="7"] {
+    --x: 873;
+    --y: 177;
+    --cx: 860;
+    --cy: 210;
+    --rx: 260;
+    --ry: 115;
+}
+
+/*
+ * Vùng mây tan: bản đồ không mây, chỉ hiện trong một elip quanh châu lục đã mở.
+ * --k là tỉ lệ mở (0 → 1), main.js tăng dần khi mở mảnh.
+ */
+.tab3 .stage .hole {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    --k: 1;
+    display: none;
+    background: url("../images/tab3/bg-desk.webp") center / 100% 100% no-repeat;
+    -webkit-mask-image: radial-gradient(ellipse calc(var(--rx) * var(--u) * var(--k)) calc(var(--ry) * var(--u) * var(--k)) at calc(var(--cx) * var(--u)) calc(var(--cy) * var(--u)), #000 55%, transparent 100%);
+    mask-image: radial-gradient(ellipse calc(var(--rx) * var(--u) * var(--k)) calc(var(--ry) * var(--u) * var(--k)) at calc(var(--cx) * var(--u)) calc(var(--cy) * var(--u)), #000 55%, transparent 100%);
+    pointer-events: none;
+}
+
+.tab3 .stage .hole.open {
+    display: block;
+}
+
+/* huy hiệu số: nằm trên mây và trên lớp mở mảnh */
+.js .tab3 .stage:not(.floats-in) .piece {
+    scale: 0;
+    rotate: -24deg;
+}
+
+.tab3 .stage .piece {
+    position: absolute;
+    left: calc((var(--x) - 75) * var(--u));
+    top: calc((var(--y) - 75) * var(--u));
+    width: calc(150 * var(--u));
+    height: calc(150 * var(--u));
+    z-index: 2;
+    pointer-events: none;
+    transition: transform 0.15s ease-out, filter 0.15s ease-out;
+}
+
+.tab3 .stage .piece img {
+    width: 100%;
+    height: 100%;
+}
+
+.tab3 .stage.floats-in .piece {
+    animation:
+        pieceIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards,
+        pieceBob 3.6s ease-in-out infinite;
+}
+
+/* ảnh huy hiệu: quầng sáng nhịp lên xuống, cả huy hiệu lắc nhẹ qua lại */
+.tab3 .stage.floats-in .piece img {
+    animation:
+        pieceGlow 2.6s ease-in-out var(--glow, 0s) infinite,
+        pieceSway 2.8s ease-in-out var(--sway, 0s) infinite alternate;
+}
+
+/*
+ * animation-delay: lúc pop vào, rồi lúc bắt đầu nhấp nhô;
+ * --glow / --sway: độ lệch pha quầng sáng và độ lắc của từng huy hiệu.
+ */
+.tab3 .stage .piece[data-piece="1"] {
+    animation-delay: 0.5s, 1.2s;
+    --glow: -1s;
+    --sway: -1.1s;
+}
+
+.tab3 .stage .piece[data-piece="2"] {
+    animation-delay: 0.6s, 2.8s;
+    --glow: -1.6s;
+    --sway: -2s;
+}
+
+.tab3 .stage .piece[data-piece="3"] {
+    animation-delay: 0.7s, 1.9s;
+    --glow: -2.2s;
+    --sway: -0.6s;
+}
+
+.tab3 .stage .piece[data-piece="4"] {
+    animation-delay: 0.8s, 3.4s;
+    --glow: -0.8s;
+    --sway: -2.6s;
+}
+
+.tab3 .stage .piece[data-piece="5"] {
+    animation-delay: 0.9s, 1.5s;
+    --glow: -1.9s;
+    --sway: -1.5s;
+}
+
+.tab3 .stage .piece[data-piece="6"] {
+    animation-delay: 1s, 2.4s;
+    --glow: -2.6s;
+    --sway: -0.9s;
+}
+
+.tab3 .stage .piece[data-piece="7"] {
+    animation-delay: 1.1s, 3.1s;
+    --glow: -1.3s;
+    --sway: -2.3s;
+}
+
+@keyframes pieceIn {
+    0% {
+        scale: 0;
+        rotate: -24deg;
+    }
+
+    62% {
+        scale: 1.15;
+        rotate: 6deg;
+    }
+
+    82% {
+        scale: 0.94;
+        rotate: -3deg;
+    }
+
+    100% {
+        scale: 1;
+        rotate: 0deg;
+    }
+}
+
+@keyframes pieceBob {
+
+    0%,
+    100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 calc(-9 * var(--u));
+    }
+}
+
+@keyframes pieceSway {
+    from {
+        rotate: -4deg;
+    }
+
+    to {
+        rotate: 4deg;
+    }
+}
+
+@keyframes pieceGlow {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 0 rgba(255, 200, 90, 0));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 calc(14 * var(--u)) rgba(255, 200, 90, 0.75));
+    }
+}
+
+/* đang quay: vệt sáng nhảy lần lượt qua các mảnh chưa mở */
+.tab3 .stage .piece.hot {
+    transform: scale(1.16);
+    filter: brightness(1.3) drop-shadow(0 0 calc(16 * var(--u)) rgba(255, 228, 186, 0.95));
+}
+
+/* mảnh được mở: huy hiệu nảy một nhịp (quầng sáng và độ lắc chạy lại từ đầu lệch pha) rồi chuyển sang bản vàng */
+.tab3 .stage .piece.hit {
+    z-index: 3;
+}
+
+.tab3 .stage .piece.hit img {
+    animation:
+        pieceHit 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+        pieceGlow 2.6s ease-in-out var(--glow, 0s) infinite,
+        pieceSway 2.8s ease-in-out var(--sway, 0s) infinite alternate;
+}
+
+@keyframes pieceHit {
+
+    0%,
+    100% {
+        scale: 1;
+        rotate: 0deg;
+    }
+
+    30% {
+        scale: 1.45;
+        rotate: -10deg;
+    }
+
+    62% {
+        scale: 0.9;
+        rotate: 6deg;
+    }
+}
+
+.tab3 .stage .piece.open {
+    transform: scale(0.92);
+    filter: drop-shadow(0 0 calc(12 * var(--u)) rgba(255, 200, 90, 0.6));
+}
+
+/*
+ * Máy có chuột: rê chuột vào huy hiệu thì nảy nhẹ (mây vẫn không nhận sự kiện chuột).
+ * Dùng transform để không đụng scale / translate / rotate đang được animation dùng.
+ */
+@media (hover: hover) {
+    .tab3 .stage.floats-in .piece {
+        pointer-events: auto;
+    }
+
+    .tab3 .stage.floats-in .piece:not(.hot):not(.open):hover {
+        transform: scale(1.06);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tab3 .stage.floats-in .cloud,
+    .tab3 .stage.floats-in .piece,
+    .tab3 .stage.floats-in .piece img,
+    .tab3 .stage .piece.hit img {
+        animation: none;
+    }
+
+    /* không có animation pop vào thì mây và huy hiệu hiện thẳng ra */
+    .js .tab3 .stage:not(.floats-in) .cloud,
+    .js .tab3 .stage:not(.floats-in) .piece {
+        scale: none;
+        rotate: none;
+    }
+
+    .tab3 .stage .piece {
+        transition: none;
+    }
+}
+
+/* cột nút trái: (291, 584) 171 x 250 — 5 nút, gap 12.6 */
+.tab3 .btn-side {
+    position: absolute;
+    left: 15.156%;
+    top: 54.13%;
+    width: 8.906%;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: calc(12.558 * var(--u));
+}
+
+.tab3 .btn-side .btn {
+    width: 100%;
+    aspect-ratio: 171 / 40;
+    font-size: calc(18.24 * var(--u));
+}
+
+/* nút chơi: (810, 925) 300 x 70 */
+.tab3 .btn-play {
+    position: absolute;
+    left: 42.188%;
+    top: 85.73%;
+    width: 15.625%;
+    aspect-ratio: 300 / 70;
+    z-index: 3;
+    font-size: calc(31.953 * var(--u));
+}
+
+.tab3 .btn-play[disabled] {
+    filter: grayscale(1);
+    pointer-events: none;
+}
+
+/*
+ * HUD số mảnh đã mở + lượt còn lại: chỉ hiện sau lượt chơi đầu tiên
+ * (trước đó để trống cho đúng design). Đặt ở ô trống bên phải tiêu đề:
+ * huy hiệu 7 kết thúc ở x=943, huy hiệu 2 bắt đầu ở x=1191 nên không đè lên cái nào.
+ */
+.tab3 .game-hud {
+    position: absolute;
+    left: calc(50% + 40 * var(--u));
+    top: 12.2%;
+    z-index: 3;
+    display: none;
+    align-items: center;
+    gap: calc(10 * var(--u));
+    pointer-events: none;
+    color: #fff;
+    font-weight: 700;
+    font-size: calc(20 * var(--u));
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.tab3.started .game-hud {
+    display: flex;
+}
+
+.tab3 .game-hud span {
+    padding: calc(6 * var(--u)) calc(14 * var(--u));
+    border: calc(1 * var(--u)) solid rgba(241, 211, 160, 0.8);
+    border-radius: 999px;
+    background-color: rgba(2, 10, 19, 0.85);
+}
+
+.tab3 .game-hud b {
+    color: var(--gold-light);
+}
+
+.tab3 .game-hud i {
+    font-style: normal;
+}
+
+/* --- mobile: hiện phần giữa 640px của sân chơi 1920px --- */
+@media (max-width: 1023px) {
+    .tab3 {
+        background-image: url("../images/tab3/bg-mobi.webp");
+    }
+
+    .tab3 .title {
+        top: 4.54%;
+        font-size: calc(42.725 * var(--u));
+        line-height: calc(56.994 * var(--u));
+    }
+
+    .tab3 .btn-side {
+        left: 3.28%;
+        top: 55.98%;
+        width: 24.0625%;
+        gap: calc(20 * var(--u));
+    }
+
+    .tab3 .btn-side .btn {
+        aspect-ratio: 154 / 36;
+        font-size: calc(16.402 * var(--u));
+    }
+
+    .tab3 .btn-play {
+        left: 26.5625%;
+        width: 46.875%;
+    }
+
+    /* bản mobile của Figma vẫn là 7 đám mây nét, toạ độ cũ; mây thứ 8 chỉ có ở bản desktop */
+    .tab3 .stage .cloud {
+        height: auto;
+        filter: none;
+    }
+
+    .tab3 .stage .cloud:nth-of-type(1) {
+        --x: 199;
+        --y: 265;
+        --w: 588;
+    }
+
+    .tab3 .stage .cloud:nth-of-type(2) {
+        --x: 429;
+        --y: 80;
+        --w: 588;
+    }
+
+    .tab3 .stage .cloud:nth-of-type(3) {
+        --x: 414;
+        --y: 406;
+        --w: 756;
+    }
+
+    .tab3 .stage .cloud:nth-of-type(4) {
+        --x: 829;
+        --y: 135;
+        --w: 864;
+    }
+
+    .tab3 .stage .cloud:nth-of-type(5) {
+        --x: 1059;
+        --y: 454;
+        --w: 693;
+    }
+
+    .tab3 .stage .cloud:nth-of-type(6) {
+        --x: 602;
+        --y: 253;
+        --w: 369;
+    }
+
+    .tab3 .stage .cloud:nth-of-type(7) {
+        --x: 655;
+        --y: 660;
+        --w: 650;
+    }
+
+    .tab3 .stage .cloud:nth-of-type(8) {
+        display: none;
+    }
+
+    /*
+     * Figma chưa có bản mobile cho huy hiệu (bản mobile chỉ hiện phần bản đồ x 640 → 1280),
+     * nên xếp lại 7 huy hiệu vào đúng phần đó theo đúng thế bản đồ: Bắc Cực trên cùng,
+     * Châu Mỹ bên trái, Châu Âu - Châu Á phía trên, Châu Phi giữa, Châu Úc phải,
+     * Nam Cực dưới cùng; tránh cột nút trái (y ≥ 600) và nút Vi Vu (y ≥ 920). Huy hiệu co còn 104px.
+     */
+    .tab3 .stage .piece {
+        left: calc((var(--x) - 52) * var(--u));
+        top: calc((var(--y) - 52) * var(--u));
+        width: calc(104 * var(--u));
+        height: calc(104 * var(--u));
+    }
+
+    .tab3 .piece[data-piece="1"],
+    .tab3 .hole[data-piece="1"] {
+        --x: 880;
+        --y: 330;
+        --cx: 880;
+        --cy: 335;
+        --rx: 115;
+        --ry: 100;
+    }
+
+    .tab3 .piece[data-piece="2"],
+    .tab3 .hole[data-piece="2"] {
+        --x: 1110;
+        --y: 330;
+        --cx: 1140;
+        --cy: 335;
+        --rx: 125;
+        --ry: 105;
+    }
+
+    .tab3 .piece[data-piece="3"],
+    .tab3 .hole[data-piece="3"] {
+        --x: 985;
+        --y: 480;
+        --cx: 985;
+        --cy: 490;
+        --rx: 125;
+        --ry: 115;
+    }
+
+    .tab3 .piece[data-piece="4"],
+    .tab3 .hole[data-piece="4"] {
+        --x: 700;
+        --y: 440;
+        --cx: 690;
+        --cy: 440;
+        --rx: 75;
+        --ry: 110;
+    }
+
+    .tab3 .piece[data-piece="5"],
+    .tab3 .hole[data-piece="5"] {
+        --x: 1180;
+        --y: 640;
+        --cx: 1195;
+        --cy: 640;
+        --rx: 95;
+        --ry: 100;
+    }
+
+    .tab3 .piece[data-piece="6"],
+    .tab3 .hole[data-piece="6"] {
+        --x: 940;
+        --y: 790;
+        --cx: 940;
+        --cy: 790;
+        --rx: 190;
+        --ry: 80;
+    }
+
+    .tab3 .piece[data-piece="7"],
+    .tab3 .hole[data-piece="7"] {
+        --x: 960;
+        --y: 190;
+        --cx: 960;
+        --cy: 200;
+        --rx: 150;
+        --ry: 95;
+    }
+
+    /* HUD chuyển sang phải tiêu đề: bên phải huy hiệu 7 và phía trên huy hiệu 2 */
+    .tab3 .game-hud {
+        left: auto;
+        right: 2%;
+        top: 11.6%;
+        gap: calc(8 * var(--u));
+        font-size: calc(21 * var(--u));
+    }
+
+    .tab3 .game-hud span {
+        padding: calc(4 * var(--u)) calc(12 * var(--u));
+        border-width: 1px;
+    }
+}
+
+/* ==========================================================================
+   12. TAB 4 — SHOP ĐỔI HUYẾT ẤN                  (1920 x 998)
+   ========================================================================== */
+.tab4 {
+    z-index: 2;
+    height: calc(998 * var(--u));
+    background-image: url("../images/tab4/bg-desk.webp");
+    /* footer đè lên 104px cuối section như trong design */
+    margin-bottom: calc(-104 * var(--u));
+}
+
+.tab4 .title {
+    top: 5.01%;
+}
+
+/* dòng giới thiệu: (512, 133) 896 x 36, chữ 24 */
+.tab4 .text-infor {
+    position: absolute;
+    left: 26.667%;
+    top: 13.327%;
+    width: 46.667%;
+    text-align: center;
+    font-size: calc(24 * var(--u));
+    line-height: calc(36 * var(--u));
+    letter-spacing: -0.011em;
+    color: #fff;
+}
+
+/* "Huyết Ấn hiện có: XXX": y = 175, chữ đỏ #ff3d3d */
+.tab4 .frame-count {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 17.535%;
+    text-align: center;
+    font-size: calc(24 * var(--u));
+    line-height: calc(36 * var(--u));
+    letter-spacing: -0.011em;
+    color: #ff3d3d;
+}
+
+.tab4 .frame-count span {
+    font-weight: 700;
+}
+
+/* 3 trang quà: (447, 267) 1025 x 484 — trang 319 x 484, gap 34 */
+.tab4 .list-gift {
+    position: absolute;
+    left: 23.281%;
+    top: 26.754%;
+    width: 53.385%;
+    display: flex;
+    gap: 3.317%;
+}
+
+.tab4 .list-gift .gift {
+    position: relative;
+    flex: 1;
+    aspect-ratio: 319 / 484;
+    font-size: calc(22.823 * var(--u));
+}
+
+/* chỉ trượt dọc, không scale: scale làm dịch mép trái thẻ và scroll-snap sẽ nhảy theo trên mobile */
+.js .tab4 .list-gift .gift {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.js .tab4 .list-gift.animate-in .gift {
+    opacity: 1;
+    transform: none;
+}
+
+.tab4 .list-gift .gift:nth-child(2) {
+    transition-delay: 0.2s;
+}
+
+.tab4 .list-gift .gift:nth-child(3) {
+    transition-delay: 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .js .tab2 .frame-bxh .bxh-row,
+    .js .tab4 .list-gift .gift {
+        transition: none;
+    }
+}
+
+.tab4 .gift .bg-gift {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* icon quà: (61, 93) 195 x 195 */
+.tab4 .gift .item-img {
+    position: absolute;
+    left: 28.12%;
+    top: 25.21%;
+    width: 44%;
+}
+
+/* nút đổi: (52, 305) 214 x 50 */
+.tab4 .gift .btn {
+    position: absolute;
+    left: 16.3%;
+    top: 63.02%;
+    width: 67.08%;
+    aspect-ratio: 214 / 50;
+    font-size: 1em;
+}
+
+/*
+ * Thanh cuộn ngang tự vẽ cho danh sách cuộn ngang (chỉ hiện trên mobile, JS: initScrollbarX()).
+ * Thanh cuộn mặc định của trình duyệt bị ẩn toàn trang, và trên điện thoại nó chỉ hiện
+ * khi đang vuốt, nên vẽ riêng một thanh luôn hiển thị: kéo "bóng" để cuộn, bấm vào ray
+ * để lùi / tiến một thẻ.
+ * HTML: <div class="scrollbar-x" data-target="…"><div class="scrollbar-x-thumb"></div></div>
+ */
+.scrollbar-x {
+    display: none;
+}
+
+.scrollbar-x-thumb {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    height: calc(14 * var(--u));
+    margin-top: calc(-7 * var(--u));
+    border-radius: 999px;
+    background-image: linear-gradient(180deg, var(--gold-light), var(--gold-dark));
+    box-shadow: 0 0 calc(6 * var(--u)) rgba(255, 228, 186, 0.55);
+    will-change: transform;
+}
+
+.scrollbar-x.dragging .scrollbar-x-thumb {
+    filter: brightness(1.2);
+}
+
+.scrollbar-x.disabled {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.tab4 .list-gift:focus-visible {
+    outline: calc(2 * var(--u)) solid var(--gold-light);
+    outline-offset: calc(4 * var(--u));
+}
+
+/* --- mobile: hiện phần giữa 640px, các trang quà vuốt ngang --- */
+@media (max-width: 1023px) {
+    .tab4 {
+        background-image: url("../images/tab4/bg-mobi.webp");
+        margin-bottom: calc(-126 * var(--u));
+    }
+
+    .tab4 .title {
+        top: 8.12%;
+        font-size: calc(40.211 * var(--u));
+        line-height: calc(53.641 * var(--u));
+    }
+
+    .tab4 .text-infor {
+        left: 12.97%;
+        top: 15.03%;
+        width: 74.06%;
+        font-size: calc(20 * var(--u));
+        line-height: calc(30 * var(--u));
+    }
+
+    .tab4 .frame-count {
+        top: 22.34%;
+    }
+
+    /* trang quà 255 x 387, cách nhau 27 → không vừa 640px,
+       để nguyên cỡ thiết kế và cho vuốt ngang (trang 3 lộ một phần như design) */
+    .tab4 .list-gift {
+        left: 5.94%;
+        top: 30.56%;
+        width: 94.06%;
+        gap: 4.25%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+
+    .tab4 .list-gift::-webkit-scrollbar {
+        display: none;
+    }
+
+    .tab4 .list-gift .gift {
+        flex: 0 0 42.36%;
+        scroll-snap-align: start;
+        font-size: calc(18.259 * var(--u));
+    }
+
+    /* thanh cuộn ngang dưới dải thẻ quà (thẻ kết thúc ở 69.4% chiều cao section);
+       hộp cao 40u cho đủ vùng chạm, ray vẽ ở ::before giữa hộp */
+    .tab4 .scrollbar-x {
+        position: absolute;
+        left: 5.94%;
+        top: 70.74%;
+        width: 94.06%;
+        z-index: 3;
+        display: block;
+        height: calc(40 * var(--u));
+        cursor: pointer;
+        touch-action: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .tab4 .scrollbar-x::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 50%;
+        height: calc(10 * var(--u));
+        transform: translateY(-50%);
+        border-radius: 999px;
+        background-color: rgba(2, 10, 19, 0.7);
+        box-shadow: inset 0 0 0 calc(1 * var(--u)) rgba(241, 211, 160, 0.45);
+    }
+}
+
+/* ==========================================================================
+   13. FOOTER                                      (1920 x 272)
+   ========================================================================== */
+footer {
+    position: relative;
+    z-index: 3;
+    height: calc(272 * var(--u));
+    background-color: #000;
+}
+
+/*
+ * logo gzone: (551, 122) 124 x 33.
+ * Cấu trúc .logo / .main-content / .warning giữ như landing cũ: desktop .logo chỉ hiện
+ * logo gzone, ảnh 18+ + badge giấy phép nằm bên phải trong .warning; mobile gộp lại (xem @media).
+ */
+footer .logo {
+    position: absolute;
+    left: 28.698%;
+    top: 44.85%;
+    width: 6.458%;
+}
+
+footer .logo .logo-gzone {
+    width: 100%;
+}
+
+footer .logo .footer-warning,
+footer .logo a {
+    display: none;
+}
+
+/* nội dung: (743, 57) 434 x 163, Exo 2 400 / 16 */
+footer .main-content {
+    position: absolute;
+    left: 38.698%;
+    top: 20.96%;
+    width: 22.604%;
+    text-align: center;
+    font-family: "Exo2";
+    font-weight: 400;
+    font-size: calc(16 * var(--u));
+    line-height: calc(23 * var(--u));
+    color: #fff;
+}
+
+footer .main-content a:hover {
+    text-decoration: underline;
+}
+
+/* bên phải: ảnh 18+ (1245, 109) 50 x 72 + badge "Đã phê duyệt G1" (GameG1.svg, tỉ lệ 130 x 50) */
+footer .warning {
+    position: absolute;
+    left: 64.844%;
+    top: 40.07%;
+    display: flex;
+    align-items: center;
+    gap: calc(6 * var(--u));
+}
+
+footer .warning .img-warning {
+    width: calc(50 * var(--u));
+}
+
+footer .warning a {
+    width: calc(113 * var(--u));
+}
+
+footer .warning img {
+    display: block;
+    width: 100%;
+}
+
+/* --- mobile: cỡ theo landing cũ (vw) ---
+   Design 640 để chữ footer 12px → trên máy 390px chỉ còn ~7px, không đọc được,
+   nên dùng đúng cỡ của landing cũ: chữ 3vw, hàng logo căn giữa. 8vw = 51.2u */
+@media (max-width: 1023px) {
+    footer {
+        height: auto;
+        padding: calc(38.4 * var(--u)) calc(12.8 * var(--u));
+    }
+
+    /* hàng trên căn giữa: logo gzone + ảnh 18+ + badge giấy phép, cách nhau 8vw */
+    footer .logo {
+        position: static;
+        width: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: calc(51.2 * var(--u));
+        margin-bottom: calc(25.6 * var(--u));
+    }
+
+    footer .logo .logo-gzone {
+        width: calc(122.9 * var(--u));
+    }
+
+    footer .logo .footer-warning {
+        display: block;
+        width: calc(61.4 * var(--u));
+    }
+
+    footer .logo a {
+        display: block;
+        width: calc(183.7 * var(--u));
+    }
+
+    footer .warning {
+        display: none;
+    }
+
+    footer .main-content {
+        position: static;
+        width: 100%;
+        font-weight: 500;
+        font-size: calc(19.2 * var(--u));
+        line-height: calc(28 * var(--u));
+    }
+}
+
+/* ==========================================================================
+   14. POPUP                                        (1200 x 710)
+   Cấu trúc & tên class giữ như landing cũ để code JS cũ dùng lại được:
+   #popup > #backdrop + .main-popup > .item-popup#popup-xxx.active
+   ========================================================================== */
+#backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 13;
+    background-color: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-in-out;
+}
+
+#backdrop.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+#popup {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: calc(20 * var(--u));
+}
+
+#popup.active {
+    display: flex;
+}
+
+#popup .main-popup {
+    position: relative;
+    /* nền #backdrop (z-index 13) là anh em phía trước: phải cao hơn mới bấm được vào popup */
+    z-index: 14;
+    width: calc(1200 * var(--u));
+}
+
+#popup .item-popup {
+    position: relative;
+    display: none;
+    width: 100%;
+    aspect-ratio: 1200 / 710;
+}
+
+#popup .item-popup.active {
+    display: block;
+    animation: popupIn 0.45s ease-in-out;
+}
+
+@keyframes popupIn {
+    from {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#popup .bg-popup {
+    position: absolute;
+    inset: 0;
+    background: url("../images/popup/popup-bg.webp") center / 100% 100% no-repeat;
+}
+
+/* nút đóng: (1093, 0) 107 x 108 */
+#popup .btn-close {
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 2;
+    width: 8.917%;
+    cursor: pointer;
+    transition: transform 0.2s ease-out;
+}
+
+#popup .btn-close:hover {
+    transform: scale(1.1) rotate(90deg);
+}
+
+#popup .main-content {
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    top: 7.6%;
+    bottom: 5%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* tiêu đề popup: mặt chữ champagne, Philosopher 700 (48px / 36px), IN HOA */
+#popup .popup-title {
+    flex: none;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0;
+    background-image: var(--champagne);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: calc(0.739 * var(--u)) #f1d3a0;
+}
+
+#popup .popup-title-lg {
+    font-size: calc(48 * var(--u));
+    line-height: calc(53.76 * var(--u));
+}
+
+#popup .popup-title-sm {
+    font-size: calc(36 * var(--u));
+    line-height: calc(40.32 * var(--u));
+}
+
+#popup .content-popup {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #fff;
+}
+
+#popup .popup_mess-noti {
+    font-size: calc(32 * var(--u));
+    line-height: 1.5;
+    font-weight: 700;
+    text-align: center;
+    color: #fff;
+    overflow-y: auto;
+    width: 100%;
+    max-height: 100%;
+}
+
+#popup .popup_mess-noti a {
+    color: #ffd700;
+    text-decoration: underline;
+}
+
+/* dòng phụ dưới tiêu đề: 20px */
+#popup .popup-subtitle {
+    flex: none;
+    font-size: calc(20 * var(--u));
+    line-height: calc(30 * var(--u));
+    letter-spacing: -0.015em;
+    text-align: center;
+    color: #fff;
+}
+
+/* vùng cuộn cho nội dung dài (thể lệ, danh sách) */
+#popup .popup-scroll {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow-y: auto;
+}
+
+/* --- 14.1 THỂ LỆ: chữ 32 ở (250, 160) 700 x 108 --- */
+#popup-the-le .content-popup {
+    margin-top: calc(70 * var(--u));
+}
+
+#popup-the-le .popup_mess-noti {
+    max-width: calc(700 * var(--u));
+    text-align: center;
+    line-height: 1.12;
+}
+
+#popup-the-le .popup_mess-noti.left {
+    max-width: none;
+    text-align: left;
+    line-height: 1.5;
+}
+
+/* --- 14.2 THÔNG BÁO: dòng phụ 32px ở y=123, lưới quà 3 x 2 --- */
+#popup-thong-bao .popup-subtitle {
+    margin-top: calc(56 * var(--u));
+    font-size: calc(32 * var(--u));
+    line-height: calc(48 * var(--u));
+    font-weight: 700;
+    letter-spacing: -0.011em;
+    color: #fff4e2;
+}
+
+#popup-thong-bao .popup_mess-noti {
+    margin: auto;
+    max-width: 62%;
+}
+
+/* ô quà 170 x 170: x = 313 / 523 / 733, y = 228 / 426 */
+.reward-grid {
+    display: none;
+    width: 49.17%;
+    margin-top: calc(50 * var(--u));
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 6.78%;
+    row-gap: 16.47%;
+}
+
+.reward-grid.show {
+    display: grid;
+}
+
+.reward-grid .item .icon {
+    top: 47%;
+    width: 78%;
+}
+
+/* nhãn số lượng: (24, 129) 122 x 28, bo tròn, chữ 24 màu #0c1219 */
+.reward-grid .item .qty {
+    position: absolute;
+    left: 14.12%;
+    top: 75.88%;
+    width: 71.76%;
+    height: 16.47%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background-image: linear-gradient(90deg, #9ab0bf 0%, #91a4af 100%);
+    font-size: calc(24 * var(--u));
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.011em;
+    color: #0c1219;
+}
+
+/* --- 14.3 TÍCH NẠP NHẬN QUÀ: lưới 8 cột x 2 hàng, ô 117 x 150 --- */
+#popup-tich-nap .popup-subtitle {
+    margin-top: calc(10 * var(--u));
+}
+
+.gift-grid {
+    display: grid;
+    width: 100%;
+    margin-top: calc(60 * var(--u));
+    grid-template-columns: repeat(8, 1fr);
+    column-gap: 1.539%;
+    row-gap: calc(32 * var(--u));
+}
+
+.gift-grid .gift-cell {
+    display: flex;
+    flex-direction: column;
+}
+
+.gift-grid .gift-cell .btn {
+    width: 100%;
+    aspect-ratio: 117 / 32;
+    margin-top: calc(7 * var(--u));
+    font-size: calc(12.42 * var(--u));
+}
+
+/* huy hiệu "+N huyết ấn": (8, 5) 100 x 25 */
+.item .bonus {
+    position: absolute;
+    left: 6.9%;
+    top: 4.3%;
+    width: 86.2%;
+    height: 21.6%;
+}
+
+.item .bonus .bonus-shape {
+    position: absolute;
+    left: 0;
+    top: 12%;
+    width: 100%;
+    height: 88%;
+    background: url("../images/popup/bg-bonus.svg") center / 100% 100% no-repeat;
+    filter: drop-shadow(0 0 calc(5.488 * var(--u)) rgba(0, 0, 0, 0.9));
+}
+
+.item .bonus img {
+    position: absolute;
+    left: 4%;
+    top: 0;
+    width: 25%;
+}
+
+.item .bonus span {
+    position: absolute;
+    left: 28%;
+    right: 2%;
+    top: 14%;
+    height: 72%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(12 * var(--u));
+    line-height: 1;
+    letter-spacing: -0.019em;
+    color: #ffdab1;
+}
+
+/* --- 14.4 ĐỔI ĐIỂM NHẬN QUÀ: 4 hàng 792 x 117, mỗi hàng 4 ô + nút 100 Vé --- */
+#popup-doi-diem .popup-subtitle {
+    margin-top: calc(6 * var(--u));
+    font-weight: 700;
+}
+
+/* 4 gói đổi: khung (204, 144) 792 x 117 */
+.exchange-list {
+    width: calc(792 * var(--u));
+    margin-top: calc(18 * var(--u));
+}
+
+.exchange-list li {
+    display: flex;
+    align-items: center;
+    gap: calc(30 * var(--u));
+    padding: calc(9 * var(--u)) 0 calc(10 * var(--u));
+}
+
+.exchange-list li+li {
+    border-top: calc(1 * var(--u)) solid #fff;
+}
+
+/* đường kẻ của design dài hơn hàng (945px) → kéo 2 bên ra */
+.exchange-list li {
+    margin: 0 calc(-76.5 * var(--u));
+    padding-left: calc(76.5 * var(--u));
+    padding-right: calc(76.5 * var(--u));
+}
+
+.exchange-list .item {
+    width: calc(117 * var(--u));
+    flex: none;
+}
+
+.exchange-list .btn {
+    flex: none;
+    width: calc(171 * var(--u));
+    aspect-ratio: 171 / 40;
+    margin-left: auto;
+    font-size: calc(18.259 * var(--u));
+}
+
+/* --- 14.4b TRAO ĐỔI MẢNH: khung popup chuẩn 1200 x 710, nội dung xếp dọc và căn giữa như design --- */
+#popup .shard-intro {
+    font-weight: 700;
+    color: #fff;
+}
+
+/* nút mảnh: nền xám #d9d9d9, chữ đen 20px */
+.shard-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 calc(12 * var(--u));
+    border: 0;
+    border-radius: calc(7 * var(--u));
+    background-color: #d9d9d9;
+    font-family: var(--font-main);
+    font-size: calc(20 * var(--u));
+    line-height: 1.2;
+    color: #000;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.shard-btn:hover {
+    background-color: #fff;
+}
+
+.shard-btn:active {
+    transform: scale(0.96);
+}
+
+/* mảnh đang chọn (design chưa có trạng thái này) */
+.shard-btn.active {
+    background-color: var(--gold-light);
+    box-shadow: 0 0 0 calc(2 * var(--u)) #fff inset;
+    font-weight: 700;
+}
+
+#shard-code {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 700;
+    color: #fff;
+}
+
+#shard-receiver {
+    border: 0;
+    border-radius: 999px;
+    background-color: #d9d9d9;
+    font-family: var(--font-main);
+    color: #000;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#shard-receiver::placeholder {
+    color: #000;
+    opacity: 0.9;
+}
+
+#shard-receiver:focus {
+    box-shadow: 0 0 0 calc(2 * var(--u)) var(--gold-light) inset;
+}
+
+.shard-empty {
+    padding: calc(30 * var(--u)) 0;
+    text-align: center;
+    font-size: calc(24 * var(--u));
+}
+
+@media (min-width: 1024px) {
+
+    /* 2 dòng giới thiệu: chữ 27 đậm, cách dòng 43.5, nằm ngay dưới tiêu đề */
+    #popup .shard-intro {
+        font-size: calc(27 * var(--u));
+        line-height: calc(43.5 * var(--u));
+    }
+
+    /* hàng mã hội viên + nút Sao Chép: nút (606.5, 201.2) 299 x 68, mã hội viên kê sát bên trái nút */
+    .shard-code-row {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: calc(54.5 * var(--u));
+        width: 100%;
+        height: calc(68 * var(--u));
+        margin-top: calc(20 * var(--u));
+        padding-right: calc(234.4 * var(--u));
+    }
+
+    #shard-code {
+        font-size: calc(31 * var(--u));
+        line-height: 1;
+    }
+
+    #btn-copy-shard {
+        flex: none;
+        width: calc(299 * var(--u));
+        height: calc(68 * var(--u));
+        font-size: calc(31 * var(--u));
+    }
+
+    .shard-label {
+        margin-top: calc(11.4 * var(--u));
+        font-size: calc(27 * var(--u));
+        line-height: calc(43.5 * var(--u));
+        font-weight: 700;
+        text-align: center;
+        color: #fff;
+    }
+
+    /* nút mảnh 196.5 x 50.4, cách nhau 45.8; các hàng cách nhau 30.5 và căn giữa (từ y=342.6) */
+    .shard-list {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        margin-top: calc(18.6 * var(--u));
+    }
+
+    .shard-row {
+        display: flex;
+        justify-content: center;
+        gap: calc(45.8 * var(--u));
+    }
+
+    .shard-row+.shard-row {
+        margin-top: calc(30.5 * var(--u));
+    }
+
+    .shard-btn {
+        width: calc(196.5 * var(--u));
+        height: calc(50.4 * var(--u));
+    }
+
+    /* ô nhập mã người nhận: (301.5, 505.4) 599.6 x 66.5, hình viên thuốc, chữ cách mép trái 34.5 */
+    #shard-receiver {
+        width: calc(599.6 * var(--u));
+        height: calc(66.5 * var(--u));
+        margin-top: calc(31.5 * var(--u));
+        padding: 0 calc(34.5 * var(--u));
+        font-size: calc(20 * var(--u));
+    }
+
+    /* nút Gửi Mảnh: (472.5, 603.3) 257 x 58.5 */
+    .btn-send-shard {
+        width: calc(257 * var(--u));
+        height: calc(58.5 * var(--u));
+        margin-top: calc(31.4 * var(--u));
+        font-size: calc(31 * var(--u));
+    }
+}
+
+/* mobile / tablet: xếp dọc theo nội dung (Figma chưa có bản mobile), chữ to đủ để đọc,
+   nội dung dài quá thì cuộn trong popup như các popup khác.
+   --su = 1vw nhưng không vượt quá 5.6px (cỡ 560px trở lên thì giữ nguyên kích thước, tránh phóng quá to trên máy tính bảng). */
+@media (max-width: 1023px) {
+    #popup #popup-doi-manh {
+        --su: min(1vw, 5.6px);
+    }
+
+    #popup .shard-intro {
+        margin-top: calc(2 * var(--su));
+        font-size: calc(3.9 * var(--su));
+        line-height: 1.45;
+    }
+
+    #popup .shard-intro br {
+        display: none;
+    }
+
+    #popup .shard-line1 {
+        display: inline;
+        word-spacing: normal;
+    }
+
+    .shard-code-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: calc(3 * var(--su));
+        width: 100%;
+        margin-top: calc(4 * var(--su));
+    }
+
+    #shard-code {
+        font-size: calc(5.2 * var(--su));
+        line-height: 1.2;
+    }
+
+    #btn-copy-shard {
+        flex: none;
+        width: calc(38 * var(--su));
+        height: calc(10.5 * var(--su));
+        font-size: calc(4.6 * var(--su));
+    }
+
+    .shard-label {
+        margin-top: calc(4.5 * var(--su));
+        font-size: calc(3.9 * var(--su));
+        line-height: 1.3;
+        font-weight: 700;
+        text-align: center;
+    }
+
+    /* 2 nút mảnh mỗi hàng (bỏ nhóm hàng 3 + 4 của desktop) */
+    .shard-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: calc(2 * var(--su));
+        width: 100%;
+        margin-top: calc(3 * var(--su));
+    }
+
+    .shard-row {
+        display: contents;
+    }
+
+    .shard-row+.shard-row {
+        margin-top: 0;
+    }
+
+    .shard-btn {
+        flex: 0 0 calc((100% - 2 * var(--su)) / 2);
+        height: calc(10.5 * var(--su));
+        padding: 0 calc(1 * var(--su));
+        border-radius: calc(1.4 * var(--su));
+        font-size: calc(3.5 * var(--su));
+    }
+
+    #shard-receiver {
+        display: block;
+        width: 88%;
+        height: calc(11 * var(--su));
+        margin: calc(4.5 * var(--su)) auto 0;
+        padding: 0 calc(5 * var(--su));
+        font-size: calc(3.9 * var(--su));
+    }
+
+    .btn-send-shard {
+        width: calc(44 * var(--su));
+        height: calc(11 * var(--su));
+        margin: calc(4.5 * var(--su)) auto 0;
+        font-size: calc(4.9 * var(--su));
+    }
+
+    .shard-empty {
+        padding: calc(4 * var(--su)) 0;
+        font-size: calc(3.9 * var(--su));
+    }
+}
+
+/* nội dung dài hơn khung thì để cuộn, không bóp méo các khối */
+@media (max-width: 1023px) {
+
+    .shard-code-row,
+    .shard-label,
+    .shard-list,
+    #shard-receiver,
+    .btn-send-shard,
+    .shard-empty {
+        flex: none;
+    }
+}
+
+/* màn rộng từ 560px (máy tính bảng): 4 nút mảnh mỗi hàng và các khoảng cách gọn hơn */
+@media (min-width: 560px) and (max-width: 1023px) {
+    .shard-btn {
+        flex: 0 0 calc((100% - 6 * var(--su)) / 4);
+    }
+
+    #popup .shard-intro {
+        margin-top: calc(1.5 * var(--su));
+        line-height: 1.35;
+    }
+
+    .shard-code-row,
+    #shard-receiver,
+    .btn-send-shard {
+        margin-top: calc(3 * var(--su));
+    }
+
+    .shard-label {
+        margin-top: calc(3 * var(--su));
+    }
+
+    .shard-list {
+        margin-top: calc(2.5 * var(--su));
+    }
+}
+
+/* --- 14.5 BXH (popup dùng trên mobile, bảng giống tab2) --- */
+#popup-bxh .bxh-table {
+    width: 84%;
+    margin-top: calc(40 * var(--u));
+    font-size: calc(22 * var(--u));
+}
+
+#popup-bxh .bxh-head {
+    position: static;
+    width: 100%;
+    height: calc(40 * var(--u));
+    margin-bottom: calc(4 * var(--u));
+}
+
+#popup-bxh .bxh-body {
+    position: static;
+    width: 100%;
+    height: auto;
+    gap: calc(4 * var(--u));
+}
+
+#popup-bxh .bxh-row {
+    height: calc(62 * var(--u));
+    opacity: 1;
+    transform: none;
+    animation: none;
+}
+
+#popup-bxh .bxh-row .col-gift .item {
+    width: calc(52 * var(--u));
+}
+
+#popup-bxh .bxh-row .col-gift .item .name {
+    font-size: calc(9.6 * var(--u));
+    --o: calc(0.96 * var(--u));
+}
+
+/* --- 14.6 LỊCH SỬ: bảng 5 cột như landing cũ --- */
+#popup-lich-su .content-popup {
+    margin-top: calc(36 * var(--u));
+}
+
+#popup-lich-su .table-wrap {
+    width: 94%;
+    height: 100%;
+    overflow-y: auto;
+}
+
+#popup-lich-su table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+#popup-lich-su th,
+#popup-lich-su td {
+    padding: calc(8 * var(--u)) calc(10 * var(--u));
+    font-size: calc(16 * var(--u));
+    line-height: calc(24 * var(--u));
+    color: #fff;
+    border: calc(1 * var(--u)) solid rgba(255, 255, 255, 0.9);
+    background-color: transparent;
+}
+
+#popup-lich-su th {
+    background-color: #450a08;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--gold-light);
+}
+
+#popup-lich-su td:nth-child(2) {
+    font-family: serif;
+    letter-spacing: 0.04em;
+}
+
+#popup-lich-su .empty {
+    padding: calc(40 * var(--u)) 0;
+    text-align: center;
+    font-size: calc(22 * var(--u));
+}
+
+.action_copy {
+    padding: calc(6 * var(--u)) calc(18 * var(--u));
+    border: 0;
+    border-radius: calc(4 * var(--u));
+    background-color: #4caf50;
+    color: #fff;
+    font-family: var(--font-main);
+    font-weight: 700;
+    font-size: calc(14 * var(--u));
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.action_copy:hover {
+    background-color: #2e7d32;
+}
+
+/* --- 14.7 ĐĂNG NHẬP --- */
+#popup-dang-nhap .content-popup {
+    margin-top: calc(40 * var(--u));
+}
+
+/*
+ * Desktop: khung cao 710 nên lấy cả khối "tiêu đề + form" căn giữa theo chiều dọc của lòng popup
+ * (trước đây tiêu đề dính sát mép trên, dưới trống). Bản mobile khung cao theo nội dung nên không cần.
+ */
+@media (min-width: 1024px) {
+    #popup-dang-nhap .main-content {
+        justify-content: center;
+    }
+
+    /* content-popup mặc định giãn hết chỗ còn lại (flex: 1) thì không còn chỗ để căn giữa */
+    #popup-dang-nhap .content-popup {
+        flex: none;
+    }
+}
+
+#popup-dang-nhap .list-input {
+    display: flex;
+    flex-direction: column;
+    gap: calc(16 * var(--u));
+    width: 44%;
+}
+
+#popup-dang-nhap input[type="text"],
+#popup-dang-nhap input[type="password"] {
+    width: 100%;
+    height: calc(56 * var(--u));
+    padding: 0 calc(16 * var(--u));
+    border: calc(1 * var(--u)) solid #f1d3a0;
+    border-radius: calc(8 * var(--u));
+    background-color: rgba(2, 10, 19, 0.9);
+    color: #fff;
+    font-family: var(--font-main);
+    font-size: calc(20 * var(--u));
+    text-align: center;
+    outline: none;
+}
+
+#popup-dang-nhap input::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+#popup-dang-nhap input:focus {
+    border-color: var(--gold-light);
+    box-shadow: 0 0 0 calc(2 * var(--u)) rgba(255, 228, 186, 0.35);
+}
+
+#popup-dang-nhap .privacy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(10 * var(--u));
+    margin-top: calc(20 * var(--u));
+    font-size: calc(18 * var(--u));
+    color: #fff;
+    cursor: pointer;
+}
+
+#popup-dang-nhap .privacy input {
+    width: calc(20 * var(--u));
+    height: calc(20 * var(--u));
+    accent-color: var(--gold-dark);
+    cursor: pointer;
+}
+
+#popup-dang-nhap #btn_dangnhap {
+    width: 171px;
+    width: calc(230 * var(--u));
+    aspect-ratio: 171 / 46;
+    margin-top: calc(28 * var(--u));
+    font-size: calc(18.259 * var(--u));
+}
+
+/* --- 14.8 mã quà (copy) --- */
+#giftcode-wrapper {
+    display: none;
+    margin-top: calc(16 * var(--u));
+    text-align: center;
+    font-size: calc(20 * var(--u));
+}
+
+#giftcode-wrapper .layout-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(16 * var(--u));
+    margin-top: calc(8 * var(--u));
+}
+
+#giftcode-text {
+    padding: calc(6 * var(--u)) calc(18 * var(--u));
+    border: calc(1 * var(--u)) dashed #f1d3a0;
+    border-radius: calc(6 * var(--u));
+    color: #ffd700;
+    font-family: serif;
+    font-weight: 700;
+    font-size: calc(24 * var(--u));
+    letter-spacing: 0.06em;
+}
+
+#giftcode-wrapper button {
+    padding: calc(6 * var(--u)) calc(18 * var(--u));
+    border: 0;
+    border-radius: calc(6 * var(--u));
+    background-color: #4caf50;
+    color: #fff;
+    font-family: var(--font-main);
+    font-weight: 700;
+    font-size: calc(18 * var(--u));
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#giftcode-wrapper button:hover {
+    background-color: #2e7d32;
+}
+
+/* --- 14.9 POPUP trên mobile: rộng 92vw, cao theo nội dung --- */
+@media (max-width: 1023px) {
+    #popup {
+        padding: 4vw;
+    }
+
+    #popup .main-popup {
+        width: 92vw;
+    }
+
+    /* khung viền kéo dãn theo chiều dọc bằng border-image (giữ nguyên 4 góc),
+       popup cao theo nội dung nhưng không vượt quá chiều cao viewport trừ padding của #popup (4vw x 2);
+       90vh là dự phòng cho trình duyệt chưa hỗ trợ dvh */
+    #popup .item-popup {
+        aspect-ratio: auto;
+        /* chiều cao tối thiểu cũng bị chặn theo chiều cao màn hình (điện thoại xoay ngang thì thấp) */
+        min-height: min(54.5vw, 90vh);
+        min-height: min(54.5vw, calc(100dvh - 8vw));
+        max-height: 90vh;
+        max-height: calc(100dvh - 8vw);
+        border: 5vw solid transparent;
+        border-image: url("../images/popup/popup-bg.webp") 65 fill / 5vw / 0 stretch;
+    }
+
+    #popup .item-popup.active {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #popup .bg-popup {
+        display: none;
+    }
+
+    #popup .btn-close {
+        width: 11%;
+    }
+
+    #popup .main-content {
+        position: static;
+        flex: 1;
+        min-height: 0;
+        padding: 2vw 1vw 4.5vw;
+    }
+
+    /* nội dung không vừa (màn thấp) thì cuộn trong popup, không tràn ra ngoài khung */
+    #popup .content-popup {
+        overflow-y: auto;
+    }
+
+    #popup .popup-title-lg {
+        font-size: 6.6vw;
+        line-height: 1.15;
+        -webkit-text-stroke: 0.3vw #f1d3a0;
+    }
+
+    #popup .popup-title-sm {
+        font-size: 5.2vw;
+        line-height: 1.15;
+        -webkit-text-stroke: 0.3vw #f1d3a0;
+    }
+
+    #popup .popup_mess-noti {
+        font-size: 4.3vw;
+    }
+
+    #popup .popup-subtitle {
+        font-size: 3.7vw;
+        line-height: 1.4;
+    }
+
+    #popup-the-le .content-popup {
+        margin-top: 4vw;
+    }
+
+    #popup-thong-bao .popup-subtitle {
+        margin-top: 3vw;
+        font-size: 4.4vw;
+        line-height: 1.3;
+    }
+
+    #popup-thong-bao .popup_mess-noti {
+        margin: auto 0;
+        max-width: 100%;
+        padding: 4vw 0;
+    }
+
+    .reward-grid {
+        display: none;
+        width: 100%;
+        margin-top: 4vw;
+        column-gap: 3vw;
+        row-gap: 3vw;
+    }
+
+    .reward-grid.show {
+        display: grid;
+    }
+
+    .reward-grid .item .qty {
+        font-size: 3.1vw;
+    }
+
+    .item .name {
+        font-size: 2.5vw;
+        --o: 0.4vw;
+    }
+
+    #popup-tich-nap .popup-subtitle {
+        margin-top: 1.5vw;
+    }
+
+    /* lưới 8 cột không đọc được trên mobile → 3 cột, cuộn trong popup */
+    .gift-grid {
+        display: block;
+        width: 100%;
+        margin-top: 4vw;
+    }
+
+    #popup-tich-nap .popup-scroll {
+        margin-top: 4vw;
+    }
+
+    #popup-tich-nap .gift-grid {
+        display: grid;
+        margin-top: 0;
+        grid-template-columns: repeat(3, 1fr);
+        column-gap: 2.4vw;
+        row-gap: 3.4vw;
+        padding-bottom: 2vw;
+    }
+
+    .gift-grid .gift-cell .btn {
+        font-size: 3.1vw;
+    }
+
+    .item .bonus span {
+        font-size: 2.3vw;
+    }
+
+    #popup-doi-diem .popup-subtitle {
+        margin-top: 1.5vw;
+    }
+
+    .exchange-list {
+        width: 100%;
+        margin-top: 2vw;
+    }
+
+    #popup-doi-diem .popup-scroll {
+        margin-top: 2vw;
+    }
+
+    #popup-doi-diem .exchange-list {
+        margin-top: 0;
+        padding-left: 0;
+    }
+
+    /* 4 ô quà + nút giá không vừa một hàng trong popup (rộng 80vw) → nút giá xuống dòng dưới */
+    .exchange-list li {
+        flex-wrap: wrap;
+        gap: 2vw;
+        margin: 0;
+        padding: 3vw 0;
+    }
+
+    .exchange-list li+li {
+        border-top-width: 1px;
+    }
+
+    /* 4 ô + 3 khoảng cách 2vw = đúng một dòng → nút giá không còn chỗ, tự xuống dòng dưới */
+    .exchange-list .item {
+        flex: 0 0 calc((100% - 6vw) / 4);
+        width: auto;
+        min-width: 0;
+    }
+
+    .exchange-list .btn {
+        flex: 0 0 auto;
+        width: 46%;
+        margin: 1vw auto 0;
+        font-size: 3.4vw;
+    }
+
+    #popup-bxh .bxh-table {
+        width: 100%;
+        margin-top: 3vw;
+        font-size: 3.8vw;
+    }
+
+    #popup-bxh .bxh-head {
+        height: 8vw;
+        margin-bottom: 0.8vw;
+        font-size: 3.4vw;
+    }
+
+    #popup-bxh .bxh-body {
+        gap: 0.8vw;
+    }
+
+    #popup-bxh .bxh-row {
+        height: 13vw;
+        gap: 0.622%;
+    }
+
+    /* ô quà co theo bề rộng cột QUÀ (không giữ cỡ cố định, không sẽ đẩy lệch các cột) */
+    #popup-bxh .bxh-row .col-gift .item {
+        flex: 0 1 11vw;
+        width: 11vw;
+        min-width: 0;
+    }
+
+    #popup-bxh .bxh-row .col-gift .item .name {
+        font-size: 2vw;
+        --o: 0.2vw;
+    }
+
+    #popup-lich-su .content-popup {
+        margin-top: 3vw;
+    }
+
+    #popup-lich-su .table-wrap {
+        width: 100%;
+    }
+
+    #popup-lich-su th,
+    #popup-lich-su td {
+        padding: 1.6vw 0.8vw;
+        font-size: 2.7vw;
+        border-width: 1px;
+    }
+
+    #popup-lich-su .empty {
+        font-size: 3.8vw;
+    }
+
+    .action_copy {
+        padding: 1vw 2.4vw;
+        border-radius: 0.8vw;
+        font-size: 2.7vw;
+    }
+
+    #popup-dang-nhap .content-popup {
+        margin-top: 4vw;
+    }
+
+    #popup-dang-nhap .list-input {
+        gap: 2.4vw;
+        width: 80%;
+    }
+
+    #popup-dang-nhap input[type="text"],
+    #popup-dang-nhap input[type="password"] {
+        height: 10vw;
+        border-width: 1px;
+        border-radius: 1.6vw;
+        font-size: 4vw;
+    }
+
+    #popup-dang-nhap .privacy {
+        gap: 1.6vw;
+        margin-top: 3vw;
+        font-size: 3.4vw;
+    }
+
+    #popup-dang-nhap .privacy input {
+        width: 4vw;
+        height: 4vw;
+    }
+
+    #popup-dang-nhap #btn_dangnhap {
+        width: 36vw;
+        margin-top: 4vw;
+        font-size: 3.6vw;
+    }
+
+    #giftcode-wrapper {
+        font-size: 3.6vw;
+    }
+
+    #giftcode-wrapper .layout-copy {
+        gap: 2.4vw;
+    }
+
+    #giftcode-text {
+        padding: 1vw 2.6vw;
+        border-radius: 1vw;
+        font-size: 4.2vw;
+    }
+
+    #giftcode-wrapper button {
+        padding: 1vw 2.6vw;
+        border-radius: 1vw;
+        font-size: 3.4vw;
+    }
+}
+
+/* Tích nạp nhận quà trên màn rộng (tablet / màn dọc lớn): 4 cột thay vì 3 để ít phải cuộn */
+@media (min-width: 560px) and (max-width: 1023px) {
+    #popup-tich-nap .gift-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Điện thoại nhỏ: ô quà trong popup BXH chỉ ~25-30px, tên quà không đọc được → chỉ hiện icon */
+@media (max-width: 479px) {
+    #popup-bxh .bxh-row .col-gift .item .name {
+        display: none;
+    }
+}
+
+/*
+ * Điện thoại xoay ngang (viewport thấp): mọi cỡ của popup tính theo bề rộng nên tiêu đề
+ * chiếm gần hết chiều cao → thu nhỏ cả popup. zoom cũng nhân các chiều dài theo viewport,
+ * nên giới hạn chiều cao phải chia lại cho zoom.
+ */
+@media (max-width: 1023px) and (max-height: 520px) {
+    #popup .item-popup {
+        zoom: 0.7;
+        min-height: min(54.5vw, calc((100dvh - 8vw) / 0.7));
+        max-height: calc((100dvh - 8vw) / 0.7);
+    }
+}
+
+/* --- 14.x Nhiệm vụ nhận lượt Santa Vi Vu --- */
+#popup-nhiem-vu .turn-missions {
+    justify-content: flex-start;
+    gap: calc(18 * var(--u));
+    justify-content: center;
+    margin-top: -4%;
+}
+
+#popup-nhiem-vu .turn-mission-note {
+    width: 70%;
+    margin-bottom: calc(4 * var(--u));
+    color: rgba(255, 245, 216, 0.82);
+    font-size: calc(18 * var(--u));
+    line-height: 1.35;
+    text-align: center;
+    margin-top: 1%;
+}
+
+#popup-nhiem-vu .turn-mission-row {
+    position: relative;
+    width: 70%;
+    min-height: calc(94 * var(--u));
+    display: grid;
+    grid-template-columns: calc(68 * var(--u)) minmax(0, 1fr) calc(170 * var(--u));
+    align-items: center;
+    gap: calc(14 * var(--u));
+    padding: calc(12 * var(--u)) calc(16 * var(--u)) calc(12 * var(--u)) calc(12 * var(--u));
+    border: calc(1 * var(--u)) solid rgba(244, 199, 122, 0.48);
+    border-radius: calc(14 * var(--u));
+    background:
+        linear-gradient(90deg, rgba(244, 199, 122, 0.10), transparent 38%),
+        linear-gradient(135deg, rgba(13, 34, 58, 0.96), rgba(5, 14, 27, 0.96));
+    box-shadow:
+        inset 0 0 calc(18 * var(--u)) rgba(235, 184, 93, 0.06),
+        0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, 0.28);
+}
+
+#popup-nhiem-vu .turn-mission-row::after {
+    content: "";
+    position: absolute;
+    inset: calc(5 * var(--u));
+    border: calc(1 * var(--u)) solid rgba(255, 245, 216, 0.05);
+    border-radius: calc(9 * var(--u));
+    pointer-events: none;
+}
+
+#popup-nhiem-vu .turn-mission-icon {
+    width: calc(68 * var(--u));
+    height: calc(68 * var(--u));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: calc(1 * var(--u)) solid rgba(255, 227, 169, 0.62);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #6d9bc1 0%, #294d72 48%, #17283e 100%);
+    box-shadow: 0 calc(5 * var(--u)) calc(12 * var(--u)) rgba(0, 0, 0, 0.32);
+}
+
+#popup-nhiem-vu .turn-mission-share .turn-mission-icon {
+    background: radial-gradient(circle at 35% 30%, #d7b66d 0%, #9a6840 48%, #563321 100%);
+}
+
+#popup-nhiem-vu .turn-mission-icon svg {
+    width: 56%;
+    height: 56%;
+    fill: #fff5d8;
+    filter: drop-shadow(0 calc(2 * var(--u)) calc(2 * var(--u)) rgba(0, 0, 0, 0.45));
+}
+
+#popup-nhiem-vu .turn-mission-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: calc(5 * var(--u));
+}
+
+#popup-nhiem-vu .turn-mission-info strong {
+    color: #ffe4a8;
+    font-size: calc(24 * var(--u));
+    line-height: 1.1;
+}
+
+#popup-nhiem-vu .turn-mission-info span {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: calc(17 * var(--u));
+    line-height: 1.25;
+}
+
+#popup-nhiem-vu .turn-mission-btn {
+    position: relative;
+    z-index: 1;
+    width: calc(170 * var(--u));
+    height: calc(52 * var(--u));
+    aspect-ratio: auto;
+    border: calc(1 * var(--u)) solid rgba(255, 220, 159, 0.72);
+    border-radius: calc(26 * var(--u));
+    background-image: linear-gradient(180deg, #d95d50 0%, #a52c32 55%, #741d29 100%);
+    background-position: center;
+    background-size: cover;
+    box-shadow:
+        inset 0 calc(2 * var(--u)) calc(6 * var(--u)) rgba(255, 228, 186, 0.22),
+        0 calc(5 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, 0.32);
+    font-size: calc(18 * var(--u));
+}
+
+#popup-nhiem-vu .turn-mission-btn:hover {
+    filter: brightness(1.12);
+}
+
+#popup-nhiem-vu .turn-mission-btn:disabled,
+#popup-nhiem-vu .turn-mission-btn.completed,
+#popup-nhiem-vu .turn-mission-btn.claimed {
+    border-color: rgba(202, 211, 206, 0.38);
+    background-image: linear-gradient(180deg, #657166, #414b43);
+    box-shadow: none;
+    color: rgba(255, 255, 255, 0.72);
+    cursor: default;
+    filter: none;
+}
+
+@media (max-width: 1023px) {
+    #popup-nhiem-vu .turn-missions {
+        justify-content: flex-start;
+        gap: 2.4vw;
+        padding: 1vw 0 2vw;
+        margin-top: unset;
+    }
+
+    #popup-nhiem-vu .turn-mission-note {
+        width: 92%;
+        margin-bottom: 6%;
+        font-size: 3.5vw;
+    }
+
+    #popup-nhiem-vu .turn-mission-row {
+        width: 100%;
+        min-height: 16vw;
+        grid-template-columns: 12vw minmax(0, 1fr) 23vw;
+        gap: 2vw;
+        padding: 2vw 2.4vw 2vw 2vw;
+        border-width: 1px;
+        border-radius: 2.4vw;
+        box-shadow:
+            inset 0 0 3vw rgba(235, 184, 93, 0.06),
+            0 1.2vw 3vw rgba(0, 0, 0, 0.28);
+    }
+
+    #popup-nhiem-vu .turn-mission-row::after {
+        inset: 0.8vw;
+        border-width: 1px;
+        border-radius: 1.6vw;
+    }
+
+    #popup-nhiem-vu .turn-mission-icon {
+        width: 12vw;
+        height: 12vw;
+        border-width: 1px;
+    }
+
+    #popup-nhiem-vu .turn-mission-info {
+        gap: 0.8vw;
+    }
+
+    #popup-nhiem-vu .turn-mission-info strong {
+        font-size: 4.2vw;
+    }
+
+    #popup-nhiem-vu .turn-mission-info span {
+        font-size: 3.1vw;
+        line-height: 1.2;
+    }
+
+    #popup-nhiem-vu .turn-mission-btn {
+        width: 23vw;
+        height: 8.5vw;
+        border-width: 1px;
+        border-radius: 4.25vw;
+        font-size: 3.3vw;
+    }
+}
+
+@media (max-width: 479px) {
+    #popup-nhiem-vu .turn-mission-row {
+        grid-template-columns: 13vw minmax(0, 1fr) 24vw;
+        gap: 1.6vw;
+        padding-right: 1.8vw;
+    }
+
+    #popup-nhiem-vu .turn-mission-icon {
+        width: 13vw;
+        height: 13vw;
+    }
+
+    #popup-nhiem-vu .turn-mission-info strong {
+        font-size: 4.4vw;
+    }
+
+    #popup-nhiem-vu .turn-mission-info span {
+        font-size: 3.15vw;
+    }
+
+    #popup-nhiem-vu .turn-mission-btn {
+        width: 24vw;
+        font-size: 3.2vw;
+    }
+}
