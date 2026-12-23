@@ -82,13 +82,81 @@ var TICH_NAP_GIFTS = [
     { name: 'Rương Rune IX *2', img: 'gift_tab2_charge_16', point: 500000 },
 ];
 
-// Popup "Đổi điểm nhận quà": mỗi hàng = 4 ô quà + nút giá vé
-var DOI_DIEM_ROWS = [1, 2, 3, 4].map(function () {
-    return {
-        price: '100 Vé',
-        gifts: new Array(4).fill({ name: 'Tinh Thể Triệu Hồi *3', icon: 'tinh-the' }),
-    };
-});
+// Popup "Đổi điểm nhận quà": mỗi hàng = các ô quà + nút giá vé
+// Ảnh ô quà: all_gift/gift_tab2_change_{hàng}_{thứ tự} (hàng 1→6 có 4 ô, hàng 7→8 có 3 ô)
+// Riêng ô cuối hàng 4 & 6 gộp 2 phần thưởng vào 1 ô
+var DOI_DIEM_ROWS = [
+    {
+        price: '25 điểm',
+        gifts: [
+            { img: 'gift_tab2_change_1_1', name: 'Kim Cương<br> *656' },
+            { img: 'gift_tab2_change_1_2', name: 'Năng Lượng<br> Tinh Tú *1000' },
+            { img: 'gift_tab2_change_1_3', name: 'Bonus Vàng (1h)<br> *10' },
+            { img: 'gift_tab2_change_1_4', name: 'Điểm Vip<br> *1000' },
+        ],
+    },
+    {
+        price: '150 điểm',
+        gifts: [
+            { img: 'gift_tab2_change_2_1', name: 'Kim Cương<br> *3280' },
+            { img: 'gift_tab2_change_2_2', name: 'Rương Rune Cao Cấp VII *8' },
+            { img: 'gift_tab2_change_2_3', name: 'Rương Rune Cao cấp IV *20' },
+            { img: 'gift_tab2_change_2_4', name: 'Điểm Vip<br> *5000' },
+        ],
+    },
+    {
+        price: '150 điểm',
+        gifts: [
+            { img: 'gift_tab2_change_3_1', name: 'Kim Cương<br> *3280' },
+            { img: 'gift_tab2_change_3_2', name: 'Keo Hội Tụ<br> *5' },
+            { img: 'gift_tab2_change_3_3', name: 'VP Dung Hợp Thánh Hồn II *5' },
+            { img: 'gift_tab2_change_3_4', name: 'Điểm Vip<br> *5000' },
+        ],
+    },
+    {
+        price: '150 điểm',
+        gifts: [
+            { img: 'gift_tab2_change_4_1', name: 'Kim Cương<br> *3280' },
+            { img: 'gift_tab2_change_4_2', name: 'Hoa Hẹn Hò<br> *150' },
+            { img: 'gift_tab2_change_4_3', name: 'Nhẫn Cưới<br> *150' },
+            { img: 'gift_tab2_change_4_4', name: 'Thuốc Năng Lượng<br> *900' },
+        ],
+    },
+    {
+        price: '150 điểm',
+        gifts: [
+            { img: 'gift_tab2_change_5_1', name: 'Kim Cương<br> *3280' },
+            { img: 'gift_tab2_change_5_2', name: 'Tinh Thể<br> Triệu Hồi *300' },
+            { img: 'gift_tab2_change_5_3', name: 'Nhẫn Cưới<br> *10' },
+            { img: 'gift_tab2_change_5_4', name: 'Điểm Vip<br> *5000' },
+        ],
+    },
+    {
+        price: '150 điểm',
+        gifts: [
+            { img: 'gift_tab2_change_6_1', name: 'Kim Cương<br> *1640' },
+            { img: 'gift_tab2_change_6_2', name: 'Gói Tình Yêu<br> *500' },
+            { img: 'gift_tab2_change_6_3', name: 'Trang Sức<br> *500' },
+            { img: 'gift_tab2_change_6_4', name: 'Nhẫn *500' },
+        ],
+    },
+    {
+        price: '75 điểm',
+        gifts: [
+            { img: 'gift_tab2_change_7_1', name: 'Kim Cương<br> *3230' },
+            { img: 'gift_tab2_change_7_2', name: 'Tàn Lửa<br> Tân Tinh *300' },
+            { img: 'gift_tab2_change_7_3', name: 'Điểm Vip<br> *1500' },
+        ],
+    },
+    {
+        price: '75 điểm',
+        gifts: [
+            { img: 'gift_tab2_change_8_1', name: 'Kim Cương<br> *656' },
+            { img: 'gift_tab2_change_8_2', name: 'Bonus Vàng (1h)<br> *50' },
+            { img: 'gift_tab2_change_8_3', name: 'Điểm Vip<br> *1000' },
+        ],
+    },
+];
 
 // Santa vi vu: 7 mảnh châu lục theo số hiệu trên huy hiệu trong design (1 → 7)
 var PIECES = ['Châu Âu', 'Châu Á', 'Châu Phi', 'Châu Mỹ', 'Châu Úc', 'Nam Cực', 'Bắc Cực'].map(function (name, index) {
@@ -774,7 +842,10 @@ function exchangeGift(index) {
 function renderDoiDiem() {
     const html = DOI_DIEM_ROWS.map(function (row, index) {
         const gifts = row.gifts.map(function (gift) {
-            return giftItemHtml(IMG + 'popup/icon-' + gift.icon + '.webp', gift.name);
+            return '<div class="item">' +
+                '<img class="bg-item" src="' + IMG + 'all_gift/' + gift.img + '.webp" alt="" />' +
+                '<p class="name text-outline">' + gift.name + '</p>' +
+                '</div>';
         }).join('');
 
         return '<li>' + gifts +

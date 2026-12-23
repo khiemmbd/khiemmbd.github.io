@@ -430,7 +430,7 @@ html {
     position: absolute;
     left: 3%;
     right: 3%;
-    top: 68%;
+    top: 60%;
     text-align: center;
     font-size: calc(13.107 * var(--u));
     line-height: 1.2;
