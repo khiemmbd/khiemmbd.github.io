@@ -1,148 +1,283 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Nạp game - ZonePlay</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <header class="hd">
-    <div class="wrap hd-in">
-      <a href="https://zoneplay.vn" class="hd-logo"><img src="assets/logo.png" alt="GZONE" /></a>
-      <nav class="hd-nav">
-        <a href="#">Trang chủ</a>
-        <a href="#">Game</a>
-        <a href="#" data-view="viewTopup" class="active">Nạp game</a>
-        <a href="#" data-view="viewPoints">Points Store</a>
-        <a href="#">Hỗ trợ</a>
-      </nav>
-      <button class="btn-login" id="btnLogin">Đăng nhập</button>
-    </div>
-  </header>
-
-  <main class="wrap page">
-    <div id="viewTopup">
-    <!-- Banner -->
-    <a href="#" class="banner">
-      <picture>
-        <source media="(max-width: 768px)" srcset="https://ossstaticos.ltgamesglobal.com/gamepayapios/apiupload/20261123/179543666036586479142486.jpg" />
-        <img src="https://ossstaticos.ltgamesglobal.com/gamepayapios/apiupload/20261123/179543636436586479142349.jpg" alt="Banner" />
-      </picture>
-    </a>
-
-    <!-- Game info -->
-    <section class="game-card">
-      <div class="game-avatar" id="gameAvatar">G</div>
-      <div class="game-meta">
-        <h1 id="gameName">Tên Game</h1>
-        <p>Nạp nhanh – nhận vật phẩm ngay trong game</p>
-        <div class="tags"><span>An toàn</span><span>Tức thì</span><span>Hỗ trợ 24/7</span></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nạp game - ZonePlay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="hd">
+      <div class="wrap hd-in">
+        <a href="https://zoneplay.vn" class="hd-logo"
+          ><img src="assets/logo.png" alt="GZONE"
+        /></a>
+        <nav class="hd-nav">
+          <a href="#">Trang chủ</a>
+          <a href="#">Game</a>
+          <a href="#" data-view="viewTopup" class="active">Nạp game</a>
+          <a href="#" data-view="viewPoints">Points Store</a>
+          <a href="#">Hỗ trợ</a>
+        </nav>
+        <button class="btn-login" id="btnLogin">Đăng nhập</button>
       </div>
-    </section>
+    </header>
 
-    <!-- Purchase / Events -->
-    <ul class="nav-list sub-nav" id="subNav">
-      <li class="item active" data-id="purchase"><svg aria-hidden="true" viewBox="-48.96 -80.96 673.92 673.92" fill="currentColor" class="ov-icon"><path d="M528.12 301.319l47.273-208C578.806 78.301 567.391 64 551.99 64H159.208l-9.166-44.81C147.758 8.021 137.93 0 126.529 0H24C10.745 0 0 10.745 0 24v16c0 13.255 10.745 24 24 24h69.883l70.248 343.435C147.325 417.1 136 435.222 136 456c0 30.928 25.072 56 56 56s56-25.072 56-56c0-15.674-6.447-29.835-16.824-40h209.647C430.447 426.165 424 440.326 424 456c0 30.928 25.072 56 56 56s56-25.072 56-56c0-22.172-12.888-41.332-31.579-50.405l5.517-24.276c3.413-15.018-8.002-29.319-23.403-29.319H218.117l-6.545-32h293.145c11.206 0 20.92-7.754 23.403-18.681z"></path></svg><i class="txt">Purchase</i></li>
-      <li class="item" data-id="events"><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" class="ov-icon"><path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd"></path></svg><div class="txt"> Events <span class="icon type-hot"></span></div></li>
-    </ul>
+    <main class="wrap page">
+      <div id="viewTopup">
+        <!-- Banner -->
+        <a href="#" class="banner">
+          <picture>
+            <source
+              media="(max-width: 768px)"
+              srcset="
+                https://ossstaticos.ltgamesglobal.com/gamepayapios/apiupload/20261123/179543666036586479142486.jpg
+              "
+            />
+            <img
+              src="https://ossstaticos.ltgamesglobal.com/gamepayapios/apiupload/20261123/179543636436586479142349.jpg"
+              alt="Banner"
+            />
+          </picture>
+        </a>
 
-    <div class="layout" id="panelPurchase">
-      <div class="col-main">
-        <!-- Step 1 -->
-        <section class="box" id="stepRole">
-          <h2><b>1</b> Thông tin nhân vật</h2>
-          <div class="grid-2">
-            <label class="field">Máy chủ
-              <select id="server">
-                <option value="">-- Chọn máy chủ --</option>
-              </select>
-            </label>
-            <label class="field">Nhân vật
-              <select id="role" disabled>
-                <option value="">-- Chọn nhân vật --</option>
-              </select>
-            </label>
+        <!-- Game info -->
+        <section class="game-card">
+          <div class="game-avatar" id="gameAvatar">G</div>
+          <div class="game-meta">
+            <h1 id="gameName">Tên Game</h1>
+            <p>Nạp nhanh – nhận vật phẩm ngay trong game</p>
+            <div class="tags">
+              <span>An toàn</span><span>Tức thì</span><span>Hỗ trợ 24/7</span>
+            </div>
           </div>
         </section>
 
-        <!-- Step 2 -->
-        <section class="box" id="stepPkg">
-          <h2><b>2</b> Chọn gói nạp</h2>
-          <ul class="nav-list" id="pkgTabs"></ul>
-          <div class="pkg-grid" id="pkgGrid"></div>
-        </section>
-      </div>
+        <!-- Purchase / Events -->
+        <ul class="nav-list sub-nav" id="subNav">
+          <li class="item active" data-id="purchase">
+            <svg
+              aria-hidden="true"
+              viewBox="-48.96 -80.96 673.92 673.92"
+              fill="currentColor"
+              class="ov-icon"
+            >
+              <path
+                d="M528.12 301.319l47.273-208C578.806 78.301 567.391 64 551.99 64H159.208l-9.166-44.81C147.758 8.021 137.93 0 126.529 0H24C10.745 0 0 10.745 0 24v16c0 13.255 10.745 24 24 24h69.883l70.248 343.435C147.325 417.1 136 435.222 136 456c0 30.928 25.072 56 56 56s56-25.072 56-56c0-15.674-6.447-29.835-16.824-40h209.647C430.447 426.165 424 440.326 424 456c0 30.928 25.072 56 56 56s56-25.072 56-56c0-22.172-12.888-41.332-31.579-50.405l5.517-24.276c3.413-15.018-8.002-29.319-23.403-29.319H218.117l-6.545-32h293.145c11.206 0 20.92-7.754 23.403-18.681z"
+              ></path></svg
+            ><i class="txt">Purchase</i>
+          </li>
+          <li class="item" data-id="events">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              class="ov-icon"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z"
+                clip-rule="evenodd"
+              ></path>
+            </svg>
+            <div class="txt">Events <span class="icon type-hot"></span></div>
+          </li>
+        </ul>
 
-      <!-- Sidebar: Step 3 + Summary -->
-      <aside class="col-side">
-        <section class="box" id="stepPay">
-          <h2><b>3</b> Phương thức thanh toán</h2>
-          <div class="pay-grid" id="payGrid"></div>
-        </section>
+        <div class="layout" id="panelPurchase">
+          <div class="col-main">
+            <!-- Step 1 -->
+            <section class="box" id="stepRole">
+              <h2><b>1</b> Thông tin nhân vật</h2>
+              <div class="grid-2">
+                <label class="field"
+                  >Máy chủ
+                  <select id="server">
+                    <option value="">-- Chọn máy chủ --</option>
+                  </select>
+                </label>
+                <label class="field"
+                  >Nhân vật
+                  <select id="role" disabled>
+                    <option value="">-- Chọn nhân vật --</option>
+                  </select>
+                </label>
+              </div>
+            </section>
 
-        <section class="box summary">
-          <h2>Đơn hàng</h2>
-          <dl>
-            <dt>Máy chủ</dt><dd id="sServer">—</dd>
-            <dt>Nhân vật</dt><dd id="sRole">—</dd>
-            <dt>Gói nạp</dt><dd id="sPkg">—</dd>
-            <dt>Thanh toán</dt><dd id="sPay">—</dd>
-          </dl>
-          <div class="total"><span>Tổng tiền</span><strong id="sTotal">USD 0.00</strong></div>
-          <button class="btn-primary" id="btnPay">Thanh toán</button>
-          <p class="hint" id="sHint"></p>
-          <p class="note">Bằng việc thanh toán, bạn đồng ý với <a href="#">Điều khoản dịch vụ</a> của ZonePlay.</p>
-        </section>
-      </aside>
-    </div>
+            <!-- Step 2 -->
+            <section class="box" id="stepPkg">
+              <h2><b>2</b> Chọn gói nạp</h2>
+              <ul class="nav-list" id="pkgTabs"></ul>
+              <div class="pkg-grid" id="pkgGrid"></div>
+            </section>
+          </div>
 
-    <!-- Events panel -->
-    <section class="box" id="panelEvents" hidden>
-      <h2>Sự kiện</h2>
-      <div class="event-grid">
-        <a href="#" class="event-card">
-          <img src="https://ossstaticos.ltgamesglobal.com/gamepayapios/apiupload/20251107/176249517136586479147219.jpg" alt="Sự kiện Nạp Tặng" loading="lazy" />
-          <div class="cap">Sự kiện Nạp Tặng<small>Nạp đủ 499 nhận Springfruit×5, Immortal Jade×100</small></div>
-        </a>
-        <a href="#" class="event-card">
-          <img src="https://ossstaticos.ltgamesglobal.com/gamepayapios/apiupload/20261123/179543638136586479145948.jpg" alt="Ưu đãi nạp tháng 12" loading="lazy" />
-          <div class="cap">Ưu đãi nạp tháng 12<small>Cơ hội nhận thêm Aether cho mọi gói nạp</small></div>
-        </a>
-      </div>
-    </section>
-    </div>
+          <!-- Sidebar: Step 3 + Summary -->
+          <aside class="col-side">
+            <section class="box" id="stepPay">
+              <h2><b>3</b> Phương thức thanh toán</h2>
+              <div class="pay-grid" id="payGrid"></div>
+            </section>
 
-    <!-- Points Store view -->
-    <section id="viewPoints" hidden>
-      <div class="pstore-head">
-        <div>
-          <h1>Points Store</h1>
-          <p class="pstore-sub">Đổi điểm tích lũy lấy vật phẩm độc quyền</p>
+            <section class="box summary">
+              <h2>Đơn hàng</h2>
+              <dl>
+                <dt>Máy chủ</dt>
+                <dd id="sServer">—</dd>
+                <dt>Nhân vật</dt>
+                <dd id="sRole">—</dd>
+                <dt>Gói nạp</dt>
+                <dd id="sPkg">—</dd>
+                <dt>Thanh toán</dt>
+                <dd id="sPay">—</dd>
+              </dl>
+              <div class="total">
+                <span>Tổng tiền</span><strong id="sTotal">USD 0.00</strong>
+              </div>
+              <button class="btn-primary" id="btnPay">Thanh toán</button>
+              <p class="hint" id="sHint"></p>
+              <p class="note">
+                Bằng việc thanh toán, bạn đồng ý với
+                <a href="#">Điều khoản dịch vụ</a> của ZonePlay.
+              </p>
+            </section>
+          </aside>
         </div>
-        <div class="points-chip"><img src="https://ossstaticos.ltgamesglobal.com/static/common/images/pshopImages/price-icon.png" alt="điểm"><span id="pointsBal">0</span></div>
+
+        <!-- Events panel -->
+        <section class="box" id="panelEvents" hidden>
+          <h2>Sự kiện</h2>
+          <div class="event-grid">
+            <a href="#" class="event-card">
+              <img
+                src="https://ossstaticos.ltgamesglobal.com/gamepayapios/apiupload/20251107/176249517136586479147219.jpg"
+                alt="Sự kiện Nạp Tặng"
+                loading="lazy"
+              />
+              <div class="cap">
+                Sự kiện Nạp Tặng<small
+                  >Nạp đủ 499 nhận Springfruit×5, Immortal Jade×100</small
+                >
+              </div>
+            </a>
+            <a href="#" class="event-card">
+              <img
+                src="https://ossstaticos.ltgamesglobal.com/gamepayapios/apiupload/20261123/179543638136586479145948.jpg"
+                alt="Ưu đãi nạp tháng 12"
+                loading="lazy"
+              />
+              <div class="cap">
+                Ưu đãi nạp tháng 12<small
+                  >Cơ hội nhận thêm Aether cho mọi gói nạp</small
+                >
+              </div>
+            </a>
+          </div>
+        </section>
       </div>
-      <ul class="nav-list" id="pstoreTabs"></ul>
-      <div class="pstore-grid" id="pstoreGrid"></div>
-    </section>
-  </main>
 
-  <!-- Mobile sticky bar -->
-  <div class="m-bar">
-    <div><small id="mPkg">Chưa chọn gói</small><strong id="mTotal">USD 0.00</strong></div>
-    <button class="btn-primary" id="mPay">Thanh toán</button>
-  </div>
+      <!-- Points Store view -->
+      <section id="viewPoints" hidden>
+        <div class="pstore-head">
+          <div>
+            <h1>Points Store</h1>
+            <p class="pstore-sub">Đổi điểm tích lũy lấy vật phẩm độc quyền</p>
+          </div>
+          <div class="points-chip">
+            <img
+              src="https://ossstaticos.ltgamesglobal.com/static/common/images/pshopImages/price-icon.png"
+              alt="điểm"
+            /><span id="pointsBal">0</span>
+          </div>
+        </div>
+        <ul class="nav-list" id="pstoreTabs"></ul>
+        <div class="pstore-grid" id="pstoreGrid"></div>
+      </section>
+    </main>
 
-  <footer class="ft">
-    <div class="wrap">
-      <img src="assets/logo.png" alt="GZONE" />
-      <p>© 2026 ZonePlay. Mọi quyền được bảo lưu.</p>
+    <!-- Mobile sticky bar -->
+    <div class="m-bar">
+      <div>
+        <small id="mPkg">Chưa chọn gói</small
+        ><strong id="mTotal">USD 0.00</strong>
+      </div>
+      <button class="btn-primary" id="mPay">Thanh toán</button>
     </div>
-  </footer>
 
-  <div class="toast" id="toast"></div>
-  <script src="app.js"></script>
-</body>
+    <footer class="ft">
+      <div class="ft-in">
+        <!-- Cột trái: logo + thông tin công ty -->
+        <div class="ft-info">
+          <a href="https://zoneplay.vn" class="ft-logo">
+            <img src="assets/sprite-common.png" alt="LT Games · River Games" />
+          </a>
+          <div class="ft-links">
+            <a href="#">Điều Khoản Dịch Vụ</a>
+            <span class="sep">|</span>
+            <a href="#">Chính Sách Quyền Riêng Tư</a>
+          </div>
+          <div class="ft-body">
+            <div class="ft-menu">
+              <a href="#">About Gzone</a><span class="sep-v"></span>
+              <a href="#">Điều khoản</a><span class="sep-v"></span>
+              <a href="#">Tài khoản</a><span class="sep-v"></span>
+              <a href="#">Hỗ trợ</a>
+            </div>
+            <p class="ft-company">CÔNG TY CỔ PHẦN GZONE MEDIA VIỆT NAM</p>
+            <p class="ft-contact">
+              Email: hotro@gzone.vn<span class="sep">|</span>Hotline:
+              <a href="tel:1900088885">1900 088 885</a>
+            </p>
+            <p class="ft-desc">
+              Thời gian: 8:00 - 22:00 tất cả các ngày (GMT + 7)<br />
+              Giấy phép G1 số: 22/GP-BTTTT ngày 17 tháng 01 năm 2020<br />
+              Chơi quá 180 phút một ngày sẽ ảnh hưởng xấu đến sức khỏe<br />
+              Chịu trách nhiệm nội dung: Ông Bùi Đức Hồng
+            </p>
+          </div>
+        </div>
+
+        <!-- Cột giữa: 4 mục giới thiệu -->
+        <div class="ft-intro">
+          <div class="it">
+            <img src="assets/ft-security.png" alt="" />
+            <div>
+              <p class="t">Bảo mật</p>
+              <p class="d">Trung tâm thanh toán chính thức</p>
+            </div>
+          </div>
+          <div class="it">
+            <img src="assets/ft-convenience.png" alt="" />
+            <div>
+              <p class="t">Tiện lợi</p>
+              <p class="d">Mua nhiều đơn với một cú nhấn</p>
+            </div>
+          </div>
+          <div class="it">
+            <img src="assets/ft-affordablity.png" alt="" />
+            <div>
+              <p class="t">Giá trị cao cấp</p>
+              <p class="d">Phần thưởng kếch xù, sự kiện hoàn tiền</p>
+            </div>
+          </div>
+          <div class="it">
+            <img src="assets/ft-efficiency.png" alt="" />
+            <div>
+              <p class="t">Nhanh chóng</p>
+              <p class="d">Không chậm trễ, hàng tới ngay sau khi mua</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+    <script src="app.js"></script>
+  </body>
 </html>

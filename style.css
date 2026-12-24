@@ -906,23 +906,143 @@ body.store-mode .m-bar {
   display: none !important;
 }
 
-/* Footer */
+/* Footer — giống tdafk-pay.zoneplay.vn/afk/vn */
 .ft {
-  background: #1f1f1f;
-  color: #aaa;
-  padding: 24px 0;
-  font-size: 13px;
+  background: #212121;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  padding: 30px;
+  position: relative;
 }
 
-.ft .wrap {
+.ft a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.ft-in {
+  max-width: 1200px;
+  margin: 0 auto;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  flex-direction: row;
+  justify-content: space-evenly;
 }
 
-.ft img {
-  height: 20px;
+/* Cột trái: logo + thông tin công ty */
+.ft .ft-info {
+  max-width: 356px;
+  text-align: left;
+}
+
+.ft .ft-logo {
+  display: inline-block;
+  margin-bottom: 5px;
+}
+
+.ft .ft-logo img {
+  display: inline-block;
+  height: 32px;
+  width: auto;
+}
+
+.ft .ft-links {
+  margin-top: 30px;
+}
+
+.ft .ft-links a {
+  opacity: .85;
+}
+
+.ft .ft-body {
+  opacity: .85;
+}
+
+.ft .ft-menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 20px auto;
+}
+
+.ft .ft-company {
+  margin-bottom: 2px;
+}
+
+.ft .ft-desc {
+  margin-top: 2px;
+}
+
+/* Dấu ngăn cách */
+.ft .sep {
+  margin: 0 10px;
+  opacity: .25;
+}
+
+.ft .sep-v {
+  display: inline-block;
+  width: 1px;
+  height: 12px;
+  background: #fff;
+  margin: 0 10px;
+  opacity: .25;
+  vertical-align: middle;
+}
+
+/* Cột giữa: 4 mục giới thiệu */
+.ft .ft-intro {
+  flex: 1 1 300px;
+  max-width: 600px;
+  align-self: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+.ft .ft-intro .it {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+  width: calc(50% - 20px);
+  margin: 0 40px 30px 0;
+}
+
+.ft .ft-intro .it:nth-child(2n) {
+  margin-right: 0;
+}
+
+.ft .ft-intro .it img {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  object-fit: cover;
+  object-position: 0 0;
+  margin-right: 10px;
+}
+
+.ft .ft-intro .it>div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 54px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ft .ft-intro .t {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.ft .ft-intro .d {
+  color: #999;
+  font-size: 12px;
+  line-height: 16px;
+  margin-top: 5px;
 }
 
 /* Toast */
@@ -1007,8 +1127,44 @@ body.store-mode .m-bar {
     padding: 0 28px;
   }
 
+  /* Footer xếp dọc giống bản mobile của trang gốc */
   .ft {
-    padding-bottom: 90px;
+    padding: 20px 12px 90px;
+    /* giữ khoảng trống cho thanh thanh toán mobile */
+  }
+
+  .ft-in {
+    flex-direction: column;
+  }
+
+  .ft .ft-intro {
+    order: 1;
+    flex: initial;
+    max-width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .ft .ft-info {
+    order: 2;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .ft .ft-menu {
+    justify-content: center;
+  }
+
+  .ft .ft-intro .it {
+    width: calc(50% - 20px);
+  }
+
+  .ft .ft-intro .it img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .ft .ft-intro .it>div {
+    min-height: 48px;
   }
 }
 
@@ -1118,9 +1274,5 @@ body.store-mode .m-bar {
 
   .tags {
     display: none;
-  }
-
-  .ft .wrap {
-    flex-direction: column;
   }
 }
